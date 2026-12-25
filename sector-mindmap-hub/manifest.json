@@ -1,0 +1,39 @@
+{
+  "id": "./",
+  "name": "꽃비 인포그래픽 허브",
+  "short_name": "인포그래픽허브",
+  "description": "꽃비 인포그래픽 55장 · 밸류체인 167종목 노드 · 2줄 격자 탭 · 검색 · 공부 체크리스트",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F6F7F9",
+  "theme_color": "#F6F7F9",
+  "categories": [
+    "finance",
+    "education",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

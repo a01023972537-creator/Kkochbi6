@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1E2748">
+<meta name="color-scheme" content="light">
+<title>꽃비 앱 모음</title>
+<link rel="icon" type="image/png" href="./sns-stats-board/icon-192.png">
+<style>
+  :root{
+    --ground:#F7F3EA; --card:#FFFFFF; --text:#1E2748; --quiet:#5E6480; --line:#E7DFCF;
+    --gold:#DFA733; --navy:#1E2748; --shadow:0 10px 26px rgb(30 39 72 / .10);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--ground); color:var(--text);
+    font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,-apple-system,"Malgun Gothic",sans-serif;
+    -webkit-text-size-adjust:100%;
+    min-height:100vh;
+    padding:max(20px, env(safe-area-inset-top)) 16px max(28px, env(safe-area-inset-bottom));
+  }
+  .wrap{max-width:720px;margin:0 auto}
+  header{padding:10px 4px 18px}
+  .kicker{font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--gold);margin:0 0 6px}
+  h1{font-size:30px;line-height:1.2;margin:0 0 8px;letter-spacing:-.02em}
+  header p{margin:0;color:var(--quiet);font-size:14.5px;line-height:1.55}
+  .grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:6px}
+  @media (min-width:620px){ .grid{grid-template-columns:1fr 1fr} }
+  a.app{
+    display:flex;align-items:center;gap:14px;
+    background:var(--card);border:1px solid var(--line);border-radius:20px;
+    padding:16px;text-decoration:none;color:inherit;box-shadow:var(--shadow);
+    transition:transform .12s ease, box-shadow .12s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  a.app:active{transform:scale(.985)}
+  a.app:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .icon{
+    width:58px;height:58px;flex:0 0 58px;border-radius:16px;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;background:#F0EADB;
+    font-size:28px;line-height:1;
+  }
+  .icon img{width:100%;height:100%;object-fit:cover;display:block}
+  .body{min-width:0;flex:1}
+  .name{font-size:17.5px;font-weight:800;letter-spacing:-.01em;margin:0 0 4px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .tag{font-size:11px;font-weight:700;color:#8A5A00;background:#FBF0D2;border-radius:999px;padding:2px 8px;letter-spacing:0}
+  .desc{font-size:13.5px;color:var(--quiet);line-height:1.45;margin:0}
+  .go{
+    flex:0 0 auto;font-size:13px;font-weight:800;color:#fff;background:var(--navy);
+    border-radius:999px;padding:9px 13px;white-space:nowrap;
+  }
+  .accent-sns{background:linear-gradient(135deg,#1E2748,#3A477A)}
+  .accent-sector{background:linear-gradient(135deg,#12161F,#2F3A52)}
+  .accent-giveaway{background:linear-gradient(135deg,#0E7C66,#17A488)}
+  .accent-ib4{background:linear-gradient(135deg,#14181F,#3B4252)}
+  footer{margin-top:24px;padding:0 4px;color:var(--quiet);font-size:12.5px;line-height:1.6}
+  footer b{color:var(--text)}
+  .tip{background:#FBF0D2;border:1px solid #EFD9A3;border-radius:14px;padding:12px 14px;margin-top:16px;font-size:13px;color:#6B4A00;line-height:1.55}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="kicker">GITHUB PAGES · 무료 무제한 호스팅</p>
+    <h1>🌸 꽃비 앱 모음</h1>
+    <p>매일 쓰는 4개 웹앱을 한 곳에 모았어요. 카드를 누르면 바로 열립니다.</p>
+  </header>
+
+  <main class="grid">
+    <a class="app" href="./sns-stats-board/">
+      <span class="icon accent-sns"><img src="./sns-stats-board/icon-192.png" alt="" loading="lazy"></span>
+      <span class="body">
+        <span class="name">내 4채널 반응 보드</span>
+        <span class="desc">유튜브·틱톡·인스타·당근 조회수와 반응을 한눈에 · 12월 25일 19,649회</span>
+      </span>
+      <span class="go">열기 →</span>
+    </a>
+
+    <a class="app" href="./sector-mindmap-hub/">
+      <span class="icon accent-sector"><img src="./sector-mindmap-hub/icon-192.png" alt="" loading="lazy"></span>
+      <span class="body">
+        <span class="name">꽃비 인포그래픽 허브</span>
+        <span class="desc">밸류체인 인포그래픽 55장 · 167종목 노드 · 2줄 격자 탭 · 검색</span>
+      </span>
+      <span class="go">열기 →</span>
+    </a>
+
+    <a class="app" href="./giveaway-radar/">
+      <span class="icon accent-giveaway"><img src="./giveaway-radar/icon-192.png" alt="" loading="lazy"></span>
+      <span class="body">
+        <span class="name">경품 레이더</span>
+        <span class="desc">무료 기프티콘·경품 응모 현황과 당첨 발표 일정 · 12/25 신규 4건 반영</span>
+      </span>
+      <span class="go">열기 →</span>
+    </a>
+
+    <a class="app" href="./infinite-buy-v4/">
+      <span class="icon accent-ib4"><img src="./infinite-buy-v4/icon-192.png" alt="" loading="lazy"></span>
+      <span class="body">
+        <span class="name">무한매수법 V4.0</span>
+        <span class="desc">라오어 무한매수법 계산기 · SOXL/TQQQ 주문표·체결 기록</span>
+      </span>
+      <span class="go">열기 →</span>
+    </a>
+  </main>
+
+  <div class="tip">폰 Chrome에서 각 앱을 연 뒤 오른쪽 위 <b>⋮ → 앱 설치(홈 화면에 추가)</b>를 누르면 다른 앱처럼 아이콘으로 열려요. 서비스워커(오프라인 캐시)도 그때 함께 등록됩니다.</div>
+
+  <footer>
+    <b>꽃비 (@kkochbi6)</b> · GitHub Pages · <code>a01023972537-creator/Kkochbi6</code><br>
+    이 페이지는 외부 라이브러리 없이 이 저장소 파일만으로 동작해요.
+  </footer>
+</div>
+</body>
+</html>

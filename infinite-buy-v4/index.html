@@ -1,0 +1,2023 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>무한매수법 V4.0</title>
+<meta name="description" content="라오어 무한매수법 V4.0 계산기 · SOXL/TQQQ 주문표·체결 기록">
+<meta name="theme-color" content="#14181F">
+<meta name="color-scheme" content="light dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="무한매수 V4">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  :root {
+    --ground: #F6F7F9;
+    --card: #FFFFFF;
+    --fill: #F3F4F6;
+    --text: #111214;
+    --quiet: #5D626A;
+    --faint: #9AA0A8;
+    --key: #000000;
+    --on-key: #FFFFFF;
+    --red: #B91C1C;
+    --amber: #B45309;
+    --green: #15803D;
+    --series: #2563EB;
+    --hero-text: #FFFFFF;
+    --hero-quiet: rgb(255 255 255 / .76);
+    --hero-fill: rgb(255 255 255 / .13);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101114;
+      --card: #1B1D22;
+      --fill: rgb(255 255 255 / .07);
+      --text: #F4F5F7;
+      --quiet: #B6BAC4;
+      --faint: #7E8490;
+      --key: #F4F5F7;
+      --on-key: #111214;
+      --red: #FCA5A5;
+      --amber: #FCD34D;
+      --green: #86EFAC;
+      --series: #60A5FA;
+    }
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", sans-serif;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-font-smoothing: antialiased;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  button { font-family: inherit; color: inherit; }
+  h1, h2, h3, p { margin: 0; }
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: calc(12px + env(safe-area-inset-top)) 14px calc(34px + env(safe-area-inset-bottom));
+  }
+
+  /* header + tabs */
+  .top { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
+  .top-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 0 4px; }
+  h1 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; text-wrap: balance; }
+  .top-sub { font-size: 12px; color: var(--quiet); font-weight: 500; white-space: nowrap; }
+  .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .tab {
+    min-height: 44px; border: 0; border-radius: 999px;
+    background: var(--card); color: var(--text);
+    font-size: 14px; font-weight: 700; cursor: pointer; padding: 0 6px;
+    transition: transform 120ms ease-out;
+  }
+  .tab:active { transform: scale(.97); }
+  .tab.active { background: var(--key); color: var(--on-key); }
+
+  /* layout */
+  .panel { min-width: 0; }
+  .cols { display: flex; flex-direction: column; gap: 14px; }
+  .col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  @media (min-width: 900px) {
+    .cols { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 16px; align-items: start; }
+  }
+  .card { background: var(--card); border-radius: 20px; padding: 16px; min-width: 0; }
+  .panel > .card + .card { margin-top: 14px; }
+  .card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .card-title { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
+  .card-title small { font-weight: 500; font-size: 12px; color: var(--quiet); margin-left: 4px; }
+
+  /* hero */
+  .hero {
+    background: radial-gradient(120% 95% at 100% 0%, rgba(74,222,128,.22), transparent 55%), radial-gradient(110% 95% at 0% 100%, rgba(96,165,250,.20), transparent 55%), linear-gradient(135deg, #14181F 0%, #1B2433 100%);
+    color: var(--hero-text);
+    overflow: hidden;
+    padding: 18px 18px 16px;
+  }
+  .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px; min-height: 28px;
+    padding: 0 12px; border-radius: 999px; background: var(--hero-fill);
+    font-size: 12.5px; font-weight: 700; color: #FFFFFF;
+  }
+  .badge .dot { width: 8px; height: 8px; border-radius: 50%; background: #4ADE80; }
+  .hero-meta { font-size: 12.5px; color: var(--hero-quiet); font-weight: 600; }
+  .hero-label { margin-top: 14px; font-size: 13px; color: var(--hero-quiet); font-weight: 600; }
+  .hero-figure { margin-top: 2px; font-size: 38px; font-weight: 800; line-height: 1.08; letter-spacing: -0.02em; }
+  .hero-figure .unit { font-size: 60%; font-weight: 700; color: var(--hero-quiet); margin-right: 1px; }
+  .hero-figure .dash { color: var(--hero-quiet); }
+  .hero-sub { margin-top: 4px; font-size: 13px; color: var(--hero-quiet); }
+  .hero-stats { margin-top: 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  @media (min-width: 520px) { .hero-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .hero-stat { background: var(--hero-fill); border-radius: 12px; padding: 9px 11px; min-width: 0; }
+  .hero-stat .k { font-size: 11.5px; color: var(--hero-quiet); font-weight: 500; white-space: nowrap; }
+  .hero-stat .v { margin-top: 1px; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hero-foot { margin-top: 10px; font-size: 12px; color: var(--hero-quiet); line-height: 1.45; }
+
+  /* settings */
+  .settings-summary { font-size: 13px; color: var(--quiet); line-height: 1.55; }
+  .settings-summary b { color: var(--text); font-weight: 700; }
+  .settings-summary .line { display: block; }
+  .settings-summary .sw-warn { color: var(--amber); font-weight: 600; }
+  .settings-body { margin-top: 12px; }
+  .seg-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .seg { display: flex; gap: 4px; background: var(--fill); border-radius: 999px; padding: 4px; flex: 1 1 140px; min-width: 0; }
+  .seg-btn {
+    flex: 1 1 0; min-height: 44px; border: 0; border-radius: 999px; background: transparent;
+    color: var(--quiet); font-size: 13.5px; font-weight: 700; cursor: pointer; padding: 0 6px;
+    white-space: nowrap; transition: transform 120ms ease-out;
+  }
+  .seg-btn.active { background: var(--key); color: var(--on-key); }
+  .seg-btn:active { transform: scale(.97); }
+  .seg-btn small { font-weight: 500; font-size: 11px; opacity: .8; }
+  .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  @media (min-width: 640px) { .fields { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .field-label { font-size: 12px; color: var(--quiet); font-weight: 600; }
+  .input-wrap {
+    display: flex; align-items: center; gap: 2px; background: var(--fill);
+    border-radius: 12px; padding: 0 10px; min-height: 44px;
+  }
+  .input-wrap:focus-within { outline: 2px solid var(--key); outline-offset: -2px; }
+  .input-wrap input {
+    flex: 1; min-width: 0; width: 100%; border: 0; background: transparent; color: var(--text);
+    font-family: inherit; font-size: 16px; font-weight: 600; line-height: 1.2;
+    padding: 10px 0; text-align: right; outline: none;
+  }
+  .input-wrap input::placeholder { color: var(--faint); font-weight: 500; font-size: 13px; }
+  .input-wrap .prefix, .input-wrap .suffix { font-size: 13px; color: var(--quiet); font-weight: 600; flex: 0 0 auto; }
+  .hint { font-size: 12px; color: var(--quiet); line-height: 1.4; margin-top: 2px; }
+  .hint.warn { color: var(--amber); font-weight: 600; }
+  .switch-row {
+    grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: var(--fill); border-radius: 12px; padding: 8px 12px; min-height: 52px; cursor: pointer;
+  }
+  .switch-row .sw-title { font-size: 13.5px; font-weight: 700; }
+  .switch-row .sw-sub { display: block; font-size: 12px; color: var(--quiet); font-weight: 400; margin-top: 1px; }
+  input.sw {
+    appearance: none; -webkit-appearance: none; width: 46px; height: 28px; border-radius: 999px;
+    background: var(--faint); position: relative; flex: 0 0 auto; cursor: pointer; margin: 0;
+    transition: background 150ms ease-out;
+  }
+  input.sw::after {
+    content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%;
+    background: var(--on-key); transition: transform 150ms ease-out;
+  }
+  input.sw:checked { background: var(--key); }
+  input.sw:checked::after { transform: translateX(18px); }
+
+  /* order sheet */
+  .time-note { font-size: 12.5px; color: var(--quiet); line-height: 1.45; margin-bottom: 10px; }
+  .orders { display: flex; flex-direction: column; gap: 8px; }
+  .group-label { font-size: 12px; font-weight: 700; color: var(--quiet); margin-top: 4px; }
+  .order {
+    display: flex; align-items: center; gap: 10px; background: var(--fill);
+    border-radius: 12px; padding: 10px 12px; min-width: 0;
+  }
+  .order.info { display: block; background: transparent; padding: 4px 2px; }
+  .order-main { flex: 1; min-width: 0; }
+  .order-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .order-title { font-size: 13.5px; font-weight: 700; letter-spacing: -0.01em; }
+  .tag { font-size: 11px; font-weight: 700; color: var(--quiet); background: var(--card); border-radius: 999px; padding: 2px 8px; line-height: 1.4; }
+  .tag.strong { color: var(--red); }
+  .order-text {
+    margin-top: 3px; display: block; line-height: 1.3;
+    user-select: text; -webkit-user-select: text;
+  }
+  .order-text > * + * { margin-left: 3px; }
+  .order-main { user-select: text; -webkit-user-select: text; }
+  .ot-ticker { font-size: 13px; font-weight: 700; color: var(--quiet); letter-spacing: -0.01em; }
+  .order-price, .order-price-text { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+  .order-price-text { font-size: 18px; }
+  .order-qty { font-size: 14.5px; font-weight: 700; }
+  .order-qty.zero { color: var(--amber); }
+  .order-amt { font-size: 13.5px; color: var(--quiet); font-weight: 600; }
+  .copy-msg { margin-top: 8px; font-size: 12.5px; font-weight: 600; color: var(--quiet); line-height: 1.45; }
+  .copy-msg.warn { color: var(--amber); }
+  .order-sub { margin-top: 2px; font-size: 12px; color: var(--quiet); line-height: 1.4; }
+  .order-warn { margin-top: 3px; font-size: 12px; color: var(--amber); font-weight: 600; line-height: 1.4; }
+  .order.info .order-title { font-size: 13px; color: var(--quiet); }
+  .copy-btn {
+    flex: 0 0 auto; min-width: 56px; min-height: 44px; border: 0; border-radius: 12px;
+    background: var(--card); color: var(--text); font-size: 13px; font-weight: 700;
+    cursor: pointer; padding: 0 10px; transition: transform 120ms ease-out;
+  }
+  .copy-btn:active { transform: scale(.97); }
+  .copy-btn.copied { background: var(--key); color: var(--on-key); }
+  .card-head .btn-ghost { min-height: 44px; }
+  .recovery { margin-top: 12px; background: var(--fill); border-radius: 12px; padding: 12px 14px; }
+  .recovery .k { font-size: 12.5px; font-weight: 700; color: var(--red); }
+  .recovery .v { margin-top: 2px; font-size: 30px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+  .recovery .sub { margin-top: 3px; font-size: 12px; color: var(--quiet); line-height: 1.45; }
+  .recovery .rec-row { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+
+  /* record */
+  .fill-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .rec-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+  .rec-btn {
+    display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px;
+    min-height: 56px; border: 0; border-radius: 12px; background: var(--fill); color: var(--text);
+    padding: 8px 12px; text-align: left; cursor: pointer; transition: transform 120ms ease-out;
+  }
+  .rec-btn:active { transform: scale(.97); }
+  .rec-btn .t { font-size: 14px; font-weight: 700; }
+  .rec-btn .s { font-size: 12px; color: var(--quiet); }
+  .rec-btn.wide { grid-column: 1 / -1; }
+  .rec-msg { margin-top: 10px; min-height: 20px; font-size: 13px; font-weight: 600; line-height: 1.4; }
+  .rec-msg.ok { color: var(--green); }
+  .rec-msg.err { color: var(--red); }
+  .target-panel { margin-top: 12px; background: var(--fill); border-radius: 12px; padding: 12px; }
+  .tp-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .tp-title { font-size: 13.5px; font-weight: 700; }
+  .seg.sm { flex: 0 1 auto; padding: 3px; }
+  .seg.sm .seg-btn { min-height: 44px; padding: 0 12px; font-size: 12.5px; flex: 0 0 auto; }
+  .target-panel .input-wrap { background: var(--card); }
+  .tp-summary { margin-top: 8px; font-size: 12px; color: var(--quiet); }
+  .tp-warn { margin-top: 4px; font-size: 12px; color: var(--amber); font-weight: 600; min-height: 16px; }
+  .tp-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; }
+
+  .btn-ghost, .btn-solid {
+    min-height: 44px; border: 0; border-radius: 12px; font-size: 13px; font-weight: 700;
+    padding: 0 14px; cursor: pointer; transition: transform 120ms ease-out;
+  }
+  .btn-ghost { background: var(--fill); color: var(--text); }
+  .btn-solid { background: var(--key); color: var(--on-key); padding: 0 16px; }
+  .btn-ghost:active, .btn-solid:active { transform: scale(.97); }
+  .btn-ghost:disabled { opacity: .45; cursor: default; }
+  .btn-ghost.danger { color: var(--red); }
+  .btn-solid.danger { background: var(--red); color: var(--on-key); }
+
+  /* timeline */
+  .logs { display: flex; flex-direction: column; gap: 8px; }
+  .logs-empty { font-size: 13px; color: var(--quiet); line-height: 1.5; padding: 4px 0 6px; }
+  .log { display: flex; align-items: flex-start; gap: 8px; background: var(--fill); border-radius: 12px; padding: 10px 12px; }
+  .log-main { flex: 1; min-width: 0; }
+  .log-top { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+  .log-date { font-size: 12px; color: var(--quiet); font-weight: 600; }
+  .log-label { font-size: 13.5px; font-weight: 700; }
+  .log-t { font-size: 12.5px; font-weight: 700; margin-left: auto; white-space: nowrap; }
+  .log-detail { margin-top: 2px; font-size: 12.5px; }
+  .log-meta { margin-top: 1px; font-size: 12px; color: var(--quiet); line-height: 1.4; }
+  .log-del {
+    flex: 0 0 auto; min-height: 44px; min-width: 44px; border: 0; border-radius: 12px;
+    background: var(--card); color: var(--quiet); font-size: 12.5px; font-weight: 700;
+    cursor: pointer; padding: 0 8px; transition: transform 120ms ease-out;
+  }
+  .log-del:active { transform: scale(.97); }
+  .log.confirm { flex-direction: column; align-items: stretch; }
+  .log-confirm-btns { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+  .reset-zone { margin-top: 12px; }
+  .confirm-box { margin-top: 8px; background: var(--fill); border-radius: 12px; padding: 12px; }
+  .confirm-text { font-size: 13px; line-height: 1.5; }
+  .confirm-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; }
+
+  /* simulator */
+  .sim-grid { display: grid; gap: 14px; }
+  @media (min-width: 760px) { .sim-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: start; } }
+  .chart-wrap { background: var(--fill); border-radius: 12px; padding: 8px 4px 8px; }
+  .chart-wrap svg { display: block; width: 100%; height: auto; }
+  .chart-legend { padding: 4px 10px 0; font-size: 11.5px; color: var(--quiet); line-height: 1.45; }
+  .ch-grid { stroke: var(--faint); stroke-width: 1; stroke-dasharray: 3 3; opacity: .75; }
+  .ch-axis { stroke: var(--faint); stroke-width: 1; }
+  .ch-zone { fill: var(--card); opacity: .6; }
+  .ch-line { fill: none; stroke: var(--series); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+  .ch-label { fill: var(--quiet); font-size: 10.5px; font-family: Pretendard, sans-serif; }
+  .ch-now { fill: var(--key); }
+  .ch-now-ring { fill: none; stroke: var(--key); stroke-width: 1.5; opacity: .4; }
+  .ch-now-label { fill: var(--text); font-size: 11.5px; font-weight: 700; font-family: Pretendard, sans-serif; paint-order: stroke; stroke: var(--card); stroke-width: 3px; stroke-linejoin: round; }
+  .sim-side-box { background: var(--fill); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+  .kv-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font-size: 13.5px; }
+  .kv-row span { color: var(--quiet); }
+  .kv-row b { font-weight: 700; text-align: right; }
+  .sim-table-wrap { overflow-x: auto; margin: 0 -4px; }
+  .sim-table { width: 100%; min-width: 480px; border-collapse: collapse; font-size: 13.5px; }
+  @media (max-width: 560px) {
+    .sim-table { min-width: 0; font-size: 13px; }
+    .sim-table th:nth-child(5), .sim-table td:nth-child(5) { display: none; }
+    .sim-table th, .sim-table td { padding: 8px 4px; }
+  }
+  .sim-table th { font-size: 12px; font-weight: 600; color: var(--quiet); text-align: right; padding: 8px 6px; white-space: nowrap; }
+  .sim-table th:first-child, .sim-table td:first-child { text-align: left; }
+  .sim-table td { padding: 8px 6px; text-align: right; white-space: nowrap; }
+  .sim-table td.mode { color: var(--quiet); font-size: 12.5px; }
+  .sim-table td.neg { color: var(--red); }
+  .sim-table tr.cur td { background: var(--fill); font-weight: 700; }
+  .sim-table tr.rev td { color: var(--red); }
+  .cur-tag { display: inline-block; margin-left: 4px; font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 999px; background: var(--key); color: var(--on-key); }
+
+  /* guide */
+  .guide p, .guide li { font-size: 14px; line-height: 1.6; }
+  .guide ul { margin: 6px 0 0; padding-left: 18px; }
+  .guide li + li { margin-top: 4px; }
+  .guide h3 { font-size: 14px; font-weight: 700; margin: 14px 0 4px; }
+  .guide h3:first-child { margin-top: 0; }
+  .guide .note { margin-top: 10px; font-size: 12.5px; color: var(--quiet); line-height: 1.55; }
+  .guide .formula { font-weight: 700; }
+  .guide .sub { padding-left: 14px; color: var(--quiet); font-size: 13px; }
+  .cmp-wrap { overflow-x: auto; margin: 0 -4px; }
+  .cmp-table { width: 100%; min-width: 460px; border-collapse: collapse; font-size: 13px; }
+  .cmp-table th, .cmp-table td { padding: 9px 6px; text-align: left; vertical-align: top; }
+  .cmp-table th { font-size: 12px; color: var(--quiet); font-weight: 600; white-space: nowrap; }
+  .cmp-table td:first-child { color: var(--quiet); white-space: nowrap; }
+  .cmp-table tr.v4 td { font-weight: 700; }
+  .guide .warn-box { margin-top: 10px; background: var(--fill); border-radius: 12px; padding: 12px 14px; font-size: 13px; line-height: 1.55; }
+  .link-group { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+  .link-group:first-of-type { margin-top: 2px; }
+  .link-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    min-height: 52px; padding: 10px 12px; border-radius: 12px; background: var(--fill);
+    color: var(--text); text-decoration: none; transition: transform 120ms ease-out;
+  }
+  .link-row:active { transform: scale(.97); }
+  .link-title { display: block; font-size: 14px; font-weight: 700; line-height: 1.35; }
+  .link-sub { display: block; font-size: 12px; color: var(--quiet); margin-top: 1px; }
+  .link-host { flex: 0 0 auto; font-size: 12px; color: var(--quiet); font-weight: 600; white-space: nowrap; }
+
+  /* standalone / PWA additions */
+  .storage-warn { background: #B45309; color: #FFFFFF; font-size: 12.5px; font-weight: 600; padding: 9px 14px; line-height: 1.45; text-align: center; }
+  .top-side { display: flex; align-items: center; gap: 8px; }
+  .install-btn { min-height: 36px; padding: 0 12px; font-size: 12px; border-radius: 999px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="top-row">
+      <h1>무한매수법 V4.0</h1>
+      <div class="top-side">
+        <span class="top-sub">2026-12-23 기준 참고</span>
+        <button type="button" class="btn-ghost install-btn" id="installBtn" hidden>앱 설치</button>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="화면 선택">
+      <button type="button" class="tab active" role="tab" aria-selected="true" data-tab="today">오늘 주문</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-tab="sim">시뮬레이터</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-tab="guide">공식 정리</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ================= 오늘 주문 ================= -->
+    <section id="panel-today" class="panel" role="tabpanel" aria-label="오늘 주문">
+      <div class="cols">
+        <div class="col">
+          <div class="card hero" id="heroCard">
+            <div class="hero-top">
+              <span class="badge" id="heroBadge"><span class="dot"></span>일반모드 전반전</span>
+              <span class="hero-meta" id="heroMeta">SOXL · 40분할 · 목표 +20%</span>
+            </div>
+            <div class="hero-label" id="heroLabel">오늘의 별지점</div>
+            <div class="hero-figure" id="heroFigure">$0.00</div>
+            <div class="hero-sub" id="heroSub"></div>
+            <div class="hero-stats" id="heroStats"></div>
+            <div class="hero-foot" id="heroFoot"></div>
+          </div>
+
+          <div class="card" id="settingsCard">
+            <div class="card-head">
+              <h2 class="card-title">설정 <small>수정하면 바로 저장·재계산</small></h2>
+              <button type="button" class="btn-ghost" id="settingsToggle" aria-expanded="false" aria-controls="settingsBody">설정 수정</button>
+            </div>
+            <div class="settings-summary" id="settingsSummary"></div>
+            <div class="settings-body" id="settingsBody" hidden>
+            <div class="seg-row">
+              <div class="seg" role="group" aria-label="종목">
+                <button type="button" class="seg-btn" data-ticker="SOXL">SOXL <small>+20%</small></button>
+                <button type="button" class="seg-btn" data-ticker="TQQQ">TQQQ <small>+15%</small></button>
+              </div>
+              <div class="seg" role="group" aria-label="분할 수">
+                <button type="button" class="seg-btn" data-splits="20">20분할</button>
+                <button type="button" class="seg-btn" data-splits="30">30분할</button>
+                <button type="button" class="seg-btn" data-splits="40">40분할</button>
+              </div>
+            </div>
+            <div class="fields">
+              <label class="field">
+                <span class="field-label">원금</span>
+                <span class="input-wrap"><span class="prefix">$</span><input id="inPrincipal" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"></span>
+                <span class="hint" id="krwHint">≈ ₩3,000,000</span>
+              </label>
+              <label class="field">
+                <span class="field-label">잔금</span>
+                <span class="input-wrap"><span class="prefix">$</span><input id="inCash" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"></span>
+              </label>
+              <label class="field">
+                <span class="field-label">보유 수량</span>
+                <span class="input-wrap"><input id="inShares" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"><span class="suffix">주</span></span>
+              </label>
+              <label class="field">
+                <span class="field-label">평단</span>
+                <span class="input-wrap"><span class="prefix">$</span><input id="inAvg" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"></span>
+              </label>
+              <label class="field">
+                <span class="field-label">T값 (회차)</span>
+                <span class="input-wrap"><input id="inT" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"><span class="suffix">T</span></span>
+                <span class="hint" id="tModeHint">일반모드 전반전</span>
+              </label>
+              <label class="field" id="fieldPrevClose">
+                <span class="field-label">전일 종가</span>
+                <span class="input-wrap"><span class="prefix">$</span><input id="inPrevClose" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="첫 매수용"></span>
+              </label>
+              <label class="field" id="fieldBigPct">
+                <span class="field-label">큰수 비율</span>
+                <span class="input-wrap"><input id="inBigPct" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"><span class="suffix">%</span></span>
+                <span class="hint" id="bigPctHint">권장 10~15%</span>
+              </label>
+              <label class="field" id="fieldRevAvg">
+                <span class="field-label">5일 평균 (리버스 별지점)</span>
+                <span class="input-wrap"><span class="prefix">$</span><input id="inRevAvg5" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="직전 5거래일 종가 평균"></span>
+              </label>
+              <label class="switch-row" id="swRevFirstRow">
+                <span>
+                  <span class="sw-title">리버스 첫날</span>
+                  <span class="sw-sub" id="swRevFirstSub">첫날은 1/20 MOC 무조건 매도 · 매수 없음</span>
+                </span>
+                <input class="sw" id="swRevFirst" type="checkbox">
+              </label>
+            </div>
+            </div>
+          </div>
+
+          <div class="card" id="ordersCard">
+            <div class="card-head">
+              <h2 class="card-title">오늘 걸 주문표</h2>
+              <button type="button" class="btn-ghost" id="copyAllBtn">전체 복사</button>
+            </div>
+            <div class="time-note" id="timeNote"></div>
+            <div class="orders" id="ordersList"></div>
+            <div class="copy-msg" id="copyMsg" role="status" aria-live="polite"></div>
+            <div class="recovery" id="recoveryBox" hidden></div>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="card" id="recordCard">
+            <div class="card-head">
+              <h2 class="card-title">체결 기록 <small id="recMode"></small></h2>
+            </div>
+            <div class="fill-row">
+              <label class="field">
+                <span class="field-label">체결가 ($)</span>
+                <span class="input-wrap"><span class="prefix">$</span><input id="fillPrice" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="주문표 자동"></span>
+              </label>
+              <label class="field">
+                <span class="field-label">수량 (주)</span>
+                <span class="input-wrap"><input id="fillQty" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="주문표 자동"><span class="suffix">주</span></span>
+              </label>
+            </div>
+            <p class="hint" id="fillHint">비워두면 누른 버튼에 맞는 주문표 가격·수량으로 기록되고, 입력하면 그 체결가·수량으로 계산합니다.</p>
+            <div class="rec-grid" id="recButtons"></div>
+            <div class="target-panel" id="targetPanel" hidden>
+              <div class="tp-head">
+                <span class="tp-title">지정가 매도 + LOC 매수</span>
+                <div class="seg sm" role="group" aria-label="LOC 매수 회차">
+                  <button type="button" class="seg-btn" data-tp-add="1">+1 (1회)</button>
+                  <button type="button" class="seg-btn" data-tp-add="0.5">+0.5 (절반)</button>
+                </div>
+              </div>
+              <div class="fields">
+                <label class="field">
+                  <span class="field-label">지정가 매도가</span>
+                  <span class="input-wrap"><span class="prefix">$</span><input id="tpSellPrice" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"></span>
+                </label>
+                <label class="field">
+                  <span class="field-label">지정가 매도 수량</span>
+                  <span class="input-wrap"><input id="tpSellQty" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"><span class="suffix">주</span></span>
+                </label>
+                <label class="field">
+                  <span class="field-label">LOC 매수가</span>
+                  <span class="input-wrap"><span class="prefix">$</span><input id="tpBuyPrice" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"></span>
+                </label>
+                <label class="field">
+                  <span class="field-label">LOC 매수 수량</span>
+                  <span class="input-wrap"><input id="tpBuyQty" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"><span class="suffix">주</span></span>
+                </label>
+              </div>
+              <div class="tp-summary" id="tpSummary"></div>
+              <div class="tp-warn" id="tpWarn"></div>
+              <div class="tp-actions">
+                <button type="button" class="btn-ghost" id="tpCancel">취소</button>
+                <button type="button" class="btn-solid" id="tpSubmit">기록</button>
+              </div>
+            </div>
+            <div class="rec-msg" id="recMsg" role="status" aria-live="polite"></div>
+          </div>
+
+          <div class="card" id="timelineCard">
+            <div class="card-head">
+              <h2 class="card-title">기록 타임라인 <small id="logCount">0건</small></h2>
+              <button type="button" class="btn-ghost" id="undoBtn" disabled>되돌리기</button>
+            </div>
+            <div class="logs" id="logList"></div>
+            <div class="reset-zone">
+              <button type="button" class="btn-ghost danger" id="resetBtn">사이클 초기화</button>
+              <div class="confirm-box" id="resetConfirm" hidden>
+                <div class="confirm-text" id="resetText"></div>
+                <div class="confirm-actions">
+                  <button type="button" class="btn-ghost" id="resetCancel">취소</button>
+                  <button type="button" class="btn-solid danger" id="resetYes">초기화</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 시뮬레이터 ================= -->
+    <section id="panel-sim" class="panel" role="tabpanel" aria-label="시뮬레이터" hidden>
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">T별 별% 변화 <small id="simMeta"></small></h2>
+        </div>
+        <div class="sim-grid">
+          <div>
+            <div class="chart-wrap" id="simChart"></div>
+            <div class="chart-legend" id="simLegend"></div>
+          </div>
+          <div id="simSide"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">변화표 <small>T = 0 ~ 분할수</small></h2>
+        </div>
+        <div class="sim-table-wrap">
+          <table class="sim-table">
+            <thead>
+              <tr>
+                <th>T</th>
+                <th>별%</th>
+                <th>별지점</th>
+                <th>남은 회차</th>
+                <th>1회 매수금</th>
+                <th>구간</th>
+              </tr>
+            </thead>
+            <tbody id="simTbody"></tbody>
+          </table>
+        </div>
+        <p class="hint">표의 별지점은 현재 평단·현재 잔금 기준입니다. T가 커질수록 남은 회차가 줄고 별%가 내려갑니다. T = 분할수일 때 별지점은 일반모드 복귀선(평단 −15% / −20%)과 같습니다.</p>
+      </div>
+    </section>
+
+    <!-- ================= 공식 정리 ================= -->
+    <section id="panel-guide" class="panel guide" role="tabpanel" aria-label="공식 정리" hidden>
+      <div class="card">
+        <h2 class="card-title">V4.0 핵심 공식</h2>
+        <ul>
+          <li>대상: <b>TQQQ / SOXL</b> (미국 3배 레버리지 ETF) · 목표 수익률 <b>TQQQ +15% / SOXL +20%</b></li>
+          <li>분할 수: <b>20 / 30 / 40</b> (기본 40) · 공개 시점 2026-03, 2026-08 리버스모드 보완</li>
+          <li><span class="formula">1회 매수금 = 잔금 ÷ (분할수 − T)</span> <span class="sub">(분할수 − T ≤ 0이면 잔금 전액)</span></li>
+          <li><span class="formula">별% = 목표 수익률 × (1 − 2T ÷ 분할수)</span></li>
+        </ul>
+        <div class="sub">
+          40분할: TQQQ 15 − 0.75T / SOXL 20 − T<br>
+          20분할: TQQQ 15 − 1.5T / SOXL 20 − 2T<br>
+          30분할: TQQQ 15 − T / SOXL 20 − (4/3)T
+        </div>
+        <ul>
+          <li><span class="formula">별지점 = 평단 × (1 + 별% ÷ 100)</span> · 매수는 별지점 − $0.01, 매도는 별지점 그대로</li>
+          <li><span class="formula">일반모드 복귀선 = 평단 × (1 − 목표 수익률)</span> → TQQQ −15% / SOXL −20%</li>
+        </ul>
+        <h3>T값(회차) 누적</h3>
+        <ul>
+          <li>1회 매수 완료: T + 1 · 절반 매수: T + 0.5 · 미체결: 변화 없음</li>
+          <li>쿼터매도 체결: T × 0.75 · 지정가 매도 후 LOC 매수: T × 0.25 + 1 (또는 +0.5)</li>
+          <li>소수점 제한 없이 누적 (표시는 소수점 셋째 자리까지)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2 class="card-title">오늘 걸 주문 (일반모드)</h2>
+        <h3>첫 매수 (T = 0)</h3>
+        <p>전일 종가보다 10~15% 위의 큰수 LOC로 1회 매수금 전액 매수 — LOC는 종가로 체결되므로 사실상 종가 매수(폭등일 상한선 역할)입니다.</p>
+        <h3>전반전 (T &lt; 분할 ÷ 2)</h3>
+        <ul>
+          <li>매수 ①: 1회 매수금 절반 → 별지점 − $0.01 LOC</li>
+          <li>매수 ②: 1회 매수금 절반 → 평단 LOC</li>
+        </ul>
+        <h3>후반전 (분할 ÷ 2 ≤ T ≤ 분할 − 1)</h3>
+        <ul>
+          <li>매수: 1회 매수금 전액 → 별지점 − $0.01 LOC (별%가 0 이하라 평단 아래)</li>
+        </ul>
+        <h3>매도 (전·후반 공통)</h3>
+        <ul>
+          <li>쿼터매도: 보유 수량의 1/4 (내림) → 별지점 LOC 매도</li>
+          <li>지정가 매도: 나머지 3/4 → TQQQ 평단 × 1.15 / SOXL 평단 × 1.20 지정가(GTC)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2 class="card-title">리버스모드 (소진 시)</h2>
+        <ul>
+          <li>진입: T &gt; 분할 − 1 (20분할 T &gt; 19, 40분할 T &gt; 39) · 잔금이 남아 있어도 함께 사용</li>
+          <li>리버스 별지점 = <b>직전 5거래일 종가 평균</b></li>
+          <li>첫날: 보유의 1/20(40분할) · 1/10(20분할) · 1/15(30분할)을 <b>MOC 무조건 매도</b> · 매수 없음 (내림)</li>
+          <li>둘째 날부터: 5일 평균 위 → 보유의 같은 비율 LOC 매도 · 5일 평균 아래 → <b>(남은 현금 + 매도 누적금) ÷ 4</b> LOC 쿼터매수</li>
+          <li>2026-08 보완: 쿼터매수로 1주도 살 수 없게 되면 매수 없이 MOC 매도만</li>
+          <li>T 갱신: 매도 체결 T × (1 − 매도비율) · 쿼터매수 체결 T + (분할수 − T) × 0.25</li>
+          <li>일반모드 복귀: 종가가 평단 대비 TQQQ −15% / SOXL −20%보다 위로 올라오면 다음 날 복귀 · T는 그대로 승계</li>
+        </ul>
+        <div class="warn-box">리버스모드의 매도는 모두 <b>손실 확정</b>입니다. 외부 자금을 넣지 않고 설정한 원금 안에서 손실 속도를 정해 두는 안전장치이므로, 시작 전에 꼭 숙지하세요.</div>
+      </div>
+      <div class="card">
+        <h2 class="card-title">V2.2 · V3.0 · V4.0 차이</h2>
+        <div class="cmp-wrap">
+          <table class="cmp-table">
+            <thead>
+              <tr><th>항목</th><th>V2.2 (2023)</th><th>V3.0 (2024)</th><th>V4.0 (2026-03~)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>분할 수</td><td>40분할</td><td>20분할</td><td>20 / 30 / 40</td></tr>
+              <tr><td>1회 매수금</td><td>원금 ÷ 40 고정</td><td>반복리로 증가</td><td>잔금 ÷ (분할 − T)</td></tr>
+              <tr><td>회차 T</td><td>매수누적액 ÷ 1회매수금</td><td>동일</td><td>체결 결과 가산식</td></tr>
+              <tr><td>별% (40분할)</td><td>10 − 0.5T (SOXL 12 − 0.6T)</td><td>15 − 1.5T / 20 − 2T (20분할)</td><td>목표 × (1 − 2T/분할)</td></tr>
+              <tr><td>목표 수익률</td><td>+10%</td><td>TQQQ +15% / SOXL +20%</td><td>동일</td></tr>
+              <tr class="v4"><td>소진 후</td><td>1/4 쿼터손절</td><td>1/4 MOC 쿼터매도</td><td>리버스모드 (분할매도 + 쿼터매수)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card" id="guideLinks">
+        <h2 class="card-title">공식 참고 · 학습 링크</h2>
+        <div class="group-label">라오어 공식</div>
+        <div class="link-group">
+          <a class="link-row" href="https://www.youtube.com/@laofus/videos" target="_blank" rel="noopener noreferrer">
+            <span><span class="link-title">라오어 무한매수법 채널</span><span class="link-sub">유튜브 · @laofus</span></span>
+            <span class="link-host">youtube.com</span>
+          </a>
+          <a class="link-row" href="https://www.youtube.com/watch?v=z0H7v1zXLAM" target="_blank" rel="noopener noreferrer">
+            <span><span class="link-title">무한매수법 실전편</span><span class="link-sub">유튜브 영상</span></span>
+            <span class="link-host">youtube.com</span>
+          </a>
+          <a class="link-row" href="https://cafe.naver.com/infinitebuying" target="_blank" rel="noopener noreferrer">
+            <span><span class="link-title">무한매수법 카페</span><span class="link-sub">라오어의 미국주식 무한매수법 카페</span></span>
+            <span class="link-host">cafe.naver.com</span>
+          </a>
+        </div>
+        <div class="group-label">달란트투자 · 라오어 출연</div>
+        <div class="link-group">
+          <a class="link-row" href="https://www.youtube.com/watch?v=OzOnt8df3O4" target="_blank" rel="noopener noreferrer">
+            <span><span class="link-title">이 한 종목만 '15억' 투자했습니다 · 1부</span><span class="link-sub">달란트투자</span></span>
+            <span class="link-host">youtube.com</span>
+          </a>
+          <a class="link-row" href="https://www.youtube.com/watch?v=AMWIy5S71vQ" target="_blank" rel="noopener noreferrer">
+            <span><span class="link-title">매월 50만원씩 딱 10년만 모으세요 · 풀버전</span><span class="link-sub">달란트투자</span></span>
+            <span class="link-host">youtube.com</span>
+          </a>
+          <a class="link-row" href="https://www.youtube.com/watch?v=SAlJIki7U6c" target="_blank" rel="noopener noreferrer">
+            <span><span class="link-title">노후 준비 끝입니다 · 3부</span><span class="link-sub">달란트투자</span></span>
+            <span class="link-host">youtube.com</span>
+          </a>
+        </div>
+        <div class="group-label">그 외 참고 영상</div>
+        <div class="link-group">
+          <a class="link-row" href="https://www.youtube.com/watch?v=Xgh5kPNhsJU" target="_blank" rel="noopener noreferrer">
+            <span><span class="link-title">서울대 출신 투자자가 개발한 무한매수법 · 1부</span><span class="link-sub">유튜브 영상</span></span>
+            <span class="link-host">youtube.com</span>
+          </a>
+          <a class="link-row" href="https://www.youtube.com/watch?v=ZmicY5oHDng" target="_blank" rel="noopener noreferrer">
+            <span><span class="link-title">무한매수법 vs 그냥 보유 검증 영상</span><span class="link-sub">유튜브 영상</span></span>
+            <span class="link-host">youtube.com</span>
+          </a>
+        </div>
+        <p class="note">외부 링크는 새 탭에서 열립니다.</p>
+      </div>
+      <div class="card">
+        <h2 class="card-title">주문 시간 · 주의사항</h2>
+        <ul>
+          <li>모든 매수는 LOC 주문 · 미국 프리장 시작 직후에 걸기: <b>서머타임 17:00 / 비서머타임 18:00</b> (한국시간)</li>
+          <li>지정가 매도(GTC)는 프리장 시작에 걸어 애프터장까지 유지 · LOC는 본장 중 언제 걸어도 됨</li>
+          <li><b>주간장(데이마켓) 사용 금지</b></li>
+          <li>여러 종목·분할을 병행하면 원금은 독립적으로 (20분할과 40분할 병행 시 계좌 분리 권장)</li>
+          <li>보유 수량이 0이 되면 사이클 종료 · 지정가 매도 뒤 급락해 LOC 매수가 체결되면 계속 진행</li>
+        </ul>
+        <p class="note">투자 유의: 3배 레버리지 ETF는 변동성이 크고 장기 하락장에서 원금 손실이 크게 쌓입니다. 이 앱은 2026-12-23 기준 라오어 무한매수법 V4.0 공개 규칙을 정리한 계산 보조 도구이며, 원저작자의 규칙은 개정될 수 있습니다. 실제 주문 전 최신 공지와 본인의 판단을 함께 확인하세요. 투자 판단과 손실의 책임은 투자자 본인에게 있습니다.</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ===== LOGIC START ===== */
+  function targetRate(ticker) { return ticker === 'SOXL' ? 20 : 15; }
+  function round2(x) { var v = Number(x); if (!isFinite(v)) return 0; return Math.round(v * 100 + (v >= 0 ? 1e-7 : -1e-7)) / 100; }
+  function round4(x) { var v = Number(x); if (!isFinite(v)) return 0; return Math.round(v * 10000 + (v >= 0 ? 1e-7 : -1e-7)) / 10000; }
+  function centFloor(x) { return Math.floor(x * 100 + 1e-7) / 100; }
+  function floorQty(amount, price) { if (!(amount > 0) || !(price > 0)) return 0; return Math.floor((amount + 1e-9) / price); }
+  function starPctOf(ticker, splits, T) { return targetRate(ticker) * (1 - 2 * T / splits); }
+  function perBuyOf(cash, splits, T) { var left = splits - T; return left <= 0 ? cash : cash / left; }
+  function starPriceOf(avg, pct) { return avg * (1 + pct / 100); }
+  function modeOf(T, splits, revMode) {
+    if (revMode || T > splits - 1 + 1e-9) return 'reverse';
+    if (T < splits / 2 - 1e-9) return 'early';
+    return 'late';
+  }
+  function recoveryLineOf(ticker, avg) { return avg * (1 - targetRate(ticker) / 100); }
+  function reverseRatioOf(splits) { return 2 / splits; }
+  function bigPriceOf(prevClose, bigPct) { return prevClose > 0 ? prevClose * (1 + bigPct / 100) : 0; }
+  function fmtComma(s) {
+    var str = String(s), out = '', i;
+    for (i = 0; i < str.length; i++) {
+      if (i > 0 && (str.length - i) % 3 === 0) out += ',';
+      out += str.charAt(i);
+    }
+    return out;
+  }
+  function fmtNum2(x) {
+    var v = Number(x); if (!isFinite(v)) return '0.00';
+    var p = Math.abs(v).toFixed(2).split('.');
+    return (v < -0.004 ? '-' : '') + fmtComma(p[0]) + '.' + p[1];
+  }
+  function fmtUsd(x) {
+    var v = Number(x); if (!isFinite(v)) return '$0.00';
+    return (v < -0.004 ? '-' : '') + '$' + fmtNum2(Math.abs(v));
+  }
+  function fmtPct(x) { var v = Number(x); if (!isFinite(v)) return '0.00%'; return (v > 0 ? '+' : '') + v.toFixed(2) + '%'; }
+  function fmtT(t) { var v = Math.round(Number(t) * 1000) / 1000; return String(v); }
+  function fmtQty(n) { return fmtComma(String(Math.round(Number(n)))); }
+  function fmtPlain(x) { var v = Math.round(Number(x) * 10000) / 10000; return String(Object.is(v, -0) ? 0 : v); }
+
+  function computeDerived(st) {
+    var ticker = st.ticker === 'SOXL' ? 'SOXL' : 'TQQQ';
+    var splits = st.splits;
+    var T = Number(st.T) || 0;
+    var target = targetRate(ticker);
+    var pct = starPctOf(ticker, splits, T);
+    var perBuy = perBuyOf(st.cash, splits, T);
+    var star = starPriceOf(st.avg, pct);
+    var mode = modeOf(T, splits, !!st.revMode);
+    var ratio = reverseRatioOf(splits);
+    var recovery = recoveryLineOf(ticker, st.avg);
+    var bigPrice = bigPriceOf(st.prevClose, st.bigPct);
+    var isFirst = !(st.avg > 0) && mode !== 'reverse';
+    var quarterQty = Math.floor(st.shares / 4);
+    var restQty = st.shares - quarterQty;
+    var limitPrice = round2(st.avg * (1 + target / 100));
+    var reverseSellQtyRaw = Math.floor(st.shares * ratio);
+    var reverseSellQty = st.shares > 0 ? Math.max(1, reverseSellQtyRaw) : 0;
+    var reverseBudget = st.cash / 4;
+    return {
+      ticker: ticker, splits: splits, T: T, target: target, pct: pct, perBuy: perBuy, star: star,
+      mode: mode, ratio: ratio, recovery: recovery, bigPrice: bigPrice, isFirst: isFirst,
+      quarterQty: quarterQty, restQty: restQty, limitPrice: limitPrice,
+      reverseSellQtyRaw: reverseSellQtyRaw, reverseSellQty: reverseSellQty, reverseBudget: reverseBudget
+    };
+  }
+
+  function buildOrders(st) {
+    var d = computeDerived(st);
+    var orders = [];
+    var add = function (o) { orders.push(o); };
+    var ratioLabel = '1/' + (d.splits / 2);
+
+    if (d.mode === 'reverse') {
+      if (st.revFirstDay) {
+        var q0 = d.reverseSellQty;
+        add({
+          id: 'rev-sell-first', group: 'sell', title: '리버스 매도 · 첫날 MOC (무조건)', tag: 'MOC',
+          price: null, priceText: 'MOC 시장가', qty: q0, amount: null,
+          sub: '보유 ' + fmtQty(st.shares) + '주 × ' + ratioLabel + ' = ' + q0 + '주 · 종가 시장가 매도 · 첫날은 매수 없음',
+          warn: (st.shares > 0 && q0 === 0) ? ('보유 ' + st.shares + '주로는 ' + ratioLabel + '이 1주 미만 → 최소 1주 매도') : null,
+          copy: q0 > 0 ? (d.ticker + ' 리버스 첫날 MOC 매도 ' + q0 + '주 (시장가)') : null
+        });
+        add({
+          id: 'rev-first-note', group: 'info', title: '첫날은 매수 없음', tag: '',
+          price: null, priceText: '', qty: 0, amount: null,
+          sub: '둘째 날부터 5일 평균 위 LOC 매도 + 5일 평균 아래 LOC 쿼터매수.',
+          warn: null, copy: null
+        });
+        return { d: d, orders: orders };
+      }
+      if (!(st.revAvg5 > 0)) {
+        add({
+          id: 'rev-need', group: 'info', title: '직전 5거래일 종가 평균을 입력하세요', tag: '',
+          price: null, priceText: '', qty: 0, amount: null,
+          sub: '설정의 「5일 평균」에 직전 5거래일 종가 평균을 넣으면 리버스 매도·쿼터매수가 계산됩니다.',
+          warn: null, copy: null
+        });
+        return { d: d, orders: orders };
+      }
+      var avg5 = round2(st.revAvg5);
+      var sq = d.reverseSellQty;
+      var buyPrice = round2(avg5 - 0.01);
+      var budget = d.reverseBudget;
+      var bq = floorQty(budget, buyPrice);
+      if (bq < 1) {
+        add({
+          id: 'rev-sell-moc', group: 'sell', title: '리버스 매도 · MOC', tag: 'MOC',
+          price: null, priceText: 'MOC 시장가', qty: sq, amount: null,
+          sub: '잔금 ÷ 4 = ' + fmtUsd(budget) + ' < 1주 ' + fmtUsd(buyPrice) + ' → 매수 없이 MOC 매도만 (2026-08 보완) · 보유의 ' + ratioLabel + ' = ' + sq + '주',
+          warn: sq === 0 ? ('보유 ' + st.shares + '주로는 ' + ratioLabel + '이 1주 미만') : null,
+          copy: sq > 0 ? (d.ticker + ' 리버스 MOC 매도 ' + sq + '주 (시장가)') : null
+        });
+        add({
+          id: 'rev-nobuy', group: 'info', title: '오늘 쿼터매수 없음', tag: '',
+          price: null, priceText: '', qty: 0, amount: null,
+          sub: '잔금의 1/4로 1주도 살 수 없으면 매수 없이 MOC 매도만 합니다.',
+          warn: null, copy: null
+        });
+      } else {
+        var sAmt = round2(avg5 * sq);
+        var bAmt = round2(buyPrice * bq);
+        add({
+          id: 'rev-sell', group: 'sell', title: '리버스 매도 · 5일 평균 LOC', tag: 'LOC',
+          price: avg5, priceText: fmtUsd(avg5), qty: sq, amount: sAmt,
+          sub: '5일 평균 ' + fmtUsd(avg5) + ' 위에서 체결 · 보유의 ' + ratioLabel + ' = ' + sq + '주',
+          warn: sq === 0 ? ('보유 ' + st.shares + '주로는 ' + ratioLabel + '이 1주 미만 → 최소 1주 매도 검토') : null,
+          copy: sq > 0 ? (d.ticker + ' 리버스 매도 LOC ' + fmtUsd(avg5) + ' × ' + sq + '주 (' + fmtUsd(sAmt) + ')') : null
+        });
+        add({
+          id: 'rev-buy', group: 'buy', title: '리버스 쿼터매수 · 5일 평균 아래 LOC', tag: 'LOC',
+          price: buyPrice, priceText: fmtUsd(buyPrice), qty: bq, amount: bAmt,
+          sub: '(남은 현금 + 매도 누적금) ÷ 4 = ' + fmtUsd(st.cash) + ' ÷ 4 = ' + fmtUsd(budget),
+          warn: null,
+          copy: d.ticker + ' 리버스 쿼터매수 LOC ' + fmtUsd(buyPrice) + ' × ' + bq + '주 (' + fmtUsd(bAmt) + ')'
+        });
+      }
+      return { d: d, orders: orders };
+    }
+
+    if (d.isFirst) {
+      if (d.bigPrice > 0) {
+        var fp = round2(d.bigPrice);
+        var fq = floorQty(d.perBuy, fp);
+        var fAmt = round2(fp * fq);
+        add({
+          id: 'first-buy', group: 'buy', title: '첫 매수 · 큰수 LOC', tag: 'LOC',
+          price: fp, priceText: fmtUsd(fp), qty: fq, amount: fAmt,
+          sub: '전일 종가 ' + fmtUsd(st.prevClose) + ' + ' + fmtPlain(st.bigPct) + '% · 1회 매수금 전액 ' + fmtUsd(d.perBuy),
+          warn: fq === 0 ? ('1회 매수금 ' + fmtUsd(d.perBuy) + ' < 1주 ' + fmtUsd(fp) + ' → 1주를 살 수 없습니다. 원금·분할 수를 확인하세요.') : null,
+          copy: fq > 0 ? (d.ticker + ' 첫 매수 큰수 LOC ' + fmtUsd(fp) + ' × ' + fq + '주 (' + fmtUsd(fAmt) + ')') : null
+        });
+      } else {
+        add({
+          id: 'first-need', group: 'info', title: '전일 종가를 입력하세요', tag: '',
+          price: null, priceText: '', qty: 0, amount: null,
+          sub: '설정에서 전일 종가를 입력하면 전일 종가 + 10~15% 큰수 LOC 가격과 추천 수량이 나옵니다.',
+          warn: null, copy: null
+        });
+      }
+      return { d: d, orders: orders };
+    }
+
+    var starR = round2(d.star);
+    var perBuy = d.perBuy;
+    if (d.mode === 'early') {
+      var half = perBuy / 2;
+      var p1 = round2(starR - 0.01);
+      var q1 = floorQty(half, p1);
+      var a1 = round2(p1 * q1);
+      add({
+        id: 'buy-1', group: 'buy', title: '매수 ① · 별지점 LOC', tag: 'LOC',
+        price: p1, priceText: fmtUsd(p1), qty: q1, amount: a1,
+        sub: '1회 매수금 절반 ' + fmtUsd(half) + ' · 별지점 ' + fmtUsd(starR) + ' − $0.01',
+        warn: q1 === 0 ? ('배정금 ' + fmtUsd(half) + ' < 1주 ' + fmtUsd(p1) + ' → 0주') : null,
+        copy: q1 > 0 ? (d.ticker + ' 매수① 별지점 LOC ' + fmtUsd(p1) + ' × ' + q1 + '주 (' + fmtUsd(a1) + ')') : null
+      });
+      var p2 = centFloor(st.avg);
+      var q2 = floorQty(half, p2);
+      var a2 = round2(p2 * q2);
+      add({
+        id: 'buy-2', group: 'buy', title: '매수 ② · 평단 LOC', tag: 'LOC',
+        price: p2, priceText: fmtUsd(p2), qty: q2, amount: a2,
+        sub: '1회 매수금 절반 ' + fmtUsd(half) + ' · 평단 ' + fmtUsd(round2(st.avg)),
+        warn: q2 === 0 ? ('배정금 ' + fmtUsd(half) + ' < 1주 ' + fmtUsd(p2) + ' → 0주') : null,
+        copy: q2 > 0 ? (d.ticker + ' 매수② 평단 LOC ' + fmtUsd(p2) + ' × ' + q2 + '주 (' + fmtUsd(a2) + ')') : null
+      });
+    } else {
+      var lp = round2(starR - 0.01);
+      var lq = floorQty(perBuy, lp);
+      var la = round2(lp * lq);
+      add({
+        id: 'buy-1', group: 'buy', title: '매수 · 별지점 LOC', tag: 'LOC',
+        price: lp, priceText: fmtUsd(lp), qty: lq, amount: la,
+        sub: '1회 매수금 전액 ' + fmtUsd(perBuy) + ' · 별지점 ' + fmtUsd(starR) + ' − $0.01',
+        warn: lq === 0 ? ('1회 매수금 ' + fmtUsd(perBuy) + ' < 1주 ' + fmtUsd(lp) + ' → 0주') : null,
+        copy: lq > 0 ? (d.ticker + ' 매수 별지점 LOC ' + fmtUsd(lp) + ' × ' + lq + '주 (' + fmtUsd(la) + ')') : null
+      });
+    }
+
+    if (st.shares > 0) {
+      var qPrice = starR;
+      var qq = d.quarterQty;
+      var qAmt = round2(qPrice * qq);
+      add({
+        id: 'quarter-sell', group: 'sell', title: '쿼터매도 · 별지점 LOC', tag: 'LOC',
+        price: qPrice, priceText: fmtUsd(qPrice), qty: qq, amount: qAmt,
+        sub: '보유 ' + fmtQty(st.shares) + '주의 1/4 (내림) = ' + qq + '주 · 별지점 ' + fmtUsd(qPrice),
+        warn: qq === 0 ? ('보유 ' + st.shares + '주는 1/4이 1주 미만 → 쿼터매도 없음') : null,
+        copy: qq > 0 ? (d.ticker + ' 쿼터매도 LOC ' + fmtUsd(qPrice) + ' × ' + qq + '주 (' + fmtUsd(qAmt) + ')') : null
+      });
+      var lsq = d.restQty;
+      var lsp = d.limitPrice;
+      var lsa = round2(lsp * lsq);
+      add({
+        id: 'limit-sell', group: 'sell', title: '지정가 매도 · 나머지 3/4', tag: '지정가',
+        price: lsp, priceText: fmtUsd(lsp), qty: lsq, amount: lsa,
+        sub: '목표 +' + d.target + '% · 평단 ' + fmtUsd(round2(st.avg)) + ' × ' + (1 + d.target / 100).toFixed(2) + ' · GTC',
+        warn: null,
+        copy: d.ticker + ' 지정가 매도 ' + fmtUsd(lsp) + ' × ' + lsq + '주 (' + fmtUsd(lsa) + ')'
+      });
+    } else {
+      add({
+        id: 'no-sell', group: 'info', title: '매도 주문 없음', tag: '',
+        price: null, priceText: '', qty: 0, amount: null,
+        sub: '보유 수량이 0주입니다. 첫 매수가 체결되면 매도 주문이 표시됩니다.',
+        warn: null, copy: null
+      });
+    }
+    return { d: d, orders: orders };
+  }
+
+  function fillDefaults(st, kind) {
+    var d = computeDerived(st);
+    if (kind === 'buyFull' || kind === 'buyHalf') {
+      var frac = kind === 'buyHalf' ? 0.5 : 1;
+      var price;
+      if (d.isFirst) {
+        if (!(d.bigPrice > 0)) return { error: '전일 종가를 먼저 입력해 주세요.' };
+        price = round2(d.bigPrice);
+      } else {
+        price = round2(round2(d.star) - 0.01);
+      }
+      return { price: price, qty: floorQty(d.perBuy * frac, price) };
+    }
+    if (kind === 'quarterSell') return { price: round2(d.star), qty: d.quarterQty };
+    if (kind === 'revSell') {
+      if (!st.revFirstDay && st.revAvg5 > 0) return { price: round2(st.revAvg5), qty: d.reverseSellQty };
+      return { price: 0, qty: d.reverseSellQty };
+    }
+    if (kind === 'revBuy') {
+      if (!(st.revAvg5 > 0)) return { error: '5일 평균을 먼저 입력해 주세요.' };
+      var bp = round2(round2(st.revAvg5) - 0.01);
+      return { price: bp, qty: floorQty(d.reverseBudget, bp) };
+    }
+    return { error: '알 수 없는 기록 유형입니다.' };
+  }
+
+  function targetBuyDefaults(st, add) {
+    var d = computeDerived(st);
+    var sellPrice = d.limitPrice;
+    var sellQty = d.restQty;
+    var sellAmount = round2(sellPrice * sellQty);
+    var mid = { ticker: st.ticker, splits: st.splits, T: st.T * 0.25, cash: round2(st.cash + sellAmount), shares: st.shares - sellQty, avg: st.avg, revMode: false };
+    var dm = computeDerived(mid);
+    var buyPrice = round2(round2(dm.star) - 0.01);
+    var budget = dm.perBuy * (add === 0.5 ? 0.5 : 1);
+    var buyQty = floorQty(budget, buyPrice);
+    return {
+      sellPrice: sellPrice, sellQty: sellQty, sellAmount: sellAmount,
+      buyPrice: buyPrice, buyQty: buyQty, buyAmount: round2(buyPrice * buyQty),
+      add: add, tMid: st.T * 0.25, tAfter: st.T * 0.25 + add
+    };
+  }
+
+  function snapState(s) {
+    return {
+      T: s.T, cash: s.cash, shares: s.shares, avg: s.avg,
+      revSold: s.revSold || 0, revFirstDay: !!s.revFirstDay, revMode: !!s.revMode
+    };
+  }
+  function buyCore(s, price, qty, amount) {
+    var ns = s.shares + qty;
+    s.avg = ns > 0 ? (s.avg * s.shares + price * qty) / ns : 0;
+    s.shares = ns;
+    s.cash = round2(s.cash - amount);
+  }
+  function sellCore(s, price, qty, amount) {
+    s.shares = Math.max(0, s.shares - qty);
+    s.cash = round2(s.cash + amount);
+    if (s.shares === 0) s.avg = 0;
+  }
+  function applyOp(s, op, splits) {
+    var sp = op.splits || splits || 40;
+    switch (op.kind) {
+      case 'buy':
+        buyCore(s, op.price, op.qty, op.amount);
+        s.T = s.T + op.add;
+        break;
+      case 'quarterSell':
+        sellCore(s, op.price, op.qty, op.amount);
+        s.T = s.T * 0.75;
+        break;
+      case 'targetBuy':
+        sellCore(s, op.sellPrice, op.sellQty, op.sellAmount);
+        s.T = s.T * 0.25;
+        buyCore(s, op.buyPrice, op.buyQty, op.buyAmount);
+        s.T = s.T + op.add;
+        break;
+      case 'revSell':
+        sellCore(s, op.price, op.qty, op.amount);
+        s.revSold = round2((s.revSold || 0) + op.amount);
+        s.T = s.T * (1 - op.ratio);
+        s.revFirstDay = false;
+        break;
+      case 'revBuy':
+        buyCore(s, op.price, op.qty, op.amount);
+        s.T = s.T + (sp - s.T) * 0.25;
+        s.revFirstDay = false;
+        break;
+      case 'none':
+      default:
+        break;
+    }
+    if (!s.revMode && s.T > sp - 1 + 1e-9) { s.revMode = true; s.revFirstDay = true; }
+    return s;
+  }
+  function entryLabel(op) {
+    switch (op.kind) {
+      case 'buy': return op.add === 0.5 ? '절반 매수' : '1회 매수 완료';
+      case 'quarterSell': return '쿼터매도 체결';
+      case 'targetBuy': return op.add === 0.5 ? '지정가 매도 + LOC 절반매수' : '지정가 매도 + LOC 매수';
+      case 'revSell': return '리버스 매도 체결';
+      case 'revBuy': return '리버스 쿼터매수 체결';
+      default: return '미체결';
+    }
+  }
+  function entryDetail(op) {
+    switch (op.kind) {
+      case 'buy':
+      case 'quarterSell':
+      case 'revSell':
+      case 'revBuy':
+        return fmtUsd(op.price) + ' × ' + fmtQty(op.qty) + '주 = ' + fmtUsd(op.amount);
+      case 'targetBuy':
+        return '매도 ' + fmtUsd(op.sellPrice) + ' × ' + op.sellQty + '주 → 매수 ' + fmtUsd(op.buyPrice) + ' × ' + op.buyQty + '주';
+      default:
+        return '변화 없음';
+    }
+  }
+  /* ===== LOGIC END ===== */
+
+  /* ---------- storage ---------- */
+  var P = 'ib4.';
+  var LOGP = 'ib4.log.';
+  var memStore = {};
+  var store = {
+    get: function (k) {
+      var v = null;
+      try { v = localStorage.getItem(P + k); } catch (e) {}
+      if (v !== null) return v;
+      return Object.prototype.hasOwnProperty.call(memStore, k) ? memStore[k] : null;
+    },
+    set: function (k, v) {
+      memStore[k] = String(v);
+      try { localStorage.setItem(P + k, String(v)); } catch (e) {}
+    },
+    del: function (k) {
+      try { localStorage.removeItem(P + k); } catch (e) {}
+      delete memStore[k];
+    }
+  };
+  var sess = {
+    get: function (k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { sessionStorage.setItem(k, String(v)); } catch (e) {} }
+  };
+
+  function numFrom(v, dflt) {
+    if (v === null || v === undefined || v === '') return dflt;
+    var n = Number(String(v).replace(/,/g, ''));
+    return isFinite(n) ? n : dflt;
+  }
+  function loadState() {
+    var sp = Number(store.get('splits'));
+    var splits = (sp === 20 || sp === 30 || sp === 40) ? sp : 40;
+    var ticker = store.get('ticker') === 'TQQQ' ? 'TQQQ' : 'SOXL';
+    return {
+      ticker: ticker,
+      splits: splits,
+      principal: Math.max(0, numFrom(store.get('principal'), 2000)),
+      cash: Math.max(0, numFrom(store.get('cash'), 2000)),
+      shares: Math.max(0, Math.floor(numFrom(store.get('shares'), 0))),
+      avg: Math.max(0, numFrom(store.get('avg'), 0)),
+      T: Math.max(0, numFrom(store.get('t'), 0)),
+      prevClose: Math.max(0, numFrom(store.get('prevClose'), 0)),
+      bigPct: numFrom(store.get('bigPct'), 12),
+      revAvg5: Math.max(0, numFrom(store.get('revAvg5'), 0)),
+      revFirstDay: store.get('revFirstDay') === null ? true : store.get('revFirstDay') === 'true',
+      revSold: Math.max(0, numFrom(store.get('revSold'), 0)),
+      revMode: store.get('revMode') === 'true'
+    };
+  }
+  function saveCore() {
+    store.set('ticker', st.ticker);
+    store.set('splits', st.splits);
+    store.set('principal', st.principal);
+    store.set('cash', st.cash);
+    store.set('shares', st.shares);
+    store.set('avg', st.avg);
+    store.set('t', st.T);
+    store.set('prevClose', st.prevClose);
+    store.set('bigPct', st.bigPct);
+    store.set('revAvg5', st.revAvg5);
+    store.set('revFirstDay', st.revFirstDay ? 'true' : 'false');
+    store.set('revSold', st.revSold);
+    store.set('revMode', st.revMode ? 'true' : 'false');
+  }
+  function loadLogs() {
+    var out = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf(LOGP) === 0) {
+          try {
+            var e = JSON.parse(localStorage.getItem(k));
+            if (e && e.id && e.op) out.push(e);
+          } catch (err) {}
+        }
+      }
+    } catch (err) {}
+    out.sort(function (a, b) { return (a.ts - b.ts) || (String(a.id) < String(b.id) ? -1 : 1); });
+    return out;
+  }
+
+  var st = loadState();
+  var logs = loadLogs();
+  var currentTab = 'today';
+  var confirmDelId = null;
+  var tpOpen = false;
+  var tpAdd = 1;
+  var copyMap = {};
+  var msgTimer = null;
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function parseNum(str) {
+    if (str == null) return NaN;
+    var s = String(str).replace(/[,\s$₩원%주T]/g, '');
+    if (s === '' || s === '.' || s === '-' || s === '+') return NaN;
+    var n = Number(s);
+    return isFinite(n) ? n : NaN;
+  }
+  function todayStr() {
+    var d = new Date();
+    var p = function (n) { return String(n).padStart(2, '0'); };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+  }
+
+  /* ---------- rendering ---------- */
+  function render() {
+    var d = computeDerived(st);
+    renderHero(d);
+    renderSettings(d);
+    renderOrders(d);
+    renderRecord(d);
+    renderTimeline();
+    renderSim(d);
+  }
+
+  function renderHero(d) {
+    var badge = $('heroBadge');
+    var modeLabel = d.mode === 'reverse' ? '리버스모드' : (d.mode === 'early' ? '일반모드 전반전' : '일반모드 후반전');
+    var dotColor = d.mode === 'reverse' ? '#F87171' : (d.mode === 'early' ? '#4ADE80' : '#FBBF24');
+    badge.innerHTML = '<span class="dot" style="background:' + dotColor + '"></span>' + modeLabel;
+    $('heroMeta').textContent = d.ticker + ' · ' + d.splits + '분할 · 목표 +' + d.target + '%';
+
+    var label, figureNum = null, figureText = '', sub;
+    if (d.mode === 'reverse') {
+      label = '리버스 별지점 · 직전 5거래일 종가 평균';
+      if (st.revAvg5 > 0) {
+        figureNum = round2(st.revAvg5);
+        sub = '복귀선 ' + fmtUsd(round2(d.recovery)) + ' (평단 ' + fmtUsd(round2(st.avg)) + ' − ' + d.target + '%)';
+      } else {
+        figureText = '—';
+        sub = '5일 평균을 입력하면 리버스 주문이 계산됩니다';
+      }
+    } else if (d.isFirst) {
+      label = '첫 매수 · 큰수 LOC 가격';
+      if (d.bigPrice > 0) {
+        figureNum = round2(d.bigPrice);
+        sub = '전일 종가 ' + fmtUsd(round2(st.prevClose)) + ' + ' + fmtPlain(st.bigPct) + '% · 1회 매수금 전액';
+      } else {
+        figureText = '—';
+        sub = '전일 종가를 입력하세요 (전일 종가 + 10~15%)';
+      }
+    } else {
+      label = '오늘의 별지점';
+      figureNum = round2(d.star);
+      sub = '평단 ' + fmtUsd(round2(st.avg)) + ' × (1 ' + (d.pct < 0 ? '− ' : '+ ') + Math.abs(d.pct).toFixed(2) + '%)';
+    }
+    $('heroLabel').textContent = label;
+    if (figureText) {
+      $('heroFigure').innerHTML = '<span class="dash">' + figureText + '</span>';
+    } else {
+      $('heroFigure').innerHTML = '<span class="unit">$</span>' + fmtNum2(figureNum);
+    }
+    $('heroSub').textContent = sub;
+
+    var stats = d.mode === 'reverse' ? [
+      ['T값 (회차)', fmtT(d.T)],
+      ['별% (참고)', fmtPct(d.pct)],
+      ['쿼터매수 재원', fmtUsd(d.reverseBudget)],
+      ['잔금', fmtUsd(st.cash)]
+    ] : [
+      ['T값 (회차)', fmtT(d.T)],
+      ['별%', fmtPct(d.pct)],
+      ['1회 매수금', fmtUsd(d.perBuy)],
+      ['잔금', fmtUsd(st.cash)]
+    ];
+    $('heroStats').innerHTML = stats.map(function (s) {
+      return '<div class="hero-stat"><div class="k">' + esc(s[0]) + '</div><div class="v">' + esc(s[1]) + '</div></div>';
+    }).join('');
+    $('heroFoot').textContent = d.mode === 'reverse'
+      ? ('보유 ' + fmtQty(st.shares) + '주 · 평단 ' + fmtUsd(round2(st.avg)) + ' · 리버스 매도 누적 ' + fmtUsd(st.revSold))
+      : ('보유 ' + fmtQty(st.shares) + '주 · 평단 ' + fmtUsd(round2(st.avg)) + ' · 1회 매수금 = 잔금 ÷ (' + d.splits + ' − ' + fmtT(d.T) + ')');
+  }
+
+  function renderSettings(d) {
+    document.querySelectorAll('.seg-btn[data-ticker]').forEach(function (b) {
+      b.classList.toggle('active', b.dataset.ticker === st.ticker);
+    });
+    document.querySelectorAll('.seg-btn[data-splits]').forEach(function (b) {
+      b.classList.toggle('active', Number(b.dataset.splits) === st.splits);
+    });
+    var isFirst = st.avg <= 0 && d.mode !== 'reverse';
+    $('fieldPrevClose').hidden = !isFirst;
+    $('fieldBigPct').hidden = !isFirst;
+    var rev = d.mode === 'reverse';
+    $('fieldRevAvg').hidden = !rev;
+    $('swRevFirstRow').hidden = !rev;
+    $('swRevFirst').checked = !!st.revFirstDay;
+    $('swRevFirstSub').textContent = '첫날은 1/' + (d.splits / 2) + ' MOC 무조건 매도 · 매수 없음';
+
+    $('krwHint').textContent = '≈ ₩' + fmtComma(String(Math.round(st.principal * 1500))) + '원 · 새 사이클이면 잔금도 함께 바뀝니다';
+    var bp = $('bigPctHint');
+    if (st.bigPct < 10 || st.bigPct > 15) {
+      bp.textContent = '권장 범위 10~15% 밖입니다';
+      bp.classList.add('warn');
+    } else {
+      bp.textContent = '권장 10~15% (기본 12%)';
+      bp.classList.remove('warn');
+    }
+    var modeLabel = d.mode === 'reverse' ? '리버스모드' : (d.mode === 'early' ? '일반모드 전반전' : '일반모드 후반전');
+    $('tModeHint').textContent = '현재: ' + modeLabel;
+
+    $('settingsSummary').innerHTML =
+      '<span class="line"><b>' + esc(st.ticker) + '</b> · <b>' + st.splits + '분할</b> · 목표 +' + d.target + '%</span>' +
+      '<span class="line">원금 ' + esc(fmtUsd(st.principal)) + ' · 잔금 ' + esc(fmtUsd(st.cash)) + ' · 보유 ' + fmtQty(st.shares) + '주 · 평단 ' + esc(fmtUsd(round2(st.avg))) + ' · T ' + esc(fmtT(st.T)) +
+      (d.isFirst && !(st.prevClose > 0) ? ' · <span class="sw-warn">전일 종가 미입력</span>' : '') +
+      (st.avg <= 0 && d.mode !== 'reverse' && st.prevClose > 0 ? ' · 전일 종가 ' + esc(fmtUsd(st.prevClose)) : '') +
+      '</span>';
+  }
+
+  var settingsOpen = false;
+  function applySettingsOpen() {
+    $('settingsBody').hidden = !settingsOpen;
+    $('settingsToggle').textContent = settingsOpen ? '접기' : '설정 수정';
+    $('settingsToggle').setAttribute('aria-expanded', settingsOpen ? 'true' : 'false');
+  }
+
+  function orderHtml(o, ticker) {
+    if (o.group === 'info') {
+      return '<div class="order info"><div class="order-head"><span class="order-title">' + esc(o.title) + '</span></div>' +
+        '<div class="order-sub">' + esc(o.sub) + '</div></div>';
+    }
+    var priceHtml = o.price == null
+      ? '<span class="order-price-text">' + esc(o.priceText) + '</span>'
+      : '<span class="order-price">' + esc(fmtUsd(o.price)) + '</span>';
+    var qtyHtml = o.qty > 0
+      ? '<span class="order-qty">× ' + fmtQty(o.qty) + '주</span>'
+      : '<span class="order-qty zero">0주</span>';
+    var amtHtml = (o.amount != null && o.qty > 0) ? '<span class="order-amt">(' + esc(fmtUsd(o.amount)) + ')</span>' : '';
+    var textHtml = '<span class="ot-ticker">' + esc(ticker) + '</span> ' + priceHtml + ' ' + qtyHtml + (amtHtml ? ' ' + amtHtml : '');
+    return '<div class="order ' + esc(o.group) + '" data-oid="' + esc(o.id) + '">' +
+      '<div class="order-main">' +
+        '<div class="order-head"><span class="order-title">' + esc(o.title) + '</span>' +
+          (o.tag ? '<span class="tag' + (o.tag === 'MOC' ? ' strong' : '') + '">' + esc(o.tag) + '</span>' : '') +
+        '</div>' +
+        '<div class="order-text">' + textHtml + '</div>' +
+        '<div class="order-sub">' + esc(o.sub) + '</div>' +
+        (o.warn ? '<div class="order-warn">' + esc(o.warn) + '</div>' : '') +
+      '</div>' +
+      (o.copy ? '<button type="button" class="copy-btn" data-copy="' + esc(o.id) + '">복사</button>' : '') +
+    '</div>';
+  }
+
+  function isUsDst(date) {
+    var y = date.getFullYear();
+    var s = new Date(y, 2, 8);
+    while (s.getDay() !== 0) s.setDate(s.getDate() + 1);
+    var e = new Date(y, 10, 1);
+    while (e.getDay() !== 0) e.setDate(e.getDate() + 1);
+    var x = new Date(y, date.getMonth(), date.getDate());
+    return x >= s && x < e;
+  }
+
+  function renderOrders(d) {
+    var built = buildOrders(st);
+    copyMap = {};
+    var html = '';
+    var lastGroup = null;
+    for (var i = 0; i < built.orders.length; i++) {
+      var o = built.orders[i];
+      if (o.group !== 'info' && o.group !== lastGroup) {
+        lastGroup = o.group;
+        html += '<div class="group-label">' + (o.group === 'buy' ? '매수 주문' : '매도 주문') + '</div>';
+      }
+      if (o.copy) copyMap[o.id] = o.copy;
+      html += orderHtml(o, d.ticker);
+    }
+    $('ordersList').innerHTML = html;
+
+    var dst = isUsDst(new Date());
+    $('timeNote').textContent = '매일 프리장 시작 직후 LOC 주문 · 오늘은 ' + (dst
+      ? '서머타임이라 17:00 KST 시작 (비서머타임 18:00)'
+      : '비서머타임이라 18:00 KST 시작 (서머타임 17:00)') + ' · 주간장 사용 금지';
+
+    var rec = $('recoveryBox');
+    if (d.mode === 'reverse' && st.avg > 0) {
+      var canRecover = st.T <= d.splits - 1 + 1e-9;
+      rec.hidden = false;
+      rec.innerHTML = '<div class="k">일반모드 복귀선</div>' +
+        '<div class="v">' + fmtUsd(round2(d.recovery)) + '</div>' +
+        '<div class="sub">종가가 이 가격 위로 올라오면 다음 날 일반모드 복귀 · 평단 ' + fmtUsd(round2(st.avg)) + ' × (1 − ' + d.target + '%)</div>' +
+        (canRecover
+          ? '<div class="rec-row"><button type="button" class="btn-ghost" id="recoverBtn">일반모드로 복귀</button><span class="hint">복귀 시 T ' + fmtT(st.T) + ' 그대로 승계 · 1회 매수금 = 잔금 ÷ (' + d.splits + ' − T)</span></div>'
+          : '<div class="sub">T가 분할−1보다 크면 자동으로 리버스모드입니다.</div>');
+      if (canRecover) $('recoverBtn').addEventListener('click', recoverToNormal);
+    } else {
+      rec.hidden = true;
+      rec.innerHTML = '';
+    }
+  }
+
+  function renderRecord(d) {
+    var rev = d.mode === 'reverse';
+    var ratioLabel = '1/' + (d.splits / 2);
+    var btn = function (kind, title, sub, wide) {
+      return '<button type="button" class="rec-btn' + (wide ? ' wide' : '') + '" data-rec="' + kind + '">' +
+        '<span class="t">' + title + '</span><span class="s">' + sub + '</span></button>';
+    };
+    var html;
+    if (rev) {
+      html = btn('revSell', '리버스 매도 체결', 'T × (1 − ' + ratioLabel + ')') +
+        btn('revBuy', '리버스 쿼터매수 체결', 'T + (분할 − T) × 0.25') +
+        btn('none', '미체결', '변화 없음', true);
+    } else {
+      html = btn('buyFull', '1회 매수 완료', 'T + 1') +
+        btn('buyHalf', '절반 매수', 'T + 0.5') +
+        btn('quarterSell', '쿼터매도 체결', 'T × 0.75') +
+        btn('targetBuy', '지정가 + LOC 매수', 'T × 0.25 + 1 / +0.5') +
+        btn('none', '미체결', '변화 없음', true);
+    }
+    $('recButtons').innerHTML = html;
+    $('recMode').textContent = rev ? '리버스모드' : (d.mode === 'early' ? '전반전' : '후반전');
+    $('fillPrice').placeholder = rev ? (st.revFirstDay ? 'MOC 체결가 입력' : (st.revAvg5 > 0 ? '비우면 5일 평균' : '체결가 입력')) : '주문표 자동';
+    $('fillQty').placeholder = '주문표 자동';
+    $('fillHint').textContent = rev
+      ? '리버스모드는 실제 체결가·수량을 넣어 주세요. 비워두면 5일 평균(첫날은 없음)과 자동 수량으로 기록됩니다.'
+      : '비워두면 누른 버튼에 맞는 주문표 가격·수량으로 기록되고, 입력하면 그 체결가·수량으로 계산합니다.';
+    if (rev && !$('targetPanel').hidden) { $('targetPanel').hidden = true; tpOpen = false; }
+  }
+
+  function renderTimeline() {
+    $('logCount').textContent = logs.length + '건';
+    $('undoBtn').disabled = logs.length === 0;
+    var list = $('logList');
+    if (logs.length === 0) {
+      list.innerHTML = '<div class="logs-empty">아직 기록이 없습니다. 체결 후 「체결 기록」 버튼을 누르면 T·잔금·평단·보유수량이 자동으로 갱신되고 여기에 쌓입니다.</div>';
+      return;
+    }
+    var rows = [];
+    for (var i = logs.length - 1; i >= 0; i--) {
+      var e = logs[i];
+      var isLast = i === logs.length - 1;
+      if (confirmDelId === e.id) {
+        rows.push('<div class="log confirm">' +
+          '<div class="log-main">' +
+            '<div class="log-label">이 기록을 삭제할까요?</div>' +
+            '<div class="log-detail">' + esc(e.label) + ' · ' + esc(e.detail) + '</div>' +
+            (isLast ? '' : '<div class="log-meta">이후 기록의 T·잔금·평단이 다시 계산됩니다.</div>') +
+          '</div>' +
+          '<div class="log-confirm-btns">' +
+            '<button type="button" class="btn-ghost" data-del-cancel="1">취소</button>' +
+            '<button type="button" class="btn-solid danger" data-del-yes="' + esc(e.id) + '">삭제</button>' +
+          '</div></div>');
+      } else {
+        var mmdd = String(e.date || '').slice(5).replace('-', '.');
+        rows.push('<div class="log">' +
+          '<div class="log-main">' +
+            '<div class="log-top">' +
+              '<span class="log-date">' + esc(mmdd) + '</span>' +
+              '<span class="log-label">' + esc(e.label) + '</span>' +
+              '<span class="log-t">T ' + esc(fmtT(e.tBefore)) + ' → ' + esc(fmtT(e.tAfter)) + '</span>' +
+            '</div>' +
+            '<div class="log-detail">' + esc(e.detail) + '</div>' +
+            '<div class="log-meta">잔금 ' + fmtUsd(e.cashAfter) + ' · 보유 ' + fmtQty(e.sharesAfter) + '주 · 평단 ' + fmtUsd(e.avgAfter) + '</div>' +
+          '</div>' +
+          '<button type="button" class="log-del" data-del="' + esc(e.id) + '" aria-label="이 기록 삭제">삭제</button>' +
+        '</div>');
+      }
+    }
+    list.innerHTML = rows.join('');
+  }
+
+  function buildChart(d) {
+    var W = 340, H = 200, L = 44, R = 12, Tp = 20, B = 26;
+    var splits = d.splits;
+    var ymax = d.target, ymin = -d.target;
+    var X = function (t) { return L + (t / splits) * (W - L - R); };
+    var Y = function (p) { return Tp + ((ymax - p) / (ymax - ymin)) * (H - Tp - B); };
+    var y0 = Y(0);
+    var pts = '';
+    for (var t = 0; t <= splits; t++) {
+      pts += (t === 0 ? 'M' : 'L') + X(t).toFixed(1) + ' ' + Y(starPctOf(d.ticker, splits, t)).toFixed(1) + ' ';
+    }
+    var curT = Math.max(0, Math.min(splits, st.T));
+    var curPct = starPctOf(d.ticker, splits, st.T);
+    var cx = X(curT), cy = Y(curPct);
+    var anchor = curT > splits * 0.72 ? 'end' : (curT < splits * 0.28 ? 'start' : 'middle');
+    var lx = anchor === 'end' ? cx - 7 : (anchor === 'start' ? cx + 7 : cx);
+    var ly = cy < Tp + 26 ? cy + 20 : cy - 11;
+    var halfX = X(splits / 2);
+    var revX = X(splits - 1);
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="T별 별% 변화 차트">' +
+      '<rect class="ch-zone" x="' + revX.toFixed(1) + '" y="' + Tp + '" width="' + (X(splits) - revX).toFixed(1) + '" height="' + (H - Tp - B) + '" rx="3"></rect>' +
+      '<line class="ch-axis" x1="' + L + '" y1="' + y0.toFixed(1) + '" x2="' + (W - R) + '" y2="' + y0.toFixed(1) + '"></line>' +
+      '<line class="ch-grid" x1="' + halfX.toFixed(1) + '" y1="' + Tp + '" x2="' + halfX.toFixed(1) + '" y2="' + (H - B) + '"></line>' +
+      '<line class="ch-grid" x1="' + revX.toFixed(1) + '" y1="' + Tp + '" x2="' + revX.toFixed(1) + '" y2="' + (H - B) + '"></line>' +
+      '<text class="ch-label" x="' + (L - 6) + '" y="' + (Y(ymax) + 4) + '" text-anchor="end">+' + ymax + '%</text>' +
+      '<text class="ch-label" x="' + (L - 6) + '" y="' + (y0 + 4) + '" text-anchor="end">0%</text>' +
+      '<text class="ch-label" x="' + (L - 6) + '" y="' + (Y(ymin) + 4) + '" text-anchor="end">−' + ymax + '%</text>' +
+      '<text class="ch-label" x="' + X(splits / 4).toFixed(1) + '" y="12" text-anchor="middle">전반전</text>' +
+      '<text class="ch-label" x="' + X(splits * 0.75 - 0.5).toFixed(1) + '" y="12" text-anchor="middle">후반전</text>' +
+      '<text class="ch-label" x="' + L + '" y="' + (H - 8) + '" text-anchor="start">0</text>' +
+      '<text class="ch-label" x="' + halfX.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + (splits / 2) + '</text>' +
+      '<text class="ch-label" x="' + X(splits).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="end">' + splits + '</text>' +
+      '<path class="ch-line" d="' + pts + '"></path>' +
+      '<circle class="ch-now-ring" cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="6"></circle>' +
+      '<circle class="ch-now" cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="3.5"></circle>' +
+      '<text class="ch-now-label" x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="' + anchor + '">T ' + esc(fmtT(st.T)) + ' · ' + esc(fmtPct(curPct)) + '</text>' +
+    '</svg>';
+  }
+
+  function renderSim(d) {
+    $('simMeta').textContent = d.ticker + ' · ' + d.splits + '분할 · 목표 +' + d.target + '%';
+    $('simChart').innerHTML = buildChart(d);
+    $('simLegend').textContent = '파란 선 = 별% (목표 +' + d.target + '%) · 점선 = 전반전/후반전 전환(T = 분할÷2)과 리버스 진입(T > 분할−1) · 연한 음영 = 리버스 구간';
+    var rows = [];
+    var cur = Math.abs(st.T - Math.round(st.T)) < 1e-9 ? Math.round(st.T) : null;
+    for (var t = 0; t <= d.splits; t++) {
+      var pct = starPctOf(d.ticker, d.splits, t);
+      var star = st.avg > 0 ? fmtUsd(round2(starPriceOf(st.avg, pct))) : '—';
+      var left = d.splits - t;
+      var pb = perBuyOf(st.cash, d.splits, t);
+      var m = modeOf(t, d.splits, false);
+      var mLbl = m === 'reverse' ? '리버스' : (m === 'early' ? '전반전' : '후반전');
+      var isCur = cur === t;
+      rows.push('<tr class="' + (isCur ? 'cur ' : '') + (m === 'reverse' ? 'rev' : '') + '">' +
+        '<td>' + t + (isCur ? '<span class="cur-tag">현재</span>' : '') + '</td>' +
+        '<td class="' + (pct < 0 ? 'neg' : '') + '">' + fmtPct(pct) + '</td>' +
+        '<td>' + star + '</td>' +
+        '<td>' + left + '</td>' +
+        '<td>' + fmtUsd(pb) + '</td>' +
+        '<td class="mode">' + mLbl + '</td>' +
+      '</tr>');
+    }
+    $('simTbody').innerHTML = rows.join('');
+    var modeLabel = d.mode === 'reverse' ? '리버스모드' : (d.mode === 'early' ? '일반모드 전반전' : '일반모드 후반전');
+    $('simSide').innerHTML = '<div class="sim-side-box">' +
+      '<div class="kv-row"><span>현재 T</span><b>' + esc(fmtT(st.T)) + ' · ' + modeLabel + '</b></div>' +
+      '<div class="kv-row"><span>별%</span><b>' + esc(fmtPct(d.pct)) + '</b></div>' +
+      '<div class="kv-row"><span>별지점</span><b>' + (st.avg > 0 ? esc(fmtUsd(round2(d.star))) : '— (평단 입력 필요)') + '</b></div>' +
+      '<div class="kv-row"><span>남은 회차 (분할 − T)</span><b>' + esc(fmtPlain(Math.max(0, d.splits - st.T))) + '</b></div>' +
+      '<div class="kv-row"><span>' + (d.mode === 'reverse' ? '쿼터매수 재원 (잔금 ÷ 4)' : '1회 매수금') + '</span><b>' + esc(fmtUsd(d.mode === 'reverse' ? d.reverseBudget : d.perBuy)) + '</b></div>' +
+      '<div class="kv-row"><span>복귀선 (평단 −' + d.target + '%)</span><b>' + (st.avg > 0 ? esc(fmtUsd(round2(d.recovery))) : '—') + '</b></div>' +
+      '</div>' +
+      '<p class="hint">표의 별지점은 현재 평단 ' + fmtUsd(round2(st.avg)) + '과 현재 잔금 ' + fmtUsd(st.cash) + ' 기준입니다.' + (cur === null ? ' 현재 T = ' + esc(fmtT(st.T)) + ' (표는 정수 T 기준).' : '') + '</p>';
+  }
+
+  /* ---------- messages / clipboard ---------- */
+  function showMsg(text, kind) {
+    var el = $('recMsg');
+    el.textContent = text;
+    el.className = 'rec-msg ' + (kind || 'ok');
+    if (msgTimer) clearTimeout(msgTimer);
+    msgTimer = setTimeout(function () { el.textContent = ''; el.className = 'rec-msg'; }, 6000);
+  }
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '0'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus(); ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+  var copyMsgTimer = null;
+  function showCopyMsg(text, warn) {
+    var el = $('copyMsg');
+    el.textContent = text || '';
+    el.className = 'copy-msg' + (warn ? ' warn' : '');
+    if (copyMsgTimer) clearTimeout(copyMsgTimer);
+    copyMsgTimer = setTimeout(function () { el.textContent = ''; el.className = 'copy-msg'; }, 7000);
+  }
+  function selectOrderText(el) {
+    try {
+      if (!window.getSelection || !document.createRange) return false;
+      var sel = window.getSelection();
+      if (!sel) return false;
+      sel.removeAllRanges();
+      var range = document.createRange();
+      range.selectNodeContents(el);
+      sel.addRange(range);
+      return true;
+    } catch (e) { return false; }
+  }
+  function copyText(text, btn, onFail) {
+    var done = function () {
+      showCopyMsg('주문을 복사했습니다.', false);
+      if (!btn) return;
+      var old = btn.textContent;
+      btn.textContent = '복사됨';
+      btn.classList.add('copied');
+      setTimeout(function () { btn.textContent = old; btn.classList.remove('copied'); }, 1300);
+    };
+    var fail = function () {
+      if (onFail) onFail();
+      else showCopyMsg('이 화면에서는 복사 버튼을 쓸 수 없습니다. 주문을 길게 눌러 직접 복사해 주세요.', true);
+    };
+    if (fallbackCopy(text)) {
+      done();
+    } else {
+      fail();
+    }
+  }
+
+  /* ---------- inputs sync ---------- */
+  function syncInputs() {
+    $('inPrincipal').value = fmtPlain(st.principal);
+    $('inCash').value = fmtPlain(st.cash);
+    $('inShares').value = String(st.shares);
+    $('inAvg').value = fmtPlain(st.avg);
+    $('inT').value = fmtT(st.T);
+    $('inPrevClose').value = st.prevClose > 0 ? fmtPlain(st.prevClose) : '';
+    $('inBigPct').value = fmtPlain(st.bigPct);
+    $('inRevAvg5').value = st.revAvg5 > 0 ? fmtPlain(st.revAvg5) : '';
+    $('swRevFirst').checked = !!st.revFirstDay;
+  }
+
+  function bindField(id, opts) {
+    var el = $(id);
+    el.addEventListener('input', function () {
+      var raw = el.value.trim();
+      var v = parseNum(raw);
+      if (!isFinite(v)) {
+        if (raw === '' && opts.emptyZero) {
+          st[opts.key] = 0;
+          store.set(opts.storeKey, 0);
+          render();
+        }
+        return;
+      }
+      var val = v;
+      if (opts.integer) val = Math.floor(val);
+      if (opts.min !== undefined) val = Math.max(opts.min, val);
+      if (opts.max !== undefined) val = Math.min(opts.max, val);
+      st[opts.key] = val;
+      store.set(opts.storeKey, val);
+      render();
+    });
+    el.addEventListener('blur', function () { syncInputs(); });
+  }
+
+  /* ---------- record actions ---------- */
+  function getFill(kind) {
+    var priceRaw = $('fillPrice').value.trim();
+    var qtyRaw = $('fillQty').value.trim();
+    var def = fillDefaults(st, kind);
+    if (def.error) return { error: def.error };
+    var price, qty;
+    if (priceRaw !== '') {
+      price = parseNum(priceRaw);
+      if (!isFinite(price) || price <= 0) return { error: '체결가를 숫자로 입력해 주세요.' };
+    } else {
+      price = def.price;
+    }
+    if (qtyRaw !== '') {
+      var q = parseNum(qtyRaw);
+      if (!isFinite(q) || q < 1) return { error: '수량은 1주 이상이어야 합니다.' };
+      if (Math.abs(q - Math.round(q)) > 1e-9) return { error: '수량은 정수(주)로 입력해 주세요.' };
+      qty = Math.round(q);
+    } else {
+      qty = def.qty;
+    }
+    if (!(price > 0)) return { error: kind === 'revSell' ? '체결가를 입력해 주세요 (MOC 체결가).' : '체결가를 입력해 주세요.' };
+    if (!(qty >= 1)) return { error: '자동 계산 수량이 0주입니다. 체결가·수량을 직접 입력해 주세요.' };
+    return { price: round4(price), qty: qty };
+  }
+
+  function recordOp(op, msgText) {
+    confirmDelId = null;
+    var before = snapState(st);
+    var s = snapState(st);
+    applyOp(s, op, st.splits);
+    if (s.cash < -0.005 || s.shares < 0) { showMsg('잔금·보유 수량이 부족합니다.', 'err'); return; }
+    var id = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
+    var entry = {
+      id: id, ts: Date.now(), date: todayStr(),
+      label: entryLabel(op), detail: entryDetail(op),
+      op: op, before: before,
+      tBefore: before.T, tAfter: s.T,
+      cashAfter: s.cash, sharesAfter: s.shares, avgAfter: s.avg
+    };
+    if (!store.get('cycle')) {
+      store.set('cycle', JSON.stringify({
+        T: before.T, cash: before.cash, shares: before.shares, avg: before.avg,
+        revSold: before.revSold, revFirstDay: before.revFirstDay, revMode: before.revMode,
+        splits: st.splits, ticker: st.ticker
+      }));
+    }
+    st.T = s.T; st.cash = s.cash; st.shares = s.shares; st.avg = s.avg;
+    st.revSold = s.revSold; st.revFirstDay = s.revFirstDay; st.revMode = s.revMode;
+    store.set('log.' + id, JSON.stringify(entry));
+    logs.push(entry);
+    saveCore();
+    syncInputs();
+    render();
+    showMsg(msgText || ('기록됨 · ' + entry.label + ' · T ' + fmtT(entry.tBefore) + ' → ' + fmtT(entry.tAfter)), 'ok');
+  }
+
+  function handleRecord(kind) {
+    if (kind === 'none') {
+      recordOp({ kind: 'none' }, '미체결로 기록했습니다. 변화 없음.');
+      return;
+    }
+    var f = getFill(kind);
+    if (f.error) { showMsg(f.error, 'err'); return; }
+    var amount = round2(f.price * f.qty);
+    if (kind === 'buyFull' || kind === 'buyHalf') {
+      if (amount > st.cash + 0.005) { showMsg('잔금 ' + fmtUsd(st.cash) + '보다 체결금액 ' + fmtUsd(amount) + '이 큽니다.', 'err'); return; }
+      recordOp({ kind: 'buy', add: kind === 'buyHalf' ? 0.5 : 1, price: f.price, qty: f.qty, amount: amount });
+    } else if (kind === 'quarterSell') {
+      if (f.qty > st.shares) { showMsg('보유 ' + st.shares + '주보다 많이 팔 수 없습니다.', 'err'); return; }
+      recordOp({ kind: 'quarterSell', price: f.price, qty: f.qty, amount: amount });
+    } else if (kind === 'revSell') {
+      if (f.qty > st.shares) { showMsg('보유 ' + st.shares + '주보다 많이 팔 수 없습니다.', 'err'); return; }
+      recordOp({ kind: 'revSell', price: f.price, qty: f.qty, amount: amount, ratio: reverseRatioOf(st.splits) });
+    } else if (kind === 'revBuy') {
+      if (amount > st.cash + 0.005) { showMsg('잔금 ' + fmtUsd(st.cash) + '보다 체결금액 ' + fmtUsd(amount) + '이 큽니다.', 'err'); return; }
+      recordOp({ kind: 'revBuy', price: f.price, qty: f.qty, amount: amount, splits: st.splits });
+    }
+    if (!f.error) {
+      $('fillPrice').value = '';
+      $('fillQty').value = '';
+    }
+  }
+
+  function openTargetPanel(open) {
+    tpOpen = open;
+    $('targetPanel').hidden = !open;
+    if (open) fillTargetPanel();
+  }
+  function fillTargetPanel() {
+    var def = targetBuyDefaults(st, tpAdd);
+    $('tpSellPrice').value = fmtPlain(def.sellPrice);
+    $('tpSellQty').value = String(def.sellQty);
+    $('tpBuyPrice').value = fmtPlain(def.buyPrice);
+    $('tpBuyQty').value = String(def.buyQty);
+    document.querySelectorAll('[data-tp-add]').forEach(function (b) {
+      b.classList.toggle('active', Number(b.dataset.tpAdd) === tpAdd);
+    });
+    $('tpSummary').textContent = 'T ' + fmtT(st.T) + ' → (지정가 매도 후) T ' + fmtT(st.T * 0.25) + ' → (LOC 매수 후) T ' + fmtT(st.T * 0.25 + tpAdd);
+    $('tpWarn').textContent = def.sellQty < 1
+      ? '보유 수량이 부족해 지정가 매도 수량이 0주입니다.'
+      : (def.buyQty < 1 ? '매수 수량이 0주입니다. 가격을 확인하거나 수량을 직접 입력하세요.' : '');
+  }
+  function submitTarget() {
+    var sp = parseNum($('tpSellPrice').value);
+    var sq = parseNum($('tpSellQty').value);
+    var bp = parseNum($('tpBuyPrice').value);
+    var bq = parseNum($('tpBuyQty').value);
+    if (!(sp > 0)) { showMsg('지정가 매도가를 입력해 주세요.', 'err'); return; }
+    if (!(sq >= 1) || Math.abs(sq - Math.round(sq)) > 1e-9) { showMsg('매도 수량은 1주 이상의 정수여야 합니다.', 'err'); return; }
+    if (Math.round(sq) > st.shares) { showMsg('보유 ' + st.shares + '주보다 많이 팔 수 없습니다.', 'err'); return; }
+    if (!(bp > 0)) { showMsg('LOC 매수가를 입력해 주세요.', 'err'); return; }
+    if (!(bq >= 1) || Math.abs(bq - Math.round(bq)) > 1e-9) { showMsg('매수 수량은 1주 이상의 정수여야 합니다.', 'err'); return; }
+    var sqi = Math.round(sq), bqi = Math.round(bq);
+    var sellAmount = round2(sp * sqi);
+    var buyAmount = round2(bp * bqi);
+    if (buyAmount > st.cash + sellAmount + 0.005) { showMsg('매도 대금을 더해도 매수 금액이 부족합니다.', 'err'); return; }
+    openTargetPanel(false);
+    recordOp({
+      kind: 'targetBuy', add: tpAdd === 0.5 ? 0.5 : 1,
+      sellPrice: round4(sp), sellQty: sqi, sellAmount: sellAmount,
+      buyPrice: round4(bp), buyQty: bqi, buyAmount: buyAmount, splits: st.splits
+    });
+  }
+
+  function deleteLog(id) {
+    var idx = -1;
+    for (var i = 0; i < logs.length; i++) { if (logs[i].id === id) { idx = i; break; } }
+    if (idx < 0) return;
+    var wasLast = idx === logs.length - 1;
+    if (wasLast) {
+      var e = logs[idx];
+      if (e.before) {
+        st.T = e.before.T; st.cash = e.before.cash; st.shares = e.before.shares; st.avg = e.before.avg;
+        st.revSold = e.before.revSold; st.revFirstDay = e.before.revFirstDay; st.revMode = e.before.revMode;
+      }
+      logs.splice(idx, 1);
+      store.del('log.' + id);
+      if (logs.length === 0) store.del('cycle');
+      saveCore();
+      confirmDelId = null;
+      syncInputs(); render();
+      showMsg('기록을 삭제하고 T ' + fmtT(st.T) + '로 되돌렸습니다.', 'ok');
+    } else {
+      logs.splice(idx, 1);
+      store.del('log.' + id);
+      recomputeLogs();
+      confirmDelId = null;
+      syncInputs(); render();
+      showMsg('기록을 삭제하고 이후 기록을 다시 계산했습니다.', 'ok');
+    }
+  }
+
+  function recomputeLogs() {
+    var cyc = null;
+    try { cyc = JSON.parse(store.get('cycle') || 'null'); } catch (e) { cyc = null; }
+    var s;
+    if (cyc) {
+      s = { T: cyc.T, cash: cyc.cash, shares: cyc.shares, avg: cyc.avg, revSold: cyc.revSold || 0, revFirstDay: !!cyc.revFirstDay, revMode: !!cyc.revMode };
+    } else if (logs.length) {
+      s = Object.assign({}, logs[0].before);
+    } else {
+      return;
+    }
+    var splits = (cyc && cyc.splits) ? cyc.splits : st.splits;
+    for (var i = 0; i < logs.length; i++) {
+      var e = logs[i];
+      e.before = snapState(s);
+      e.tBefore = s.T;
+      applyOp(s, e.op, splits);
+      e.tAfter = s.T; e.cashAfter = s.cash; e.sharesAfter = s.shares; e.avgAfter = s.avg;
+      store.set('log.' + e.id, JSON.stringify(e));
+    }
+    st.T = s.T; st.cash = s.cash; st.shares = s.shares; st.avg = s.avg;
+    st.revSold = s.revSold; st.revFirstDay = s.revFirstDay; st.revMode = s.revMode;
+    saveCore();
+  }
+
+  function undoLast() {
+    if (!logs.length) return;
+    deleteLog(logs[logs.length - 1].id);
+  }
+
+  function recoverToNormal() {
+    st.revMode = false;
+    st.revFirstDay = true;
+    store.set('revMode', 'false');
+    store.set('revFirstDay', 'true');
+    syncInputs(); render();
+    showMsg('일반모드로 복귀했습니다 · T ' + fmtT(st.T) + ' 그대로 승계', 'ok');
+  }
+
+  function doReset() {
+    for (var i = 0; i < logs.length; i++) store.del('log.' + logs[i].id);
+    logs = [];
+    store.del('cycle');
+    st.T = 0; st.cash = st.principal; st.shares = 0; st.avg = 0;
+    st.revSold = 0; st.revFirstDay = true; st.revMode = false; st.revAvg5 = 0; st.prevClose = 0;
+    saveCore();
+    confirmDelId = null;
+    $('resetConfirm').hidden = true;
+    syncInputs(); render();
+    showMsg('사이클을 초기화했습니다 · T=0 · 잔금 ' + fmtUsd(st.cash), 'ok');
+  }
+
+  /* ---------- tabs ---------- */
+  function applyTab(name) {
+    currentTab = name;
+    sess.set('ib4.tab', name);
+    document.querySelectorAll('.tab').forEach(function (b) {
+      var on = b.dataset.tab === name;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('.panel').forEach(function (p) {
+      p.hidden = p.id !== 'panel-' + name;
+    });
+  }
+
+  /* ---------- events ---------- */
+  document.querySelectorAll('.tab').forEach(function (b) {
+    b.addEventListener('click', function () {
+      applyTab(b.dataset.tab);
+      window.scrollTo(0, 0);
+    });
+  });
+  document.querySelectorAll('.seg-btn[data-ticker]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (st.ticker === b.dataset.ticker) return;
+      st.ticker = b.dataset.ticker;
+      store.set('ticker', st.ticker);
+      render();
+    });
+  });
+  document.querySelectorAll('.seg-btn[data-splits]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var sp = Number(b.dataset.splits);
+      if (st.splits === sp) return;
+      var wasRev = st.revMode || st.T > st.splits - 1 + 1e-9;
+      st.splits = sp;
+      if (!wasRev && st.T > st.splits - 1 + 1e-9) {
+        st.revMode = true; st.revFirstDay = true;
+        store.set('revMode', 'true'); store.set('revFirstDay', 'true');
+      }
+      store.set('splits', st.splits);
+      render();
+    });
+  });
+
+  $('inPrincipal').addEventListener('input', function () {
+    var v = parseNum($('inPrincipal').value);
+    var oldP = st.principal;
+    st.principal = isFinite(v) ? Math.max(0, v) : 0;
+    store.set('principal', st.principal);
+    var fresh = logs.length === 0 && st.T === 0 && st.shares === 0 && st.avg === 0;
+    if (fresh && Math.abs(st.cash - oldP) < 0.005) {
+      st.cash = st.principal;
+      store.set('cash', st.cash);
+      $('inCash').value = fmtPlain(st.cash);
+    }
+    render();
+  });
+  $('inPrincipal').addEventListener('blur', function () { syncInputs(); });
+
+  $('inT').addEventListener('input', function () {
+    var v = parseNum($('inT').value);
+    if (!isFinite(v)) return;
+    var wasMode = modeOf(st.T, st.splits, st.revMode);
+    st.T = Math.max(0, v);
+    if (wasMode !== 'reverse' && st.T > st.splits - 1 + 1e-9) {
+      st.revMode = true; st.revFirstDay = true;
+      store.set('revMode', 'true'); store.set('revFirstDay', 'true');
+    }
+    store.set('t', st.T);
+    render();
+  });
+  $('inT').addEventListener('blur', function () { syncInputs(); });
+
+  bindField('inCash', { key: 'cash', storeKey: 'cash', min: 0 });
+  bindField('inShares', { key: 'shares', storeKey: 'shares', min: 0, integer: true });
+  bindField('inAvg', { key: 'avg', storeKey: 'avg', min: 0 });
+  bindField('inPrevClose', { key: 'prevClose', storeKey: 'prevClose', min: 0, emptyZero: true });
+  bindField('inBigPct', { key: 'bigPct', storeKey: 'bigPct' });
+  bindField('inRevAvg5', { key: 'revAvg5', storeKey: 'revAvg5', min: 0, emptyZero: true });
+
+  $('swRevFirst').addEventListener('change', function (e) {
+    st.revFirstDay = e.target.checked;
+    store.set('revFirstDay', st.revFirstDay ? 'true' : 'false');
+    render();
+  });
+
+  $('ordersList').addEventListener('click', function (ev) {
+    var btn = ev.target.closest('[data-copy]');
+    if (!btn) return;
+    var text = copyMap[btn.dataset.copy];
+    if (!text) return;
+    var row = btn.closest ? btn.closest('.order') : null;
+    var textEl = row && row.querySelector ? row.querySelector('.order-text') : null;
+    copyText(text, btn, function () {
+      var ok = textEl ? selectOrderText(textEl) : false;
+      showCopyMsg(ok
+        ? '이 화면에서는 복사 버튼이 동작하지 않아 주문 내용을 선택했습니다. 길게 눌러 복사해 주세요.'
+        : '이 화면에서는 복사 버튼이 동작하지 않습니다. 주문 내용을 길게 눌러 복사해 주세요.', true);
+    });
+  });
+  $('copyAllBtn').addEventListener('click', function () {
+    var d = computeDerived(st);
+    var built = buildOrders(st);
+    var lines = [];
+    var head = '무한매수법 V4.0 · ' + d.ticker + ' ' + d.splits + '분할 · T=' + fmtT(d.T) + ' · ' + todayStr();
+    lines.push(head);
+    for (var i = 0; i < built.orders.length; i++) {
+      if (built.orders[i].copy) lines.push(built.orders[i].copy);
+    }
+    if (lines.length <= 1) { showCopyMsg('복사할 주문이 없습니다.', true); return; }
+    copyText(lines.join('\n'), $('copyAllBtn'), function () {
+      var ok = selectOrderText($('ordersList'));
+      showCopyMsg(ok
+        ? '이 화면에서는 복사 버튼이 동작하지 않아 주문표를 선택했습니다. 길게 눌러 복사해 주세요.'
+        : '이 화면에서는 복사 버튼이 동작하지 않습니다. 주문을 길게 눌러 복사해 주세요.', true);
+    });
+  });
+
+  $('recButtons').addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-rec]');
+    if (!b) return;
+    var kind = b.dataset.rec;
+    if (kind === 'targetBuy') { openTargetPanel(!tpOpen); return; }
+    handleRecord(kind);
+  });
+  document.querySelectorAll('[data-tp-add]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      tpAdd = Number(b.dataset.tpAdd) === 0.5 ? 0.5 : 1;
+      fillTargetPanel();
+    });
+  });
+  $('tpCancel').addEventListener('click', function () { openTargetPanel(false); });
+  $('tpSubmit').addEventListener('click', submitTarget);
+
+  $('undoBtn').addEventListener('click', undoLast);
+
+  $('logList').addEventListener('click', function (ev) {
+    var delBtn = ev.target.closest('[data-del]');
+    if (delBtn) { confirmDelId = delBtn.dataset.del; renderTimeline(); return; }
+    var yesBtn = ev.target.closest('[data-del-yes]');
+    if (yesBtn) { deleteLog(yesBtn.dataset.delYes); return; }
+    var cancelBtn = ev.target.closest('[data-del-cancel]');
+    if (cancelBtn) { confirmDelId = null; renderTimeline(); return; }
+  });
+
+  $('resetBtn').addEventListener('click', function () {
+    $('resetText').textContent = '기록 ' + logs.length + '건이 모두 삭제되고 T=0 · 보유 0주 · 평단 $0 · 잔금 ' + fmtUsd(st.principal) + '(원금) 상태로 돌아갑니다. 되돌릴 수 없습니다.';
+    $('resetConfirm').hidden = false;
+  });
+  $('resetCancel').addEventListener('click', function () { $('resetConfirm').hidden = true; });
+  $('resetYes').addEventListener('click', doReset);
+
+  $('settingsToggle').addEventListener('click', function () {
+    settingsOpen = !settingsOpen;
+    sess.set('ib4.setOpen', settingsOpen ? '1' : '0');
+    applySettingsOpen();
+  });
+
+  /* ---------- init ---------- */
+  var savedTab = sess.get('ib4.tab');
+  if (savedTab === 'today' || savedTab === 'sim' || savedTab === 'guide') currentTab = savedTab;
+  settingsOpen = sess.get('ib4.setOpen') === '1';
+  syncInputs();
+  applySettingsOpen();
+  render();
+  applyTab(currentTab);
+})();
+</script>
+
+<script>
+(function () {
+  /* 기록 저장 확인: 일부 휴대폰 파일 열기(content://)나 시크릿 창에서는 localStorage가 막혀요 */
+  var ok = true;
+  try { localStorage.setItem('ib4.__probe', '1'); localStorage.removeItem('ib4.__probe'); } catch (e) { ok = false; }
+  if (!ok) {
+    var b = document.createElement('div');
+    b.className = 'storage-warn';
+    b.setAttribute('role', 'alert');
+    b.textContent = '⚠ 지금 여는 방식에서는 닫으면 기록이 사라질 수 있어요. 휴대폰은 https 주소로 열어 "홈 화면에 추가"한 앱에서, PC는 크롬에서 이 파일을 열어 주세요. (지금 화면에서는 임시로 저장됩니다)';
+    var w = document.querySelector('.wrap');
+    if (w && w.parentNode) w.parentNode.insertBefore(b, w);
+  }
+})();
+</script>
+</body>
+<script>
+(function () {
+  var btn = document.getElementById('installBtn');
+  var deferred = null;
+  var standalone = false;
+  try { standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true; } catch (e) {}
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferred = e;
+    if (btn && !standalone) btn.hidden = false;
+  });
+  if (btn) btn.addEventListener('click', function () {
+    if (!deferred) { btn.hidden = true; return; }
+    deferred.prompt();
+    if (deferred.userChoice && deferred.userChoice.then) {
+      deferred.userChoice.then(function () { deferred = null; btn.hidden = true; });
+    } else { deferred = null; btn.hidden = true; }
+  });
+  window.addEventListener('appinstalled', function () { if (btn) btn.hidden = true; });
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js').catch(function () {}); });
+  }
+})();
+</script>
+</body>
+</html>

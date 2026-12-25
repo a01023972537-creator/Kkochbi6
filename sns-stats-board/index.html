@@ -1,0 +1,2123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1E2748">
+<meta name="description" content="유튜브·틱톡·인스타그램·당근의 조회수와 반응을 한눈에 보는 내 4채널 반응 보드">
+<meta name="robots" content="noindex, nofollow">
+<title>내 4채널 반응 보드</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="반응보드">
+<style>
+:root{
+  --bg:#F7F3EA;
+  --bg-deep:#EFE7D6;
+  --card:#FFFFFF;
+  --navy:#1E2748;
+  --navy-2:#2C3766;
+  --navy-3:#3B4880;
+  --navy-soft:#ECEEF7;
+  --gold:#DFA733;
+  --gold-2:#F0C25C;
+  --gold-dark:#8C5F0A;
+  --gold-soft:#FBF1D9;
+  --gold-line:#F0DFB4;
+  --ink:#1B2140;
+  --ink-2:#3A3F58;
+  --muted:#6C6A78;
+  --line:#E9DFCB;
+  --line-2:#F3EDE0;
+  --red:#B43A3A;
+  --red-soft:#FBEAEA;
+  --green:#256B4E;
+  --green-soft:#E4F3EC;
+  --radius:20px;
+  --shadow:0 1px 2px rgba(30,39,72,.05), 0 8px 22px rgba(30,39,72,.07);
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Segoe UI",sans-serif;
+  font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased;
+}
+body.sheet-open{overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:none;padding:0;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+input,select{font:inherit;color:inherit}
+.num{font-variant-numeric:tabular-nums}
+
+.app{max-width:680px;margin:0 auto;padding:0 14px calc(96px + env(safe-area-inset-bottom));min-height:100vh}
+
+/* ---------- header ---------- */
+.top{
+  position:sticky;top:0;z-index:30;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:calc(12px + env(safe-area-inset-top)) 2px 10px;
+  background:linear-gradient(180deg, var(--bg) 82%, rgba(247,243,234,0));
+}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-mark{
+  flex:none;width:40px;height:40px;border-radius:12px;
+  background:linear-gradient(180deg,var(--navy-2),var(--navy));
+  display:flex;align-items:flex-end;justify-content:center;gap:3px;padding-bottom:8px;
+  box-shadow:0 3px 8px rgba(30,39,72,.24);
+}
+.brand-mark i{display:block;width:5px;border-radius:2px 2px 1px 1px;background:var(--gold-2)}
+.brand-mark i:nth-child(1){height:7px}
+.brand-mark i:nth-child(2){height:11px}
+.brand-mark i:nth-child(3){height:15px;background:var(--gold)}
+.brand-text{min-width:0}
+.brand h1{font-size:19.5px;font-weight:800;letter-spacing:-.02em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-sub{margin-top:1px;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn-install{
+  flex:none;min-height:44px;padding:0 14px;border-radius:12px;
+  background:var(--navy);color:#fff;font-size:13.5px;font-weight:700;
+  box-shadow:0 2px 6px rgba(30,39,72,.25);
+  transition:transform .08s ease, background .15s;
+}
+.btn-install:active{transform:scale(.96);background:#141B36}
+
+/* ---------- layout ---------- */
+.top-grid{display:grid;gap:12px}
+@media (min-width:840px){
+  .app{max-width:920px;padding-left:20px;padding-right:20px}
+  .top-grid{grid-template-columns:1.12fr .88fr;align-items:stretch}
+}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  border-radius:24px;padding:20px 18px 18px;
+  background:linear-gradient(160deg, #263165 0%, #1E2748 52%, #171E3A 100%);
+  color:#fff;box-shadow:0 10px 26px rgba(23,30,58,.24);
+}
+.hero::after{
+  content:"";position:absolute;right:-46px;top:-52px;width:170px;height:170px;border-radius:50%;
+  background:radial-gradient(circle, rgba(240,194,92,.24), rgba(240,194,92,0) 68%);pointer-events:none;
+}
+.hero-kicker{font-size:12.5px;font-weight:500;color:rgba(255,255,255,.74);line-height:1.5;letter-spacing:-.01em}
+.hero-label{margin-top:14px;font-size:13.5px;font-weight:600;color:rgba(255,255,255,.78)}
+.hero-num{display:flex;align-items:baseline;gap:4px;margin-top:2px;line-height:1.08}
+.hero-num #kpiViews{
+  font-size:clamp(46px, 13.5vw, 62px);font-weight:800;letter-spacing:-.03em;
+  font-variant-numeric:tabular-nums;color:#fff;
+}
+.hero-num .unit{font-size:24px;font-weight:700;color:var(--gold-2);margin-left:1px}
+.hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:14px}
+.hs{
+  background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.11);
+  border-radius:13px;padding:8px 8px 7px;min-width:0;
+}
+.hs > span{display:block;font-size:11.5px;font-weight:500;color:rgba(255,255,255,.68);line-height:1.3;white-space:nowrap}
+.hs b{display:flex;align-items:baseline;gap:1px;margin-top:1px;font-size:15.5px;font-weight:800;letter-spacing:-.01em;color:#fff;white-space:nowrap;line-height:1.25}
+.hs b small{font-size:11.5px;font-weight:600;color:rgba(255,255,255,.72)}
+.hero-actions{display:flex;align-items:center;gap:10px;margin-top:16px}
+.btn-check{
+  min-height:46px;padding:0 22px;border-radius:14px;
+  background:linear-gradient(180deg,var(--gold-2),var(--gold));
+  color:#1E2748;font-size:15.5px;font-weight:800;letter-spacing:-.01em;
+  box-shadow:0 4px 12px rgba(223,167,51,.32);
+  transition:transform .08s ease, filter .15s;
+}
+.btn-check:active{transform:scale(.97);filter:brightness(.96)}
+.btn-check:disabled{opacity:.72;cursor:default}
+.hero-note{margin-top:12px;font-size:12.5px;color:rgba(255,255,255,.66);line-height:1.45}
+
+/* ---------- channels ---------- */
+.channels{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 13px 13px;box-shadow:var(--shadow);min-width:0}
+.card-title{font-size:16px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.channels .card-title{margin:0 3px 10px}
+.ch-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ch-item{
+  display:flex;align-items:center;gap:8px;min-height:58px;padding:9px 10px;
+  border-radius:14px;background:#FBF8F1;border:1px solid var(--line-2);min-width:0;
+  transition:transform .08s ease, border-color .15s, background .15s;
+}
+a.ch-item:active{transform:scale(.97);background:var(--gold-soft)}
+a.ch-item:hover{border-color:var(--gold-line)}
+.ch-dot{flex:none;width:9px;height:9px;border-radius:50%}
+.ch-text{min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.ch-text b{font-size:13.5px;font-weight:800;letter-spacing:-.01em}
+.ch-text small{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch-go{flex:none;margin-left:auto;font-size:14px;color:var(--muted);font-weight:700}
+.ch-sub{margin:4px 2px 0;padding-left:2px;font-size:11.5px;font-weight:600;color:var(--gold-dark)}
+.ch-sub a{display:inline-flex;align-items:center;min-height:28px;padding:0 4px;text-decoration:underline;text-underline-offset:2px}
+.ch-cell{min-width:0}
+
+/* ---------- cards ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 14px 14px;box-shadow:var(--shadow);min-width:0}
+.card-sub{margin:5px 2px 12px;font-size:12.5px;color:var(--muted);line-height:1.5;word-break:keep-all}
+
+/* ---------- chart ---------- */
+.chart-card{margin-top:12px}
+.chart-wrap{position:relative;padding-top:42px;margin:2px 0 0}
+.chart-tip{
+  position:absolute;z-index:5;top:0;left:0;
+  display:inline-flex;align-items:baseline;gap:5px;
+  background:var(--navy);color:#fff;border-radius:10px;padding:5px 10px 6px;
+  font-size:12.5px;font-weight:600;white-space:nowrap;line-height:1.25;
+  box-shadow:0 4px 12px rgba(23,30,58,.28);pointer-events:none;
+  opacity:0;transition:opacity .15s, left .18s ease, top .18s ease;
+}
+.chart-tip.is-on{opacity:1}
+.chart-tip .tip-date{color:var(--gold-2);font-weight:700}
+.chart-tip b{font-size:14.5px;font-weight:800;font-variant-numeric:tabular-nums}
+.chart-tip::after{
+  content:"";position:absolute;left:var(--ax,50%);bottom:-5px;width:10px;height:10px;
+  background:var(--navy);transform:translateX(-50%) rotate(45deg);border-radius:2px;
+}
+.chart-bars{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;height:158px;align-items:end}
+.bar-col{
+  position:relative;height:158px;min-width:0;padding:0;border-radius:9px;
+  display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;
+  transition:background .15s;
+}
+.bar-col:focus-visible{outline:3px solid #E8C068;outline-offset:1px}
+.bar-col:hover{background:#FBF6EA}
+.bar-val{
+  display:block;font-size:9.5px;font-weight:700;color:var(--ink-2);letter-spacing:-.04em;
+  white-space:nowrap;line-height:1;font-variant-numeric:tabular-nums;
+}
+.bar{
+  width:74%;max-width:28px;min-width:12px;border-radius:7px 7px 3px 3px;
+  background:linear-gradient(180deg,var(--gold-2),var(--gold));
+  transition:height .35s cubic-bezier(.2,.8,.2,1), background .2s;
+  box-shadow:inset 0 -1px 0 rgba(140,95,10,.18);
+}
+.bar-col.is-sel .bar{background:linear-gradient(180deg,var(--navy-3),var(--navy))}
+.bar-col.is-sel .bar-val{display:none}
+.chart-x{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;margin-top:6px}
+.chart-x span{
+  text-align:center;font-size:clamp(8.5px, 2.55vw, 10.5px);color:var(--muted);
+  font-variant-numeric:tabular-nums;letter-spacing:-.035em;white-space:nowrap;line-height:1.3;
+}
+.chart-x span.is-sel{color:var(--navy);font-weight:800}
+.chart-bars.is-many{gap:2px}
+.chart-x.is-many{gap:2px}
+.chart-x.is-many span{font-size:clamp(8px, 2.3vw, 10px);letter-spacing:-.05em}
+.chart-bars.is-many .bar-val{font-size:8.5px;letter-spacing:-.05em}
+.chart-hint{margin:8px 2px 0;font-size:11.5px;color:var(--muted)}
+.chart-insight{
+  display:flex;gap:7px;align-items:flex-start;
+  margin:10px 0 0;padding:9px 11px;border-radius:12px;
+  background:var(--gold-soft);border:1px solid var(--gold-line);
+  font-size:12.5px;color:var(--ink-2);line-height:1.45;word-break:keep-all;
+}
+.chart-insight b{color:var(--gold-dark)}
+.btn-ghost{
+  margin-top:11px;min-height:44px;padding:0 14px;border-radius:12px;
+  border:1px solid var(--line);background:#FBF8F1;color:var(--ink-2);
+  font-size:13px;font-weight:700;
+  transition:transform .08s ease, border-color .15s;
+}
+.btn-ghost:active{transform:scale(.97)}
+.btn-ghost:hover{border-color:var(--gold-line)}
+.data-table{margin-top:10px;border:1px solid var(--line-2);border-radius:14px;overflow:hidden}
+.data-table table{width:100%;border-collapse:collapse;font-size:13px}
+.data-table th{
+  background:#FBF8F1;color:var(--muted);font-size:11.5px;font-weight:700;text-align:left;
+  padding:8px 10px;border-bottom:1px solid var(--line-2);
+}
+.data-table td{padding:7px 10px;border-bottom:1px solid var(--line-2);font-variant-numeric:tabular-nums}
+.data-table tr:last-child td{border-bottom:none}
+.data-table td:last-child,.data-table th:last-child{text-align:right}
+.data-table .up{color:var(--green);font-weight:700;white-space:nowrap}
+.data-table .flat{color:var(--muted)}
+.data-table td:nth-child(2){text-align:right;font-weight:700}
+.data-table th:nth-child(2){text-align:right}
+
+/* ---------- posts ---------- */
+.posts-sec{margin-top:20px}
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 10px}
+.sec-head .card-title{font-size:18px}
+.btn-add{
+  flex:none;min-height:44px;padding:0 13px;border-radius:12px;
+  background:var(--gold-soft);border:1px solid var(--gold-line);color:var(--gold-dark);
+  font-size:13px;font-weight:800;letter-spacing:-.01em;
+  transition:transform .08s ease, background .15s;
+}
+.btn-add:active{transform:scale(.96);background:#F7E8C4}
+.pills{display:flex;gap:6px;overflow-x:auto;padding:2px 1px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.pills::-webkit-scrollbar{display:none}
+.pill{
+  flex:0 0 auto;min-height:44px;padding:0 11px;border-radius:999px;
+  background:var(--card);border:1px solid var(--line);color:var(--ink-2);
+  font-size:13.5px;font-weight:700;letter-spacing:-.015em;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:4px;
+  transition:transform .08s ease, background .15s, color .15s, border-color .15s;
+}
+.pill:active{transform:scale(.96)}
+.pill .n{font-size:10.5px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.pill.is-on{background:var(--gold);border-color:var(--gold);color:#1B2140;font-weight:800;box-shadow:0 3px 9px rgba(223,167,51,.3)}
+.pill.is-on .n{color:rgba(27,33,64,.72)}
+.pill:focus-visible{outline:3px solid #E8C068;outline-offset:1px}
+.list-note{margin:4px 3px 10px;font-size:12px;color:var(--muted);line-height:1.45}
+.post-list{display:grid;gap:10px}
+.post-card{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:13px 13px 12px;box-shadow:0 1px 2px rgba(30,39,72,.04), 0 5px 14px rgba(30,39,72,.045);
+  min-width:0;
+}
+.post-card.is-extra{border-style:dashed;border-color:var(--gold-line)}
+.post-top{display:flex;align-items:flex-start;gap:10px}
+.rank{
+  flex:none;width:28px;height:28px;border-radius:9px;margin-top:1px;
+  background:var(--gold-soft);color:var(--gold-dark);font-size:13.5px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;
+}
+.post-head{min-width:0;flex:1}
+.post-title{font-size:16.5px;font-weight:800;letter-spacing:-.02em;line-height:1.38;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+.post-meta{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin-top:4px;font-size:12.5px;color:var(--muted);line-height:1.4}
+.post-meta .ch-dot{width:7px;height:7px;margin-right:1px}
+.post-meta .sep{color:#C3B9A4}
+.edit-btn{
+  flex:none;min-height:40px;min-width:44px;padding:0 11px;border-radius:11px;
+  background:#FBF8F1;border:1px solid var(--line-2);color:var(--ink-2);
+  font-size:12.5px;font-weight:700;
+  transition:transform .08s ease, border-color .15s;
+}
+.edit-btn:active{transform:scale(.95)}
+.edit-btn:hover{border-color:var(--gold-line)}
+.post-stats{display:flex;align-items:center;flex-wrap:wrap;gap:5px 12px;margin:10px 0 0 38px}
+.st{font-size:13px;color:var(--ink-2);white-space:nowrap}
+.st em{font-style:normal;color:var(--muted);font-size:12.5px;margin-right:2px}
+.st b{font-size:14.5px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.st.is-empty{color:var(--muted);font-size:12.5px}
+.delta{
+  display:inline-flex;align-items:center;min-height:22px;padding:0 8px;border-radius:999px;
+  font-size:11.5px;font-weight:700;white-space:nowrap;
+}
+.delta.is-same{background:#F3EEE3;color:var(--muted)}
+.delta.is-up{background:var(--green-soft);color:var(--green)}
+.delta.is-new{background:var(--gold-soft);color:var(--gold-dark)}
+.post-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:9px 0 0 38px;min-height:32px}
+.post-note{font-size:12px;color:var(--muted);line-height:1.4;min-width:0;flex:1;word-break:keep-all;overflow-wrap:anywhere}
+.post-foot-acts{flex:none;display:flex;align-items:center;gap:5px}
+.post-link{
+  flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 10px;border-radius:10px;
+  background:var(--navy-soft);color:var(--navy);font-size:12.5px;font-weight:800;white-space:nowrap;
+}
+.post-link:active{transform:scale(.95)}
+.quick-fill{
+  display:inline-flex;align-items:center;min-height:36px;padding:0 10px;border-radius:10px;
+  background:var(--gold-soft);border:1px solid var(--gold-line);color:var(--gold-dark);
+  font-size:12.5px;font-weight:800;white-space:nowrap;
+}
+.empty-state{
+  padding:26px 16px;text-align:center;border-radius:18px;border:1px dashed var(--line);
+  background:#FCFAF5;color:var(--muted);font-size:13.5px;line-height:1.6;
+}
+.empty-state b{display:block;font-size:15px;color:var(--ink-2);margin-bottom:3px}
+.hidden-note{margin:12px 3px 0;font-size:12.5px;color:var(--muted)}
+.link-btn{min-height:36px;padding:0 6px;font-weight:700;color:var(--gold-dark);text-decoration:underline;text-underline-offset:2px}
+
+.foot{margin-top:22px;padding:0 4px;font-size:11.5px;color:var(--muted);line-height:1.6;text-align:center}
+
+/* ---------- sheets (modals) ---------- */
+.sheet-backdrop{
+  position:fixed;inset:0;z-index:80;background:rgba(20,24,44,.48);
+  display:flex;align-items:flex-end;justify-content:center;
+  padding:0;
+}
+.sheet{
+  width:100%;max-width:560px;max-height:92vh;overflow-y:auto;overscroll-behavior:contain;
+  background:#FFFDF9;border-radius:24px 24px 0 0;padding:8px 16px calc(88px + env(safe-area-inset-bottom));
+  box-shadow:0 -10px 34px rgba(20,24,44,.26);
+  animation:sheetUp .22s cubic-bezier(.2,.8,.2,1);
+}
+@keyframes sheetUp{from{transform:translateY(26px);opacity:.6}to{transform:translateY(0);opacity:1}}
+@media (min-width:700px){
+  .sheet-backdrop{align-items:center;padding:24px}
+  .sheet{border-radius:24px;padding-bottom:22px}
+}
+.sheet-grip{width:42px;height:4px;border-radius:99px;background:#DDD3BF;margin:4px auto 10px}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.sheet-head h2{font-size:18px;font-weight:800;letter-spacing:-.02em}
+.sheet-close{width:44px;height:44px;border-radius:12px;background:#F4EFE3;color:var(--ink-2);font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.field{display:block;margin-bottom:11px;min-width:0}
+.field > span{display:block;margin:0 2px 5px;font-size:12.5px;font-weight:700;color:var(--ink-2)}
+.field input,.field select{
+  width:100%;min-height:46px;padding:0 12px;border-radius:12px;
+  background:#fff;border:1.5px solid var(--line);color:var(--ink);font-size:15px;
+  outline:none;transition:border-color .15s, box-shadow .15s;
+  -webkit-appearance:none;appearance:none;
+}
+.field select{
+  background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+  background-position:calc(100% - 17px) 20px, calc(100% - 12px) 20px;
+  background-size:5px 5px, 5px 5px;background-repeat:no-repeat;padding-right:32px;
+}
+.field input:focus,.field select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(223,167,51,.22)}
+.field input::placeholder{color:#A9A392}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.field-row.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.field-row .field{margin-bottom:11px}
+.form-err{margin:0 2px 8px;padding:8px 10px;border-radius:10px;background:var(--red-soft);color:var(--red);font-size:12.5px;font-weight:600}
+.sheet-actions{display:flex;gap:8px;margin-top:4px}
+.btn-save,.btn-cancel,.btn-danger{
+  min-height:48px;border-radius:14px;font-size:15px;font-weight:800;
+  transition:transform .08s ease;
+}
+.btn-save{flex:1.4;background:var(--navy);color:#fff;box-shadow:0 3px 10px rgba(30,39,72,.24)}
+.btn-cancel{flex:1;background:#F4EFE3;color:var(--ink-2)}
+.btn-danger{flex:1;background:var(--red-soft);color:var(--red)}
+.btn-save:active,.btn-cancel:active,.btn-danger:active{transform:scale(.97)}
+.btn-reset{display:block;width:100%;min-height:44px;margin-top:9px;border-radius:12px;font-size:13px;font-weight:700;color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+
+.install-list{display:grid;gap:9px;margin:4px 0 12px}
+.install-list li{background:#FBF8F1;border:1px solid var(--line-2);border-radius:13px;padding:10px 12px;font-size:13.5px;line-height:1.5}
+.install-list b{display:block;font-size:13.5px;font-weight:800;margin-bottom:1px}
+.install-close{width:100%;min-height:48px;border-radius:14px;background:var(--navy);color:#fff;font-size:15px;font-weight:800}
+
+/* ---------- toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translate(-50%, 14px);
+  z-index:120;max-width:calc(100vw - 28px);
+  background:var(--navy);color:#fff;border-radius:14px;padding:11px 16px;
+  font-size:13.5px;font-weight:600;line-height:1.4;text-align:center;
+  box-shadow:0 8px 22px rgba(20,24,44,.3);
+  opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;
+}
+.toast.is-on{opacity:1;transform:translate(-50%, 0)}
+
+/* ---------- view tabs (반응 대시보드 / 실전 전략) ---------- */
+.view-tabs{
+  display:grid;grid-template-columns:1fr 1fr;gap:5px;
+  margin:2px 0 12px;padding:5px;border-radius:16px;
+  background:var(--bg-deep);border:1px solid var(--line);
+}
+.view-tab{
+  min-width:0;min-height:46px;padding:0 6px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;gap:5px;
+  font-size:14.5px;font-weight:800;letter-spacing:-.02em;color:var(--ink-2);
+  white-space:nowrap;
+  transition:transform .08s ease, background .15s, color .15s, box-shadow .15s;
+}
+.view-tab:active{transform:scale(.97)}
+.view-tab.is-on{background:var(--navy);color:#fff;box-shadow:0 3px 10px rgba(30,39,72,.24)}
+.view-tab:focus-visible{outline:3px solid #E8C068;outline-offset:1px}
+
+/* ---------- strategy tab ---------- */
+.st-wrap{display:grid;gap:18px;min-width:0}
+.st-hero{
+  position:relative;overflow:hidden;border-radius:24px;padding:18px 16px 16px;
+  background:linear-gradient(160deg,#263165 0%,#1E2748 55%,#171E3A 100%);
+  color:#fff;box-shadow:0 10px 26px rgba(23,30,58,.24);
+}
+.st-hero h2{font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+.st-kicker{margin-top:5px;font-size:13px;color:rgba(255,255,255,.82);line-height:1.55;word-break:keep-all}
+.st-hero-sub{margin-top:8px;font-size:12.5px;color:rgba(255,255,255,.66);line-height:1.5;word-break:keep-all}
+.st-progress{
+  margin-top:14px;padding:11px 12px;border-radius:14px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);
+}
+.st-progress-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.st-progress-top span{font-size:12.5px;color:rgba(255,255,255,.78);line-height:1.4;min-width:0;word-break:keep-all}
+.st-progress-top b{flex:none;font-size:16px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.st-progress-top b em{font-style:normal;color:var(--gold-2)}
+.st-progress-bar{margin-top:7px;height:8px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+.st-progress-bar i{display:block;width:0;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--gold-2));transition:width .3s ease}
+.st-reset{
+  display:block;width:100%;margin-top:10px;min-height:44px;padding:0 12px;border-radius:11px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
+  color:rgba(255,255,255,.88);font-size:12.5px;font-weight:700;
+  transition:transform .08s ease;
+}
+.st-reset:active{transform:scale(.97)}
+.st-reset.is-armed{background:#8C2F2F;border-color:#B43A3A;color:#fff}
+
+.st-sec{min-width:0}
+.st-sec-head{margin:0 2px 10px}
+.st-sec-title{font-size:18px;font-weight:800;letter-spacing:-.02em;line-height:1.35;color:var(--ink);word-break:keep-all}
+.st-sec-sub{margin-top:3px;font-size:12.5px;color:var(--muted);line-height:1.5;word-break:keep-all}
+.st-cards{display:grid;gap:10px}
+.st-card{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:14px 13px 10px;
+  box-shadow:0 1px 2px rgba(30,39,72,.04),0 5px 14px rgba(30,39,72,.045);
+  min-width:0;
+}
+.st-card-top{display:flex;align-items:flex-start;gap:9px}
+.st-num{
+  flex:none;width:28px;height:28px;border-radius:9px;margin-top:1px;
+  background:var(--gold-soft);color:var(--gold-dark);font-size:13.5px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;
+}
+.st-card-head{flex:1;min-width:0}
+.st-card-title{font-size:16px;font-weight:800;letter-spacing:-.02em;line-height:1.4;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+.st-src{display:inline-block;margin-top:5px;padding:2px 8px;border-radius:999px;background:var(--navy-soft);color:var(--navy);font-size:11.5px;font-weight:700;line-height:1.5}
+.st-body{margin:10px 0 0;font-size:13.5px;color:var(--ink-2);line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+.st-body b{font-weight:800;color:var(--ink)}
+.st-points{display:grid;gap:5px;margin:9px 0 0}
+.st-points li{position:relative;padding-left:13px;font-size:13.5px;color:var(--ink-2);line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+.st-points li::before{content:"";position:absolute;left:1px;top:8px;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.st-points li b{font-weight:800;color:var(--ink)}
+.st-checks{display:grid;gap:1px;margin-top:10px;padding-top:6px;border-top:1px dashed var(--line)}
+.st-check{
+  display:flex;align-items:flex-start;gap:9px;min-height:44px;padding:8px 4px;border-radius:10px;
+  font-size:13.5px;color:var(--ink-2);line-height:1.5;cursor:pointer;
+  word-break:keep-all;overflow-wrap:anywhere;transition:background .12s;
+}
+.st-check:active{background:var(--gold-soft)}
+.st-check input{
+  flex:none;-webkit-appearance:none;appearance:none;width:22px;height:22px;margin:0;
+  border-radius:7px;border:1.5px solid #C9BEA8;background:#fff;cursor:pointer;
+  transition:background .12s,border-color .12s;
+}
+.st-check input:checked{
+  background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.2 4.2L19 7' fill='none' stroke='%231B2140' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px 16px no-repeat;
+  border-color:var(--gold-dark);
+}
+.st-check input:focus-visible{outline:3px solid #E8C068;outline-offset:2px}
+.st-check.is-done .st-check-text{color:var(--muted);text-decoration:line-through;text-decoration-color:#C9BEA8}
+
+.st-ch-head{display:flex;align-items:center;flex-wrap:wrap;gap:4px 9px}
+.st-ch-badge{display:inline-flex;align-items:center;gap:6px;font-size:15.5px;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
+.st-ch-badge .ch-dot{width:9px;height:9px}
+.st-ch-handle{font-size:12.5px;font-weight:700;color:var(--muted);overflow-wrap:anywhere}
+.st-ch-role{margin:8px 0 0;padding:8px 10px;border-radius:11px;background:var(--gold-soft);border:1px solid var(--gold-line);font-size:12.5px;font-weight:700;color:var(--gold-dark);line-height:1.5;word-break:keep-all}
+.st-ch-note{margin:0 2px 8px;font-size:12px;color:var(--muted);line-height:1.45}
+.st-pills{flex-wrap:wrap;overflow:visible;padding-bottom:2px}
+
+.st-disc{
+  margin:0 0 10px;padding:9px 11px;border-radius:13px;
+  background:var(--navy-soft);border:1px solid #D9DEEE;
+  font-size:12px;color:var(--navy);line-height:1.55;word-break:keep-all;overflow-wrap:anywhere;
+}
+.st-disc b{font-weight:800}
+.st-tip-meta{display:flex;align-items:center;flex-wrap:wrap;gap:5px 7px;margin-top:6px}
+.st-tip-meta .st-src{margin-top:0}
+.st-tip-date{font-size:11.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+.st-tip-link{color:inherit;text-decoration:none}
+.st-tip-link:hover{color:var(--navy-3)}
+.st-tip-open{
+  display:inline-flex;align-items:center;min-height:36px;padding:0 11px;border-radius:999px;
+  background:var(--navy-soft);color:var(--navy);font-size:12px;font-weight:800;white-space:nowrap;
+  transition:transform .08s ease;
+}
+.st-tip-open:active{transform:scale(.95)}
+.st-tip-note{margin:8px 2px 0;font-size:12px;color:var(--muted);line-height:1.5;word-break:keep-all}
+.st-tip-list{display:grid;gap:6px;margin-top:10px}
+.st-tip-list li{
+  background:#FBF8F1;border:1px solid var(--line-2);border-radius:12px;padding:8px 10px;
+  min-width:0;word-break:keep-all;overflow-wrap:anywhere;
+}
+.st-tip-row{display:flex;align-items:center;flex-wrap:wrap;gap:4px 7px;min-width:0}
+.st-tip-name{font-size:13.5px;font-weight:800;letter-spacing:-.01em;color:var(--ink);line-height:1.45;overflow-wrap:anywhere}
+.st-tip-star,.st-tip-tag,.st-tip-sub{
+  display:inline-flex;align-items:center;min-height:20px;padding:0 7px;border-radius:999px;
+  font-size:11px;font-weight:800;white-space:nowrap;
+}
+.st-tip-star{background:var(--gold-soft);border:1px solid var(--gold-line);color:var(--gold-dark)}
+.st-tip-tag{background:var(--navy-soft);color:var(--navy);font-weight:700}
+.st-tip-sub{background:#F3EEE3;color:var(--ink-2);font-weight:800}
+.st-tip-desc{display:block;margin-top:3px;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.st-tip-group{margin-top:10px}
+.st-tip-cat{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:800;letter-spacing:-.01em;color:var(--ink);line-height:1.4}
+.st-tip-group .st-tip-list{margin-top:6px}
+.st-flow{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:10px}
+.st-flow .st-step{
+  display:inline-flex;align-items:center;min-height:30px;padding:0 10px;border-radius:10px;
+  background:#FBF8F1;border:1px solid var(--line-2);font-size:12.5px;font-weight:800;color:var(--ink);line-height:1.35;
+}
+.st-flow .st-arrow{font-size:12px;font-weight:800;color:var(--gold-dark)}
+.st-spec{
+  display:flex;align-items:flex-start;gap:6px;margin-top:9px;padding:8px 10px;border-radius:11px;
+  background:var(--gold-soft);border:1px solid var(--gold-line);
+  font-size:12.5px;font-weight:700;color:var(--gold-dark);line-height:1.5;word-break:keep-all;overflow-wrap:anywhere;
+}
+.st-spec b{font-weight:800}
+.st-roles{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.st-role{
+  display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:0 10px;border-radius:11px;
+  background:#FBF8F1;border:1px solid var(--line-2);font-size:12.5px;font-weight:700;color:var(--ink-2);line-height:1.35;
+}
+.st-role b{font-size:13px;font-weight:800;color:var(--ink)}
+.st-role.is-me{background:var(--gold-soft);border-color:var(--gold-line);color:var(--gold-dark)}
+.st-role.is-me b{color:var(--gold-dark)}
+@media (min-width:480px){
+  .st-tip-list.is-ch{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+.st-week-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.st-week-tag{display:inline-flex;align-items:center;min-height:26px;padding:0 10px;border-radius:999px;background:var(--navy);color:#fff;font-size:12px;font-weight:800;letter-spacing:-.01em}
+.st-week-when{font-size:12.5px;font-weight:700;color:var(--gold-dark)}
+.st-week-title{margin-top:8px;font-size:15.5px;font-weight:800;letter-spacing:-.02em;line-height:1.4;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+.st-week-desc{margin:4px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5;word-break:keep-all}
+
+.st-details{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;min-width:0}
+.st-details summary{
+  list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  min-height:58px;padding:12px 14px;cursor:pointer;
+  font-size:15.5px;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.4;
+}
+.st-details summary::-webkit-details-marker{display:none}
+.st-details summary .st-chev{flex:none;font-size:12px;color:var(--muted);transition:transform .2s}
+.st-details[open] summary .st-chev{transform:rotate(180deg)}
+.st-details-body{padding:2px 14px 14px;border-top:1px solid var(--line-2)}
+.st-details-note{margin:11px 2px 0;font-size:12.5px;color:var(--muted);line-height:1.5;word-break:keep-all}
+.ex-list{display:grid;gap:8px;margin-top:10px}
+.ex-list li{background:#FBF8F1;border:1px solid var(--line-2);border-radius:13px;padding:10px 11px;font-size:13px;line-height:1.55;color:var(--ink-2);word-break:keep-all;overflow-wrap:anywhere}
+.ex-list b{font-size:13.5px;font-weight:800;color:var(--ink)}
+.ex-src{display:inline-block;margin-left:4px;font-size:11.5px;font-weight:700;color:var(--muted)}
+.ex-why{display:block;margin-top:3px}
+
+@media (max-width:359px){
+  .brand h1{font-size:17.5px}
+  .hs b{font-size:14px}
+  .ch-item{gap:6px;padding:8px 8px}
+  .ch-text b{font-size:12px;white-space:nowrap}
+  .ch-text small{font-size:10.5px}
+  .post-stats, .post-foot{margin-left:0}
+  .view-tab{font-size:13px;gap:3px}
+  .st-hero h2{font-size:20px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="top">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <div class="brand-text">
+        <h1>내 4채널 반응 보드</h1>
+        <p class="brand-sub">유튜브 · 틱톡 · 인스타그램 · 당근</p>
+      </div>
+    </div>
+    <button type="button" class="btn-install" id="btnInstall">앱 설치</button>
+  </header>
+
+  <nav class="view-tabs" id="viewTabs" role="tablist" aria-label="화면 고르기">
+    <button type="button" class="view-tab is-on" id="tabDashboard" role="tab" aria-selected="true" aria-controls="viewDashboard" data-view="dashboard">📊 반응 대시보드</button>
+    <button type="button" class="view-tab" id="tabStrategy" role="tab" aria-selected="false" aria-controls="viewStrategy" data-view="strategy" tabindex="-1">💡 실전 전략</button>
+  </nav>
+
+  <div id="viewDashboard" class="view-panel" role="tabpanel" aria-labelledby="tabDashboard">
+  <div class="top-grid">
+    <section class="hero" aria-label="전체 반응 요약">
+      <p class="hero-kicker">유튜브·틱톡·인스타·당근 — <span id="updatedLabel">12월 25일 오전 10:55 확인</span></p>
+      <p class="hero-label">전체 조회수</p>
+      <p class="hero-num"><span id="kpiViews">19,649</span><span class="unit">회</span></p>
+      <div class="hero-stats">
+        <div class="hs"><span>좋아요·관심</span><b><span id="kpiLikes">177</span><small>개</small></b></div>
+        <div class="hs"><span>댓글·채팅</span><b><span id="kpiComments">37</span><small>개</small></b></div>
+        <div class="hs"><span>영상·글</span><b><span id="kpiPosts">136</span><small>개</small></b></div>
+      </div>
+      <div class="hero-actions">
+        <button type="button" class="btn-check" id="btnCheck">지금 확인하기</button>
+      </div>
+      <p class="hero-note" id="scheduleNote">매일 아침 9시 10분쯤 자동으로 확인해요</p>
+    </section>
+
+    <section class="channels" aria-labelledby="chTitle">
+      <h2 class="card-title" id="chTitle">내 채널</h2>
+      <ul class="ch-list" id="chList"></ul>
+      <p class="ch-sub" id="chNote" hidden></p>
+    </section>
+  </div>
+
+  <section class="card chart-card" aria-labelledby="chartTitle">
+    <h2 class="card-title" id="chartTitle">날짜별 조회수 합계</h2>
+    <p class="card-sub">그날까지 확인한 영상·글의 조회수 합계예요. 새 글이 올라가면 합계도 함께 늘어요.</p>
+    <div class="chart-wrap" id="chartWrap">
+      <div class="chart-tip" id="chartTip" aria-live="polite"></div>
+      <div class="chart-bars" id="chartBars" role="group" aria-label="날짜별 조회수 막대"></div>
+      <div class="chart-x" id="chartX" aria-hidden="true"></div>
+    </div>
+    <p class="chart-hint">막대를 누르면 그날의 정확한 조회수를 볼 수 있어요.</p>
+    <p class="chart-insight" id="chartInsight"></p>
+    <button type="button" class="btn-ghost" id="btnTable" aria-expanded="false" aria-controls="dataTable">정확한 숫자 표로 보기</button>
+    <div class="data-table" id="dataTable" hidden></div>
+  </section>
+
+  <section class="posts-sec" aria-labelledby="postsTitle">
+    <div class="sec-head">
+      <h2 class="card-title" id="postsTitle">영상·글 반응</h2>
+      <button type="button" class="btn-add" id="btnAdd">＋ 새 기록 추가</button>
+    </div>
+    <div class="pills" id="pills" role="tablist" aria-label="채널 고르기"></div>
+    <p class="list-note" id="listNote"></p>
+    <ul class="post-list" id="postList"></ul>
+    <p class="hidden-note" id="hiddenNote" hidden></p>
+  </section>
+
+  <p class="foot" id="footNote"></p>
+  </div><!-- /viewDashboard -->
+
+  <div id="viewStrategy" class="view-panel" role="tabpanel" aria-labelledby="tabStrategy" hidden>
+    <div class="st-wrap">
+
+      <section class="st-hero" aria-label="실전 전략 요약">
+        <h2>💡 실전 전략</h2>
+        <p class="st-kicker">12/24 영상 12편 중 유료강의·복붙·위험 요소 빼고, 꽃비님께 실현 가능한 것만</p>
+        <p class="st-hero-sub">핵심 공식 6가지 → 5채널 플레이북 → 인스타 꿀팁 5건 → 4주 로드맵 순서로, 할 수 있는 것부터 하나씩 체크해 보세요.</p>
+        <div class="st-progress">
+          <div class="st-progress-top">
+            <span id="stSummary">아직 체크한 항목이 없어요</span>
+            <b id="stProgressNum"><em>0</em> / 60</b>
+          </div>
+          <div class="st-progress-bar" aria-hidden="true"><i id="stProgressFill"></i></div>
+          <button type="button" class="st-reset" id="stReset">체크 모두 지우기</button>
+        </div>
+      </section>
+
+      <!-- 1. 핵심 공식 6 -->
+      <section class="st-sec" aria-labelledby="stSec1">
+        <div class="st-sec-head">
+          <h2 class="st-sec-title" id="stSec1">✅ 바로 쓸 수 있는 핵심 공식 6가지</h2>
+          <p class="st-sec-sub">유료강의 없이도 바로 적용할 수 있는 것만 골랐어요. 체크한 내용은 이 휴대폰 브라우저에 저장돼요.</p>
+        </div>
+        <div class="st-cards">
+
+          <article class="st-card">
+            <div class="st-card-top">
+              <span class="st-num">1</span>
+              <div class="st-card-head">
+                <h3 class="st-card-title">앞 40초·초반은 '볼 만한 이야기' 먼저, 링크는 맨 뒤에!</h3>
+                <span class="st-src">스크롤 더 바이블</span>
+              </div>
+            </div>
+            <p class="st-body"><b>쿠팡·제휴 링크</b>를 첫 장/앞부분에 들이밀지 않고, <b>꿀팁·감정·실제 이야기</b>로 꽉 채운 뒤 <b>마지막 1초·마지막 장</b>에 붙이기 (저장률 3~6배 차이).</p>
+            <div class="st-checks">
+              <label class="st-check"><input type="checkbox" data-check="f1-1"><span class="st-check-text">영상 앞 40초(또는 80%)에 상품·링크 얘기 없이 꿀팁·이야기만 넣었어요</span></label>
+              <label class="st-check"><input type="checkbox" data-check="f1-2"><span class="st-check-text">쿠팡·제휴 링크는 마지막 1초·마지막 장에만 붙였어요</span></label>
+              <label class="st-check"><input type="checkbox" data-check="f1-3"><span class="st-check-text">대가성 문구(예: 쿠팡 파트너스 수수료를 받아요)를 빠짐없이 붙였어요</span></label>
+            </div>
+          </article>
+
+          <article class="st-card">
+            <div class="st-card-top">
+              <span class="st-num">2</span>
+              <div class="st-card-head">
+                <h3 class="st-card-title">'한 문장 아이디어' + 낯선 사람 첫 10초 테스트</h3>
+                <span class="st-src">닥터 플랜츠 · 방구석 크리에이터</span>
+              </div>
+            </div>
+            <p class="st-body">만들기 전에 <b>“엄마·할머니도 바로 알아듣는 한 문장”</b>인지 체크 → 완성 후 테스트란 말 없이 주변 1명에게 첫 10초만 보여 주고 멈추면 앞부분 다시 편집 → 내레이션 끄고 화면만 봐도 재미있는지 확인.</p>
+            <div class="st-checks">
+              <label class="st-check"><input type="checkbox" data-check="f2-1"><span class="st-check-text">만들기 전에 “엄마·할머니도 바로 알아듣는 한 문장”으로 적어 봤어요</span></label>
+              <label class="st-check"><input type="checkbox" data-check="f2-2"><span class="st-check-text">주변 1명에게 아무 설명 없이 첫 10초만 보여 줬어요</span></label>
+              <label class="st-check"><input type="checkbox" data-check="f2-3"><span class="st-check-text">멈추면 앞부분을 다시 편집했어요</span></label>
+              <label class="st-check"><input type="checkbox" data-check="f2-4"><span class="st-check-text">내레이션을 끄고 화면만 봐도 재미있는지 확인했어요</span></label>
+            </div>
+          </article>
+
+          <article class="st-card">
+            <div class="st-card-top">
+              <span class="st-num">3</span>
+              <div class="st-card-head">
+                <h3 class="st-card-title">얼굴 없는 숏폼(Faceless UGC) + 캐러셀/댓글 자동 DM 포맷</h3>
+                <span class="st-src">티이유 · 돈사장 · 실전부업클럽</span>
+              </div>
+            </div>
+            <p class="st-body">손·화면·자막·AI 영상으로 복제 가능한 틀 만들기(포맷마다 2~3주 시험 후 안 되면 버리기). <b>@kkochbi6_</b> 인스타/스레드는 쇼츠 외에 <b>직접 만든 3장 카드뉴스(캐러셀) + 댓글 키워드 안내</b> 포맷 테스트 <b>(남의 뉴스·숙소 사진 복붙 절대 X!)</b>.</p>
+            <div class="st-checks">
+              <label class="st-check"><input type="checkbox" data-check="f3-1"><span class="st-check-text">손·화면·자막만으로 만드는 얼굴 없는 틀(포맷)을 하나 정했어요</span></label>
+              <label class="st-check"><input type="checkbox" data-check="f3-2"><span class="st-check-text">직접 만든 3장 카드뉴스(캐러셀)를 시험해 봤어요</span></label>
+              <label class="st-check"><input type="checkbox" data-check="f3-3"><span class="st-check-text">댓글에 키워드를 남기면 안내가 가게 했어요 (자동 DM은 계정이 자란 뒤 단계적으로)</span></label>
+              <label class="st-check"><input type="checkbox" data-check="f3-4"><span class="st-check-text">포맷마다 2~3주 재 보고 안 되면 버릴 기준을 정했어요</span></label>
+            </div>
+          </article>
+
+          <article class="st-card">
+            <div class="st-card-top">
+              <span class="st-num">4</span>
+              <div class="st-card-head">
+                <h3 class="st-card-title">내 일상 '화면 밖 진짜 자산'을 뾰족한 틈새로!</h3>
+                <span class="st-src">메타뷰 러버블 · 3AK · AI Biz PT</span>
+              </div>
+            </div>
+            <p class="st-body">AI가 쉽게 못 베끼는 <b>꽃비님만의 4대 자산</b></p>
+            <ul class="st-points">
+              <li><b>① 장기요양 3등급 며느리 돌봄·병원 실전 노하우</b></li>
+              <li><b>② 호주 5년 실전 영어</b>(상·중·하 워크북)</li>
+              <li><b>③ 화분·열매 성장기</b>(무화과·커피나무·올리브나무)</li>
+              <li><b>④ 수제 데님 가방·키링</b></li>
+            </ul>
+            <p class="st-body">모두를 위한 플래너 X → <b>장기요양 돌봄·병원 기록장</b>, <b>어르신 인지/색칠 활동지 PDF</b>, <b>생활지원사 첫 출근 가이드</b>처럼 <b>'한 사람 전용'</b>으로 좁히기!</p>
+            <div class="st-checks">
+              <label class="st-check"><input type="checkbox" data-check="f4-1"><span class="st-check-text">4대 자산 중 이번 달에 밀어 볼 것 1개를 골랐어요</span></label>
+              <label class="st-check"><input type="checkbox" data-check="f4-2"><span class="st-check-text">'모두를 위한' 대신 '한 사람 전용' 상품 이름으로 좁혀 봤어요</span></label>
+              <label class="st-check"><input type="checkbox" data-check="f4-3"><span class="st-check-text">돌봄·병원 기록장 / 어르신 인지·색칠 활동지 / 생활지원사 첫 출근 가이드 중 만들 수 있는 걸 적어 뒀어요</span></label>
+            </div>
+          </article>
+
+          <article class="st-card">
+            <div class="st-card-top">
+              <span class="st-num">5</span>
+              <div class="st-card-head">
+                <h3 class="st-card-title">완벽한 앱/전자책 전에 '표 한 장·10초 영상'으로 10명 반응 먼저</h3>
+                <span class="st-src">피터 레벨스 · UI 아크</span>
+              </div>
+            </div>
+            <p class="st-body">2주 안에 내놓을 작은 버전으로 <b>무료 샘플 절반 + 유료 완성본</b>, <b>계단식 가격</b>(초기 구매자 할인) 테스트. 조회수 100만 회보다 <b>진짜 살 사람 10명</b> 앞에 닿는 게 핵심! <b>(스레드 @kkochbi6_에 10초 영상 + 댓글 안내)</b></p>
+            <div class="st-checks">
+              <label class="st-check"><input type="checkbox" data-check="f5-1"><span class="st-check-text">완성품 전에 2주 안에 낼 '표 한 장·10초 영상'을 먼저 만들었어요</span></label>
+              <label class="st-check"><input type="checkbox" data-check="f5-2"><span class="st-check-text">무료 샘플 절반 + 유료 완성본, 계단식 가격(초기 구매자 할인)을 정했어요</span></label>
+              <label class="st-check"><input type="checkbox" data-check="f5-3"><span class="st-check-text">스레드 @kkochbi6_에 올려 진짜 관심 10명을 세어 봤어요</span></label>
+            </div>
+          </article>
+
+          <article class="st-card">
+            <div class="st-card-top">
+              <span class="st-num">6</span>
+              <div class="st-card-head">
+                <h3 class="st-card-title">1~2월 시즌 키워드 선점</h3>
+                <span class="st-src">오늘의 사장님</span>
+              </div>
+            </div>
+            <p class="st-body">3월 새학기 대비 <b>1~2월 = 책상·책장·학용품·가방</b> → 쿠팡 파트너스·쇼츠·크몽 홍보 소재로 가볍게 활용 <b>(통관·CS 붙는 해외구매대행 직접 운영은 1/4 출근 때문에 제외)</b>.</p>
+            <div class="st-checks">
+              <label class="st-check"><input type="checkbox" data-check="f6-1"><span class="st-check-text">1~2월 키워드(책상·책장·학용품·가방) 소재 1개를 골라 적어 뒀어요</span></label>
+              <label class="st-check"><input type="checkbox" data-check="f6-2"><span class="st-check-text">쿠팡 파트너스 링크는 영상 맨 끝에만 넣어 숏폼/스레드 1개를 올렸어요</span></label>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- 2. 채널별 플레이북 (5채널) -->
+      <section class="st-sec" aria-labelledby="stSec2">
+        <div class="st-sec-head">
+          <h2 class="st-sec-title" id="stSec2">🎯 채널별 실전 적용 플레이북</h2>
+          <p class="st-sec-sub">유튜브 · 인스타그램 · 틱톡 · 스레드 · 당근마켓 — 5채널 전부, 채널마다 다른 공식으로 적용해요.</p>
+        </div>
+        <div class="pills st-pills" id="stPills" role="tablist" aria-label="채널 골라 보기">
+          <button type="button" class="pill is-on" role="tab" aria-selected="true" data-st-ch="all">전체 <span class="n">5</span></button>
+          <button type="button" class="pill" role="tab" aria-selected="false" data-st-ch="youtube">유튜브 <span class="n">1</span></button>
+          <button type="button" class="pill" role="tab" aria-selected="false" data-st-ch="instagram">인스타 <span class="n">1</span></button>
+          <button type="button" class="pill" role="tab" aria-selected="false" data-st-ch="tiktok">틱톡 <span class="n">1</span></button>
+          <button type="button" class="pill" role="tab" aria-selected="false" data-st-ch="threads">스레드 <span class="n">1</span></button>
+          <button type="button" class="pill" role="tab" aria-selected="false" data-st-ch="daangn">당근 <span class="n">1</span></button>
+        </div>
+        <p class="st-ch-note" id="stChNote">5개 채널 카드 모두 보기 — 채널을 눌러 하나씩 볼 수도 있어요.</p>
+        <div class="st-cards" id="stChannelCards">
+
+          <article class="st-card st-ch-card" data-ch="youtube" id="ch-youtube">
+            <div class="st-ch-head">
+              <span class="st-ch-badge"><span class="ch-dot" style="background:#D9382B"></span>📺 유튜브</span>
+              <span class="st-ch-handle">1조 황금꽃비</span>
+            </div>
+            <p class="st-ch-role">주제·구성은 참고만, 제작은 내 손으로 — 쇼츠로 오래 남는 검색·추천 영상</p>
+            <ul class="st-points">
+              <li><b>한 문장 아이디어</b> + <b>낯선 사람 첫 10초 테스트</b> + 무음 체크 적용</li>
+              <li>해외에서 터진 주제·구성만 참고해 <b>자체 AI 이미지/영상·목소리</b>로 제작 (원본 재업로드 X)</li>
+              <li>화분 성장기(<b>무화과·커피나무·올리브나무</b>)·<b>호주 실전 영어</b>·<b>돌봄 꿀팁</b>은 앞부분 이야기/꿀팁 꽉 채우고 <b>쿠팡/제휴 링크는 맨 끝!</b></li>
+            </ul>
+            <div class="st-checks">
+              <label class="st-check"><input type="checkbox" data-check="ch-yt-1"><span class="st-check-text">이번 주 유튜브 쇼츠 1편에 '한 문장 아이디어 → 첫 10초 무음 체크'를 적용했어요</span></label>
+              <label class="st-check"><input type="checkbox" data-check="ch-yt-2"><span class="st-check-text">해외 영상은 주제·구성만 참고하고 내 AI 이미지·영상·목소리로 새로 만들었어요</span></label>
+              <label class="st-check"><input type="checkbox" data-check="ch-yt-3"><span class="st-check-text">화분·호주 영어·돌봄 꿀팁 영상은 앞부분을 이야기로 꽉 채우고 링크는 맨 끝에만 넣었어요</span></label>
+              <label class="st-check"><input type="checkbox" data-check="ch-yt-4"><span class="st-check-text">설명·고정댓글에 대가성 문구를 붙였어요</span></label>
+            </div>
+          </article>
+
+          <article class="st-card st-ch-card" data-ch="instagram" id="ch-instagram">
+            <div class="st-ch-head">
+              <span class="st-ch-badge"><span class="ch-dot" style="background:#C13584"></span>📸 인스타그램</span>
+              <span class="st-ch-handle">@kkochbi6_</span>
+            </div>
+            <p class="st-ch-role">저장·공유로 퍼지는 3장 카드뉴스(캐러셀)와 릴스 — 손·화면·자막만으로</p>
+            <ul class="st-points">
+              <li>쇼츠(릴스) 외에 <b>직접 만든 3장 카드뉴스(캐러셀) + 댓글 키워드 안내</b> (자동 DM은 계정 성장 후 단계적 적용, 남의 뉴스·숙소 사진 복붙 X)</li>
+              <li><b>1~2월 새학기 키워드</b> · <b>호주 영어</b> · <b>수제 데님 가방 제작 과정</b> 공개 (얼굴 없는 손·화면·자막 포맷)</li>
+            </ul>
+            <div class="st-checks">
+              <label class="st-check"><input type="checkbox" data-check="ch-ig-1"><span class="st-check-text">직접 만든 3장 카드뉴스(캐러셀) 1편을 올렸어요</span></label>
+              <label class="st-check"><input type="checkbox" data-check="ch-ig-2"><span class="st-check-text">캡션에 댓글 키워드(예: '새학기', '영어')를 남기면 안내가 가게 했어요</span></label>
+              <label class="st-check"><input type="checkbox" data-check="ch-ig-3"><span class="st-check-text">새학기 키워드·호주 영어·수제 데님 가방 중 하나를 손·화면·자막 포맷으로 만들었어요</span></label>
+              <label class="st-check"><input type="checkbox" data-check="ch-ig-4"><span class="st-check-text">남의 뉴스·숙소 사진은 쓰지 않고 직접 만든 사진·이미지로만 채웠어요</span></label>
+            </div>
+          </article>
+
+          <article class="st-card st-ch-card" data-ch="tiktok" id="ch-tiktok">
+            <div class="st-ch-head">
+              <span class="st-ch-badge"><span class="ch-dot" style="background:#1B1B1F"></span>🎵 틱톡</span>
+              <span class="st-ch-handle">@user6921617383630</span>
+            </div>
+            <p class="st-ch-role">처음부터 끝까지 진짜 이야기만 — 저장률 3~6배 노리는 '스크롤 더 바이블' 공식</p>
+            <ul class="st-points">
+              <li><b>스크롤 더 바이블 공식 그대로:</b> 처음 40초(또는 영상 80%)는 상품·링크 얘기 0, 진짜 이야기·꿀팁만! 마지막 한 문장만 프로필 링크 안내 (저장률 3~6배 노리기)</li>
+              <li><b>얼굴 없는 숏폼(Faceless UGC)</b> — 손·화면·자막만, 포맷당 2~3주 시험 후 안 터지는 포맷은 버리고 살아남은 것만 반복</li>
+              <li><b>10초 무음 체크</b> 통과한 영상만 업로드</li>
+            </ul>
+            <div class="st-checks">
+              <label class="st-check"><input type="checkbox" data-check="ch-tt-1"><span class="st-check-text">틱톡 영상은 처음 40초(또는 80%)에 상품·링크 얘기를 0으로 두고 이야기·꿀팁만 넣었어요</span></label>
+              <label class="st-check"><input type="checkbox" data-check="ch-tt-2"><span class="st-check-text">마지막 한 문장만 프로필 링크를 안내했어요 (댓글 홍보 문구 X — 스팸 필터 주의)</span></label>
+              <label class="st-check"><input type="checkbox" data-check="ch-tt-3"><span class="st-check-text">얼굴 없이 손·화면·자막만으로 만든 영상을 올렸어요</span></label>
+              <label class="st-check"><input type="checkbox" data-check="ch-tt-4"><span class="st-check-text">10초 무음 체크를 통과한 영상만 업로드했어요</span></label>
+            </div>
+          </article>
+
+          <article class="st-card st-ch-card" data-ch="threads" id="ch-threads">
+            <div class="st-ch-head">
+              <span class="st-ch-badge"><span class="ch-dot" style="background:#3A3F58"></span>🧵 스레드</span>
+              <span class="st-ch-handle">@kkochbi6_</span>
+            </div>
+            <p class="st-ch-role">조회수 100만보다 진짜 살 사람 10명 — 만드는 과정을 매일 1~2줄로 공개</p>
+            <ul class="st-points">
+              <li><b>UI 아크 · 피터 레벨스 방식 그대로:</b> 완벽한 전자책/앱 만들기 전에 <b>첫 화면 10초 영상 또는 표 한 장 + 댓글 신청/반응 안내</b>로 1주일 안에 <b>진짜 관심 10명</b> 모으기</li>
+              <li>돌봄·생활지원사 적응기, 화분 근황, 수제 가방 제작 과정을 하루 1~2줄 짧게 <b>'만드는 과정 공개'</b> (돈 안 드는 광고!)</li>
+              <li>조회수 100만보다 <b>진짜 살 사람 10명</b>에게 닿는 데 집중</li>
+            </ul>
+            <div class="st-checks">
+              <label class="st-check"><input type="checkbox" data-check="ch-th-1"><span class="st-check-text">첫 화면 10초 영상 또는 표 한 장을 스레드에 올렸어요</span></label>
+              <label class="st-check"><input type="checkbox" data-check="ch-th-2"><span class="st-check-text">댓글 신청/반응 안내(예: '관심 있으면 댓글에 OO')를 달았어요</span></label>
+              <label class="st-check"><input type="checkbox" data-check="ch-th-3"><span class="st-check-text">돌봄·생활지원사 적응기, 화분 근황, 수제 가방 제작 과정 중 하나를 하루 1~2줄로 올렸어요</span></label>
+              <label class="st-check"><input type="checkbox" data-check="ch-th-4"><span class="st-check-text">1주일 안에 '진짜 관심 10명' 숫자를 세어 봤어요</span></label>
+            </div>
+          </article>
+
+          <article class="st-card st-ch-card" data-ch="daangn" id="ch-daangn">
+            <div class="st-ch-head">
+              <span class="st-ch-badge"><span class="ch-dot" style="background:#F26B1D"></span>🥕 당근마켓</span>
+              <span class="st-ch-handle">대전 태평동 동네 생활·중고/수제</span>
+            </div>
+            <p class="st-ch-role">인터넷에서 누구나 베끼는 파일 대신 '화면 밖 실물·동네 신뢰'로 — 메타뷰 러버블 공식</p>
+            <ul class="st-points">
+              <li><b>메타뷰 러버블 공식 그대로:</b> 인터넷에서 누구나 베끼는 파일 대신 <b>'화면 밖 실물·동네 신뢰'</b> 활용!</li>
+              <li><b>수제 데님 가방·키링:</b> 수제 제작 과정 사진 + <b>“직접 만든 하나뿐인 수제”</b> 강조, 계단식/선착순 소량 판매로 실제 돈 낸 첫 10명 확보</li>
+              <li><b>동네 신뢰 쌓기:</b> 화분 열매 나눔(<b>“열매 열리면 나누어 드릴게요”</b>)·동네 꿀팁으로 자연스럽게 단골/신뢰 형성, 1~2월 새학기 시기엔 쓰던/정리한 학용품·아기/학생 소품 동네 거래 연계 가능</li>
+              <li><b>주의:</b> 유리창 얼굴 비침 등 개인정보 사진은 업로드 전 확인!</li>
+            </ul>
+            <div class="st-checks">
+              <label class="st-check"><input type="checkbox" data-check="ch-dg-1"><span class="st-check-text">수제 데님 가방·키링 사진에 제작 과정 사진과 “직접 만든 하나뿐인 수제” 문구를 넣었어요</span></label>
+              <label class="st-check"><input type="checkbox" data-check="ch-dg-2"><span class="st-check-text">계단식/선착순 소량 판매로 실제 돈 낸 첫 구매자를 받아 봤어요</span></label>
+              <label class="st-check"><input type="checkbox" data-check="ch-dg-3"><span class="st-check-text">화분 열매 나눔·동네 꿀팁 글을 올려 동네 신뢰를 쌓았어요</span></label>
+              <label class="st-check"><input type="checkbox" data-check="ch-dg-4"><span class="st-check-text">업로드 전 사진에서 얼굴·유리창 비침·집 주소 등 개인정보를 확인했어요</span></label>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- 3. 저장한 인스타 꿀팁 5건 (12/24~25) -->
+      <section class="st-sec" aria-labelledby="stSecTips">
+        <div class="st-sec-head">
+          <h2 class="st-sec-title" id="stSecTips">📌 저장한 인스타 꿀팁 (12/24~25 5건)</h2>
+          <p class="st-sec-sub">12/24~25에 저장해 둔 인스타 게시물 5건 — 원문 링크가 있는 카드는 제목이나 [원문 열기 ↗]를 누르면 인스타 원글이 새 창으로 열려요.</p>
+        </div>
+        <p class="st-disc">ℹ️ <b>참고용 안내</b> · 클로드 코드 디자인 스킬(개발자용)과 PC 파일·메일 정리 기능은 데스크톱 도구 기준이라, 휴대폰 피클과는 별개로 “이런 것도 있구나” 하고 봐 두는 자료예요.</p>
+        <div class="st-cards">
+
+          <article class="st-card st-tip-card" id="tip-ig1224-1">
+            <div class="st-card-top">
+              <span class="st-num">1</span>
+              <div class="st-card-head">
+                <h3 class="st-card-title"><a class="st-tip-link" href="https://www.instagram.com/p/DhHfNq3I-c2/?img_index=3" target="_blank" rel="noopener">🎨 클로드 설정 30개 중 「02 디자인 6개」</a></h3>
+                <div class="st-tip-meta">
+                  <span class="st-src">@mioloop.official</span>
+                  <span class="st-tip-date">2026-12-20</span>
+                  <a class="st-tip-open" href="https://www.instagram.com/p/DhHfNq3I-c2/?img_index=3" target="_blank" rel="noopener" data-ig-link="ig1224_1">원문 열기 ↗</a>
+                </div>
+              </div>
+            </div>
+            <ul class="st-tip-list">
+              <li><div class="st-tip-row"><span class="st-tip-name">ui-ux-pro-max</span><span class="st-tip-star">★16.5만</span></div><span class="st-tip-desc">업종별 색 조합 194종 · 글꼴 74쌍 추천</span></li>
+              <li><div class="st-tip-row"><span class="st-tip-name">taste-skill</span><span class="st-tip-star">★13.1만</span></div><span class="st-tip-desc">내용·사진 기반 디자인 방향·배치·문구</span></li>
+              <li><div class="st-tip-row"><span class="st-tip-name">impeccable</span><span class="st-tip-star">★12.8만</span></div><span class="st-tip-desc">AI 티 나는 어색한 부분 비평·다듬기</span></li>
+              <li><div class="st-tip-row"><span class="st-tip-name">emil-design-eng</span><span class="st-tip-star">★6.6만</span></div><span class="st-tip-desc">버튼·움직임 디테일 (버셀·리니어 출신 노하우)</span></li>
+              <li><div class="st-tip-row"><span class="st-tip-name">web-design-guidelines</span><span class="st-tip-star">★3.6만</span></div><span class="st-tip-desc">접근성·속도·사용성 규칙 100개+ 검사</span></li>
+              <li><div class="st-tip-row"><span class="st-tip-name">frontend-design</span><span class="st-tip-star">공식</span></div><span class="st-tip-desc">앤트로픽 공식 디자인 스킬</span></li>
+            </ul>
+            <p class="st-tip-note">※ 개발자용 클로드 코드 스킬 모음 (참고용)</p>
+            <div class="st-checks">
+              <label class="st-check"><input type="checkbox" data-check="ig1224_1"><span class="st-check-text">디자인 스킬 6개 중 나중에 써 볼 것 1개를 골라 적어 뒀어요 (개발자용 참고)</span></label>
+            </div>
+          </article>
+
+          <article class="st-card st-tip-card" id="tip-ig1224-2">
+            <div class="st-card-top">
+              <span class="st-num">2</span>
+              <div class="st-card-head">
+                <h3 class="st-card-title"><a class="st-tip-link" href="https://www.instagram.com/p/DhKln0kOIhS/" target="_blank" rel="noopener">📺 학원비 아끼는 분야별 고수 유튜브 12개</a></h3>
+                <div class="st-tip-meta">
+                  <span class="st-src">@dopamine_hunter_</span>
+                  <span class="st-tip-date">2026-12-20</span>
+                  <a class="st-tip-open" href="https://www.instagram.com/p/DhKln0kOIhS/" target="_blank" rel="noopener" data-ig-link="ig1224_2">원문 열기 ↗</a>
+                </div>
+              </div>
+            </div>
+            <div class="st-tip-group">
+              <p class="st-tip-cat">🍳 요리</p>
+              <ul class="st-tip-list is-ch">
+                <li><div class="st-tip-row"><span class="st-tip-name">김대석 셰프TV</span><span class="st-tip-tag">한식</span><span class="st-tip-sub">288만</span></div></li>
+                <li><div class="st-tip-row"><span class="st-tip-name">이연복의 복주머니</span><span class="st-tip-tag">중식</span><span class="st-tip-sub">94.6만</span></div></li>
+                <li><div class="st-tip-row"><span class="st-tip-name">정호영의 오늘도 요리</span><span class="st-tip-tag">일식</span><span class="st-tip-sub">69.9만</span></div></li>
+                <li><div class="st-tip-row"><span class="st-tip-name">정육왕</span><span class="st-tip-tag">고기</span><span class="st-tip-sub">83.2만</span></div></li>
+              </ul>
+            </div>
+            <div class="st-tip-group">
+              <p class="st-tip-cat">🏠 집안일</p>
+              <ul class="st-tip-list is-ch">
+                <li><div class="st-tip-row"><span class="st-tip-name">청소의정석</span><span class="st-tip-tag">물때·곰팡이</span><span class="st-tip-sub">7.48만</span></div></li>
+                <li><div class="st-tip-row"><span class="st-tip-name">세탁설</span><span class="st-tip-tag">얼룩 제거</span><span class="st-tip-sub">83.7만</span></div></li>
+                <li><div class="st-tip-row"><span class="st-tip-name">정리왕</span><span class="st-tip-tag">수납</span><span class="st-tip-sub">42.2만</span></div></li>
+                <li><div class="st-tip-row"><span class="st-tip-name">철물박사 TV</span><span class="st-tip-tag">셀프 수리</span><span class="st-tip-sub">54.2만</span></div></li>
+              </ul>
+            </div>
+            <div class="st-tip-group">
+              <p class="st-tip-cat">💡 생활 꿀팁</p>
+              <ul class="st-tip-list is-ch">
+                <li><div class="st-tip-row"><span class="st-tip-name">오빠두엑셀</span><span class="st-tip-tag">실무 함수</span><span class="st-tip-sub">170만</span></div></li>
+                <li><div class="st-tip-row"><span class="st-tip-name">자동차의모든것</span><span class="st-tip-tag">차량 정비</span><span class="st-tip-sub">39.6만</span></div></li>
+                <li><div class="st-tip-row"><span class="st-tip-name">입질의추억TV</span><span class="st-tip-tag">생선 고르기</span><span class="st-tip-sub">134만</span></div></li>
+                <li><div class="st-tip-row"><span class="st-tip-name">식물집사독일카씨</span><span class="st-tip-tag">물 주기·분갈이</span><span class="st-tip-sub">29.2만</span></div></li>
+              </ul>
+            </div>
+            <div class="st-checks">
+              <label class="st-check"><input type="checkbox" data-check="ig1224_2"><span class="st-check-text">학원비 아끼는 유튜브 12개 중 1~2개를 구독해 봤어요</span></label>
+            </div>
+          </article>
+
+          <article class="st-card st-tip-card" id="tip-ig1224-3">
+            <div class="st-card-top">
+              <span class="st-num">3</span>
+              <div class="st-card-head">
+                <h3 class="st-card-title"><a class="st-tip-link" href="https://www.instagram.com/reel/DhPw5UQTRgE/" target="_blank" rel="noopener">💻 퇴근 직전 클로드에게 파일·폴더·업무메일 정리 맡기기</a></h3>
+                <div class="st-tip-meta">
+                  <span class="st-src">@tech_bgs</span>
+                  <a class="st-tip-open" href="https://www.instagram.com/reel/DhPw5UQTRgE/" target="_blank" rel="noopener" data-ig-link="ig1224_3">원문 열기 ↗</a>
+                </div>
+              </div>
+            </div>
+            <div class="st-flow">
+              <span class="st-step">엉망인 파일 이름 바꾸기</span>
+              <span class="st-arrow" aria-hidden="true">→</span>
+              <span class="st-step">종류별 폴더 정리</span>
+              <span class="st-arrow" aria-hidden="true">→</span>
+              <span class="st-step">업무 메일만 골라 메모 자동화</span>
+            </div>
+            <p class="st-spec"><span aria-hidden="true">🖥️</span><span><b>필요 사양</b> · 맥 M1+ · 8GB+ · macOS 14+ / 윈도우 10(64비트 · 8GB+)</span></p>
+            <div class="st-checks">
+              <label class="st-check"><input type="checkbox" data-check="ig1224_3"><span class="st-check-text">내 PC가 되는 사양인지 확인했어요 (맥 M1+·8GB+·macOS 14+ / 윈도우 10·8GB+)</span></label>
+            </div>
+          </article>
+
+          <article class="st-card st-tip-card" id="tip-ig1224-4">
+            <div class="st-card-top">
+              <span class="st-num">4</span>
+              <div class="st-card-head">
+                <h3 class="st-card-title"><a class="st-tip-link" href="https://www.instagram.com/reel/DhHZ8_MxBu8/" target="_blank" rel="noopener">🥒 AI 단톡방 만들기 2탄 (피클 출연!)</a></h3>
+                <div class="st-tip-meta">
+                  <span class="st-src">@jin_lim_yu_el</span>
+                  <a class="st-tip-open" href="https://www.instagram.com/reel/DhHZ8_MxBu8/" target="_blank" rel="noopener" data-ig-link="ig1224_4">원문 열기 ↗</a>
+                </div>
+              </div>
+            </div>
+            <div class="st-roles">
+              <span class="st-role"><b>클로드</b> · 팀장</span>
+              <span class="st-role is-me"><b>피클</b> · 전화 비서</span>
+              <span class="st-role"><b>뮤즈</b> · 인스타 담당</span>
+            </div>
+            <ul class="st-points">
+              <li>가족을 초대해 <b>주말 계획</b>을 짜다가 <b>“@피클 예약해줘!”</b>로 전화 예약</li>
+              <li><b>댓글·DM</b>은 <b>노션 정리본</b>으로</li>
+            </ul>
+            <div class="st-checks">
+              <label class="st-check"><input type="checkbox" data-check="ig1224_4"><span class="st-check-text">가족에게 “@피클 예약해줘!”를 써 볼 장면을 하나 정했어요</span></label>
+            </div>
+          </article>
+
+          <article class="st-card st-tip-card" id="tip-ig1224-5">
+            <div class="st-card-top">
+              <span class="st-num">5</span>
+              <div class="st-card-head">
+                <h3 class="st-card-title">💻 클로드 플러그인 30개 — 팀 1/5 빌드 팀 (6개)</h3>
+                <div class="st-tip-meta">
+                  <span class="st-src">@hongik.man</span>
+                </div>
+              </div>
+            </div>
+            <ul class="st-tip-list">
+              <li><div class="st-tip-row"><span class="st-tip-name">Matt Pocock Skills</span><span class="st-tip-star">★325k</span></div><span class="st-tip-desc">시니어 개발자 · 프로 개발자 스킬 바로 복사해서 사용</span></li>
+              <li><div class="st-tip-row"><span class="st-tip-name">Superpowers</span><span class="st-tip-star">★318k</span></div><span class="st-tip-desc">기획자 · 만들기 전에 계획하고 테스트</span></li>
+              <li><div class="st-tip-row"><span class="st-tip-name">Ponytail</span><span class="st-tip-star">★191k</span></div><span class="st-tip-desc">미니멀리스트 · 가장 적은 코드로 끝내기</span></li>
+              <li><div class="st-tip-row"><span class="st-tip-name">GStack</span><span class="st-tip-star">★142k</span></div><span class="st-tip-desc">매니저 · 스타트업 팀처럼 움직이는 도구 23개</span></li>
+              <li><div class="st-tip-row"><span class="st-tip-name">GSD</span><span class="st-tip-star">★64k</span></div><span class="st-tip-desc">프로젝트 리더 · 거친 아이디어를 단계별 계획으로</span></li>
+              <li><div class="st-tip-row"><span class="st-tip-name">BMAD Method</span><span class="st-tip-star">★55k</span></div><span class="st-tip-desc">팀 코치 · 큰 빌드를 작은 단계로 나눠 진행</span></li>
+            </ul>
+            <p class="st-tip-note">※ 개발자용 클로드 코드 플러그인 모음 (참고용) · 팀 구성: 빌드 / 디자인 / 리서치 / 콘텐츠 / 오피스</p>
+            <div class="st-checks">
+              <label class="st-check"><input type="checkbox" data-check="ig1224_5"><span class="st-check-text">빌드 팀 플러그인 6개 중 나중에 써 볼 것 1개를 골라 적어 뒀어요 (개발자용 참고)</span></label>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- 4. 4주 로드맵 -->
+      <section class="st-sec" aria-labelledby="stSec3">
+        <div class="st-sec-head">
+          <h2 class="st-sec-title" id="stSec3">📋 꽃비님 4주 실행 로드맵</h2>
+          <p class="st-sec-sub">1/4 출근 병행 · 밤 30분~1시간 — 유튜브·인스타·틱톡·스레드·당근을 매주 고루 굴려요.</p>
+        </div>
+        <div class="st-cards">
+
+          <article class="st-card st-week-card">
+            <div class="st-week-head">
+              <span class="st-week-tag">1주차</span>
+              <span class="st-week-when">이번 주 ~ 1/3</span>
+            </div>
+            <h3 class="st-week-title">올리기 전 테스트부터 — 한 문장 · 10초 무음 · 얼굴 없는 첫 시험</h3>
+            <p class="st-week-desc">새로 만들지 않아도 돼요. 이미 찍어 둔 사진·영상으로 틀만 바꿔 봐요.</p>
+            <div class="st-checks">
+              <label class="st-check"><input type="checkbox" data-check="wk1-1"><span class="st-check-text">모든 채널 영상에 '한 문장 테스트' + '10초 무음 체크' 적용하기</span></label>
+              <label class="st-check"><input type="checkbox" data-check="wk1-2"><span class="st-check-text">📺 유튜브 · 🎵 틱톡: 화분·수제 가방·호주 영어 얼굴 없는 숏폼 1편씩 시험</span></label>
+              <label class="st-check"><input type="checkbox" data-check="wk1-3"><span class="st-check-text">📸 인스타 · 🧵 스레드: 직접 만든 3장 캐러셀(또는 10초 영상) 1편 + 댓글 키워드 안내</span></label>
+              <label class="st-check"><input type="checkbox" data-check="wk1-4"><span class="st-check-text">🥕 당근: 수제 데님 가방·키링 제작 과정 사진 정리해 “직접 만든 하나뿐인 수제” 글로 올리기</span></label>
+            </div>
+          </article>
+
+          <article class="st-card st-week-card">
+            <div class="st-week-head">
+              <span class="st-week-tag">2주차</span>
+              <span class="st-week-when">1/4 출근 적응 · 밤 30분</span>
+            </div>
+            <h3 class="st-week-title">1~2월 새학기 키워드로 가볍게</h3>
+            <p class="st-week-desc">1/4 출근 주라 욕심내지 말고 키워드 하나만 5채널에 나눠 얹어요.</p>
+            <div class="st-checks">
+              <label class="st-check"><input type="checkbox" data-check="wk2-1"><span class="st-check-text">📺 유튜브 · 🎵 틱톡: 1~2월 새학기 키워드(책상·책장·학용품·가방) 쿠팡 파트너스 숏폼 1개 업로드 — 링크는 맨 끝!</span></label>
+              <label class="st-check"><input type="checkbox" data-check="wk2-2"><span class="st-check-text">📸 인스타: 같은 키워드 3장 카드뉴스(캐러셀) 1편</span></label>
+              <label class="st-check"><input type="checkbox" data-check="wk2-3"><span class="st-check-text">🧵 스레드: 같은 주제 하루 1~2줄 짧은 글 + 10초 영상 1개</span></label>
+              <label class="st-check"><input type="checkbox" data-check="wk2-4"><span class="st-check-text">🥕 당근: 안 쓰는/정리한 학용품·아기·학생 소품 동네 거래 연계 1건</span></label>
+            </div>
+          </article>
+
+          <article class="st-card st-week-card">
+            <div class="st-week-head">
+              <span class="st-week-tag">3주차</span>
+              <span class="st-week-when">진짜 관심 10명 확인</span>
+            </div>
+            <h3 class="st-week-title">전자책·활동지 '첫 화면 10초 영상'으로 반응 세기</h3>
+            <p class="st-week-desc">완성본을 다 만들기 전에, 첫 화면만 먼저 보여 주고 반응을 세요.</p>
+            <div class="st-checks">
+              <label class="st-check"><input type="checkbox" data-check="wk3-1"><span class="st-check-text">🧵 스레드: 호주 영어 상·중·하 워크북 또는 어르신 인지/색칠 활동지 PDF 첫 화면 10초 영상을 올려 반응·댓글 10명 확인</span></label>
+              <label class="st-check"><input type="checkbox" data-check="wk3-2"><span class="st-check-text">📸 인스타: 같은 내용 3장 캐러셀로 올려 저장·댓글 확인</span></label>
+              <label class="st-check"><input type="checkbox" data-check="wk3-3"><span class="st-check-text">📺 유튜브 · 🎵 틱톡: 1~2주차에 반응 좋았던 포맷 1개 더 반복</span></label>
+              <label class="st-check"><input type="checkbox" data-check="wk3-4"><span class="st-check-text">🥕 당근: 수제 가방·키링 문의/판매 반응 확인 + 화분 열매 나눔 글 1개</span></label>
+            </div>
+          </article>
+
+          <article class="st-card st-week-card">
+            <div class="st-week-head">
+              <span class="st-week-tag">4주차</span>
+              <span class="st-week-when">남기고 버리기</span>
+            </div>
+            <h3 class="st-week-title">살아남은 포맷만 남기고, 잘 된 것만 완성본으로</h3>
+            <p class="st-week-desc">버리는 것도 성과예요. 반응 없는 포맷은 미련 없이 접어요.</p>
+            <div class="st-checks">
+              <label class="st-check"><input type="checkbox" data-check="wk4-1"><span class="st-check-text">2~3주간 반응 나온 포맷 1~2개만 남기고 나머지 버리기</span></label>
+              <label class="st-check"><input type="checkbox" data-check="wk4-2"><span class="st-check-text">잘 된 것만 크몽/디지털 상품 완성본으로 묶기</span></label>
+              <label class="st-check"><input type="checkbox" data-check="wk4-3"><span class="st-check-text">🥕 당근: 실제 돈 낸 첫 구매자·단골 반응 돌아보고 계단식 가격 정리</span></label>
+              <label class="st-check"><input type="checkbox" data-check="wk4-4"><span class="st-check-text">📺 📸 🎵 🧵 다음 달에 이어 갈 포맷 1개씩 정해 두기</span></label>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- 5. 일부러 뺀 것들 -->
+      <section class="st-sec" aria-labelledby="stSec4">
+        <h2 class="st-sec-title" id="stSec4" style="margin:0 2px 10px">🚫 일부러 뺀 것들</h2>
+        <details class="st-details" id="stExcluded">
+          <summary><span>시간·돈·계정 지키는 필터 — 6가지</span><span class="st-chev" aria-hidden="true">▼</span></summary>
+          <div class="st-details-body">
+            <p class="st-details-note">12/24 영상 12편에서 나온 것 중, 꽃비님의 시간·돈·계정을 지키려고 일부러 뺀 것들이에요. 눌러서 펼쳐 볼 수 있어요.</p>
+            <ul class="ex-list">
+              <li><b>뉴스·연예인 사진 복붙 인스타 수익화</b><span class="ex-src">실전부업클럽</span><span class="ex-why">저작권·명예훼손·계정 정지 위험 + 무료특강 → 단톡방 → 유료강의 퍼널</span></li>
+              <li><b>해외 쇼츠 원본 다운·재업로드</b><span class="ex-src">머니멘터리</span><span class="ex-why">유튜브 '재사용된 콘텐츠' 정지 위험 (주제·구성만 참고하고 자체 제작)</span></li>
+              <li><b>카톡 자동화 '국내 4명' 부업</b><span class="ex-src">이웃집사장</span><span class="ex-why">구체 구조 없음 + 50~60대 선착순 단톡방 유도</span></li>
+              <li><b>쿠팡 수동 해외구매대행</b><span class="ex-src">오늘의 사장님</span><span class="ex-why">통관·CS·반품·자본 부담 + 1/4 출근 병행 어려움 (새학기 키워드만 차용)</span></li>
+              <li><b>AI 목걸이 Omi / ChatGPT SkyDive</b><span class="ex-src">Do Better Things · 주연</span><span class="ex-why">한국어 받아쓰기 한계·PC 세팅 필요 / 크레딧 과다 소모(기본 분당 50~최고속 500)</span></li>
+              <li><b>영상 끝 문자 '종가' 리딩방·텔레그램 유도</b><span class="ex-src">주식차트연구소 등</span><span class="ex-why">절대 연락 금지</span></li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <p class="foot">체크한 내용은 이 휴대폰 브라우저(localStorage)에만 저장돼요 · 조회수·기록 수정은 '📊 반응 대시보드' 탭에서.</p>
+    </div>
+  </div><!-- /viewStrategy -->
+</div>
+
+<!-- 기록 추가/수정 시트 -->
+<div class="sheet-backdrop" id="postBackdrop" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h2 id="sheetTitle">새 기록 추가</h2>
+      <button type="button" class="sheet-close" id="sheetClose" aria-label="닫기">✕</button>
+    </div>
+    <form id="postForm" novalidate>
+      <div class="field-row">
+        <label class="field"><span>채널</span>
+          <select id="fChannel">
+            <option value="youtube">유튜브</option>
+            <option value="tiktok">틱톡</option>
+            <option value="instagram">인스타</option>
+            <option value="daangn">당근</option>
+          </select>
+        </label>
+        <label class="field"><span>형식</span>
+          <input id="fFormat" list="formatList" placeholder="쇼츠" maxlength="20">
+          <datalist id="formatList">
+            <option value="쇼츠"></option>
+            <option value="릴스"></option>
+            <option value="영상"></option>
+            <option value="글"></option>
+            <option value="캐러셀"></option>
+            <option value="제휴 글"></option>
+          </datalist>
+        </label>
+      </div>
+      <label class="field"><span>제목 (꼭 넣어 주세요)</span>
+        <input id="fTitle" maxlength="90" placeholder="예: 변기, 10분이면 직접 고칠 수 있습니다">
+      </label>
+      <label class="field"><span>게시일</span>
+        <input id="fDate" type="date">
+      </label>
+      <div class="field-row three">
+        <label class="field"><span>조회수</span>
+          <input id="fViews" type="number" inputmode="numeric" min="0" step="1" placeholder="0">
+        </label>
+        <label class="field"><span>좋아요</span>
+          <input id="fLikes" type="number" inputmode="numeric" min="0" step="1" placeholder="0">
+        </label>
+        <label class="field"><span>댓글</span>
+          <input id="fComments" type="number" inputmode="numeric" min="0" step="1" placeholder="0">
+        </label>
+      </div>
+      <label class="field"><span>링크</span>
+        <input id="fUrl" type="url" inputmode="url" placeholder="https://...">
+      </label>
+      <label class="field"><span>메모</span>
+        <input id="fNote" maxlength="120" placeholder="예: 쿠팡 링크 고정댓글 완료">
+      </label>
+      <p class="form-err" id="formErr" hidden></p>
+      <div class="sheet-actions">
+        <button type="button" class="btn-danger" id="btnDelete" hidden>삭제</button>
+        <button type="button" class="btn-cancel" id="btnCancel">취소</button>
+        <button type="submit" class="btn-save" id="btnSave">저장</button>
+      </div>
+      <button type="button" class="btn-reset" id="btnReset" hidden>이 기록을 처음 값으로 되돌리기</button>
+    </form>
+  </div>
+</div>
+
+<!-- 앱 설치 안내 시트 -->
+<div class="sheet-backdrop" id="installBackdrop" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h2 id="installTitle">휴대폰 홈 화면에 앱으로 설치</h2>
+      <button type="button" class="sheet-close" id="installClose" aria-label="닫기">✕</button>
+    </div>
+    <ul class="install-list">
+      <li><b>안드로이드 Chrome</b>오른쪽 위 ⋮ 메뉴 → <b style="display:inline">앱 설치</b> 또는 <b style="display:inline">홈 화면에 추가</b></li>
+      <li><b>삼성 인터넷</b>아래 메뉴 ≡ → <b style="display:inline">페이지 추가</b> → <b style="display:inline">홈 화면</b></li>
+      <li><b>아이폰 Safari</b>아래 공유(↑) → <b style="display:inline">홈 화면에 추가</b></li>
+      <li><b>PC Chrome</b>주소창 오른쪽 설치 아이콘을 누르면 바로 설치돼요</li>
+    </ul>
+    <button type="button" class="install-close" id="installOk">알겠어요</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script id="fallbackData" type="application/json">
+{"updated":"2026-12-25","updatedAt":"2026-12-25T10:55:00+09:00","updatedLabel":"12월 25일 오전 10:55 확인","scheduleNote":"매일 아침 9시 10분쯤 자동으로 확인해요","kpis":{"views":19649,"likes":177,"comments":37,"posts":136},"daily":[{"date":"2026-12-15","label":"12/15","views":25},{"date":"2026-12-16","label":"12/16","views":111},{"date":"2026-12-17","label":"12/17","views":12598},{"date":"2026-12-18","label":"12/18","views":13231},{"date":"2026-12-19","label":"12/19","views":13430},{"date":"2026-12-20","label":"12/20","views":13621},{"date":"2026-12-21","label":"12/21","views":15319},{"date":"2026-12-22","label":"12/22","views":15582},{"date":"2026-12-23","label":"12/23","views":15768},{"date":"2026-12-24","label":"12/24","views":17114},{"date":"2026-12-25","label":"12/25","views":19649}],"channels":[{"id":"youtube","name":"유튜브","fullName":"유튜브","handle":"1조 황금꽃비","url":"https://www.youtube.com/channel/UCeshRS0jBAqrdARH-brKjqQ","color":"#D9382B"},{"id":"tiktok","name":"틱톡","fullName":"틱톡","handle":"@user6921617383630","url":"https://www.tiktok.com/@user6921617383630","color":"#1B1B1F"},{"id":"instagram","name":"인스타·스레드","fullName":"인스타그램","handle":"@kkochbi6_","url":"https://www.instagram.com/kkochbi6_/","url2":"https://www.threads.com/@kkochbi6_","url2Label":"스레드","color":"#C13584"},{"id":"daangn","name":"당근","fullName":"당근","handle":"태평동 · 미확인(이전 기준 유지)","url":"","color":"#F26B1D"}],"posts":[{"id":"yt-20261209-toilet-fix","channel":"youtube","format":"쇼츠","title":"변기, 10분이면 직접 고칠 수 있습니다","date":"2026-12-09","views":1307,"likes":18,"comments":1,"url":"https://www.youtube.com/shorts/ZR2ePWGIDng","note":"12/25 오전 10:50 유튜브 스튜디오 확인","source":"screenshot"},{"id":"yt-20261207-freezer","channel":"youtube","format":"쇼츠","title":"냉동실 정리, 이 3가지만 하면 자리가 2배","date":"2026-12-07","views":1291,"likes":7,"comments":0,"url":"https://www.youtube.com/shorts/s0DWnX9D3xU","note":"12/25 오전 10:50 유튜브 스튜디오 확인","source":"screenshot"},{"id":"yt-20261213-bathroom-smell","channel":"youtube","format":"쇼츠","title":"청소해도 냄새나는 화장실, 원인은 변기 뒷부분입니다","date":"2026-12-13","views":1148,"likes":22,"comments":1,"url":"https://www.youtube.com/shorts/fu0ZYH_AIco","note":"12/25 오전 10:50 유튜브 스튜디오 확인","source":"screenshot"},{"id":"yt-20261212-grafted-kiwi","channel":"youtube","format":"쇼츠","title":"접목한 키위, 실생보다 열매가 훨씬 빠릅니다","date":"2026-12-12","views":1080,"likes":3,"comments":1,"url":"https://www.youtube.com/shorts/gtC6Nfcj7xI","note":"12/25 오전 10:50 유튜브 스튜디오 확인","source":"screenshot"},{"id":"yt-20261216-denim-shorts","channel":"youtube","format":"쇼츠","title":"청바지의 놀라운 변신!","date":"2026-12-16","views":199,"likes":1,"comments":2,"url":"https://www.youtube.com/shorts/frGfbHq78Tg","note":"12/25 오전 10:50 유튜브 스튜디오 확인 · 수제 데님 가방·키링 쇼츠","source":"record"},{"id":"yt-20261217-au-mart","channel":"youtube","format":"쇼츠","title":"호주 마트 계산대 영어","date":"2026-12-17","views":36,"likes":1,"comments":1,"url":"https://youtube.com/shorts/lwRYkVoJyc0","note":"12/25 오전 10:50 유튜브 스튜디오 확인","source":"record"},{"id":"yt-20261221-christmas-gift","channel":"youtube","format":"쇼츠","title":"크리스마스 선물 무드등 3종","date":"2026-12-21","views":25,"likes":1,"comments":1,"url":"https://youtube.com/shorts/HHfAwLKFvWg","note":"12/25 오전 10:50 유튜브 스튜디오 확인","source":"record"},{"id":"ig-20261216-denim-carousel","channel":"instagram","format":"캐러셀","title":"수제 데님 가방·키링","date":"2026-12-16","views":null,"likes":null,"comments":null,"url":"https://www.instagram.com/p/Dg_VfFPkj2q/","note":"100% 손으로 만든 핸드메이드 수제 강조 · 조회수는 아직 기록 전","source":"record"},{"id":"ig-20261221-christmas-reel","channel":"instagram","format":"릴스","title":"크리스마스 선물 무드등 3종","date":"2026-12-21","views":null,"likes":1,"comments":0,"url":"https://www.instagram.com/p/DhMxRWDzOcR/","note":"12/25 확인 · 인스타 공개 화면에는 조회수가 안 보여요","source":"record"},{"id":"ig-20261213-plumbing-affiliate","channel":"instagram","format":"제휴 글","title":"수전·배수구 살림템 3종","date":"2026-12-13","views":null,"likes":null,"comments":null,"url":"https://www.instagram.com/p/Dg4dhtSnC1V/","note":"첫 제휴 글 · 조회수는 아직 기록 전","source":"record"},{"id":"ig-20261214-windex","channel":"instagram","format":"제휴 글","title":"윈덱스 후기","date":"2026-12-14","views":null,"likes":null,"comments":null,"url":"https://www.instagram.com/p/Dg6dIzXGFfd/","note":"두 번째 제휴 글 · 조회수는 아직 기록 전","source":"record"},{"id":"ig-20261213-first-post","channel":"instagram","format":"글","title":"인스타그램 첫 글","date":"2026-12-13","views":null,"likes":null,"comments":null,"url":"https://www.instagram.com/p/Dg4Xyf_mDWT/","note":"계정을 연 날 올린 첫 글 · 조회수는 아직 기록 전","source":"record"},{"id":"tt-20261214-paintings","channel":"tiktok","format":"영상","title":"명화 그리기 5점","date":"2026-12-14","views":0,"likes":1,"comments":0,"url":"https://www.tiktok.com/@user6921617383630/video/7719098050077134098","note":"12/25 오전 10:50 틱톡 확인 · 틱톡 첫 영상","source":"record"},{"id":"tt-20261217-au-mart","channel":"tiktok","format":"영상","title":"호주 마트 계산대 영어","date":"2026-12-17","views":79,"likes":0,"comments":0,"url":"https://www.tiktok.com/@user6921617383630/video/7720094277732142388","note":"12/25 오전 10:50 틱톡 확인","source":"record"},{"id":"yt-20261225-bank-shorts","channel":"youtube","format":"쇼츠","title":"호주 은행 가서 미국 영어 썼다간 3분 만에 멘붕 옵니다 #shorts","date":"2026-12-25","views":13,"likes":1,"comments":1,"url":"https://www.youtube.com/shorts/KBnx30fwjKI","note":"오늘 직접 올린 호주 은행·계좌 개설 영어 쇼츠 · 12/25 오전 10:50 확인","source":"studio"},{"id":"yt-20261225-rug-clean","channel":"youtube","format":"쇼츠","title":"러그 먼지 청소, 빗이랑 테이프면 끝! 🧹 #shorts","date":"2026-12-25","views":803,"likes":2,"comments":0,"url":"https://www.youtube.com/shorts/d8GxwqcJfdY","note":"12/25 오전 10:50 유튜브 스튜디오 확인","source":"studio"},{"id":"yt-20261225-drain-snake","channel":"youtube","format":"쇼츠","title":"막힌 배수구, 전동 스프링 청소기로 한 번에 뚫기 🚿 #shorts","date":"2026-12-25","views":809,"likes":3,"comments":0,"url":"https://www.youtube.com/shorts/H6hBje1EveU","note":"12/25 오전 10:50 유튜브 스튜디오 확인","source":"studio"},{"id":"yt-20261225-door-handle","channel":"youtube","format":"쇼츠","title":"둥근 방문 손잡이 셀프 교체, 순서만 알면 끝! 🚪 #shorts","date":"2026-12-25","views":243,"likes":1,"comments":0,"url":"https://www.youtube.com/shorts/cvJto78c-rM","note":"12/25 오전 10:50 유튜브 스튜디오 확인","source":"studio"},{"id":"yt-20261225-bathroom-handle","channel":"youtube","format":"쇼츠","title":"화장실 문 손잡이 교체, 규격부터 확인하세요! 🚿 #shorts","date":"2026-12-25","views":64,"likes":0,"comments":0,"url":"https://www.youtube.com/shorts/mg3SPK6_uDg","note":"12/25 오전 10:50 유튜브 스튜디오 확인","source":"studio"},{"id":"yt-20261225-hinge","channel":"youtube","format":"쇼츠","title":"방화문 처졌다면 피벗힌지 교체, 기사 부르기 전에 셀프 수리 🚪 #shorts","date":"2026-12-25","views":8,"likes":0,"comments":0,"url":"https://www.youtube.com/shorts/ZzcXcpbxgu4","note":"12/25 오전 10:50 유튜브 스튜디오 확인","source":"studio"},{"id":"yt-20261225-smoke-detector","channel":"youtube","format":"쇼츠","title":"소방 감지기 3종, 어디에 달아야 할까? 🔥 #shorts","date":"2026-12-25","views":5,"likes":0,"comments":0,"url":"https://www.youtube.com/shorts/QfJzrpXthZc","note":"12/25 오전 10:50 유튜브 스튜디오 확인","source":"studio"},{"id":"yt-20261225-melasma","channel":"youtube","format":"쇼츠","title":"천연 재료로 기미 제거? 주의하세요! 기미 관리 핵심 2가지 #shorts","date":"2026-12-25","views":5,"likes":0,"comments":0,"url":"https://www.youtube.com/shorts/dPXGxU90-5g","note":"12/25 오전 10:50 유튜브 스튜디오 확인","source":"studio"}],"channelsNote":"유튜브 16,537 · 틱톡 1,652 · 인스타 릴스 1,460 · 스레드 최근 30일 106회(별도) · 좋아요 166+11 · 댓글 37 · 당근은 미확인(이전 기준 유지)"}
+</script>
+
+<script>
+(function () {
+  'use strict';
+
+  var LS_SNAP = 'sns.snapshot';
+  var LS_ADD = 'sns.add.';
+  var LS_EDIT = 'sns.edit.';
+  var LS_DEL = 'sns.del.';
+  var LS_TAB = 'sns.tab';
+  var LS_CHECK = 'sns.st.check.';
+  var SS_VIEW = 'sns.view';
+
+  var CH_ORDER = ['all', 'youtube', 'tiktok', 'instagram', 'daangn'];
+  var CH_LABEL = { all: '전체', youtube: '유튜브', tiktok: '틱톡', instagram: '인스타', daangn: '당근' };
+  var CH_COLOR = { youtube: '#D9382B', tiktok: '#1B1B1F', instagram: '#C13584', daangn: '#F26B1D' };
+  var CH_FULL = { youtube: '유튜브', tiktok: '틱톡', instagram: '인스타', daangn: '당근' };
+
+  var fallbackData = {};
+  try { fallbackData = JSON.parse(document.getElementById('fallbackData').textContent); } catch (e) {}
+
+  var state = {
+    data: null,
+    filter: 'all',
+    selectedDate: null,
+    extras: [],       // 내가 추가한 기록
+    edits: {},        // 기본 기록 수정값
+    deleted: {},      // 숨긴 기본 기록
+    snapshot: null,   // 지난 확인 스냅샷
+    editingId: null,
+    editingBase: false,
+    deleteArmed: false,
+    deleteTimer: null,
+    liveBusy: false,
+    view: 'dashboard',
+    stCh: 'all',
+    resetArmed: false,
+    resetTimer: null
+  };
+  document.documentElement.setAttribute('data-wide', '');
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function fmt(n) {
+    if (n == null || n === '' || isNaN(n)) return '';
+    return Number(n).toLocaleString('ko-KR');
+  }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function shortDate(iso) {
+    if (!iso) return '';
+    var p = String(iso).split('-');
+    if (p.length < 3) return iso;
+    return p[1] + '/' + p[2];
+  }
+  function fmtFullDate(iso) {
+    if (!iso) return '';
+    var p = String(iso).split('-');
+    if (p.length < 3) return iso;
+    return Number(p[1]) + '월 ' + Number(p[2]) + '일';
+  }
+
+  /* ---------- localStorage ---------- */
+  function loadLocal() {
+    state.extras = []; state.edits = {}; state.deleted = {}; state.snapshot = null;
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k.indexOf(LS_ADD) === 0) {
+          try { var it = JSON.parse(localStorage.getItem(k)); if (it && it.id) state.extras.push(it); } catch (e) {}
+        } else if (k.indexOf(LS_EDIT) === 0) {
+          try { var ed = JSON.parse(localStorage.getItem(k)); if (ed) state.edits[k.slice(LS_EDIT.length)] = ed; } catch (e) {}
+        } else if (k.indexOf(LS_DEL) === 0) {
+          if (localStorage.getItem(k) === '1') state.deleted[k.slice(LS_DEL.length)] = true;
+        }
+      }
+      var snapRaw = localStorage.getItem(LS_SNAP);
+      if (snapRaw) state.snapshot = JSON.parse(snapRaw);
+    } catch (e) {}
+  }
+
+  /* ---------- data merge ---------- */
+  function basePosts() {
+    return (state.data && state.data.posts) ? state.data.posts : [];
+  }
+
+  function allPosts() {
+    var out = [];
+    basePosts().forEach(function (p) {
+      if (state.deleted[p.id]) return;
+      var merged = Object.assign({}, p);
+      if (state.edits[p.id]) Object.assign(merged, state.edits[p.id]);
+      merged._base = true;
+      out.push(merged);
+    });
+    state.extras.forEach(function (p) {
+      if (state.deleted[p.id]) return;
+      var merged = Object.assign({}, p);
+      merged._base = false;
+      out.push(merged);
+    });
+    return out;
+  }
+
+  function sortPosts(list) {
+    return list.slice().sort(function (a, b) {
+      var av = (a.views == null || a.views === '') ? -1 : Number(a.views);
+      var bv = (b.views == null || b.views === '') ? -1 : Number(b.views);
+      if (bv !== av) return bv - av;
+      var ad = a.date || '', bd = b.date || '';
+      if (bd !== ad) return bd < ad ? -1 : 1;
+      return String(a.title || '').localeCompare(String(b.title || ''), 'ko');
+    });
+  }
+
+  function viewsMap() {
+    var m = {};
+    allPosts().forEach(function (p) {
+      if (p.views != null && p.views !== '' && !isNaN(Number(p.views))) m[p.id] = Number(p.views);
+    });
+    return m;
+  }
+
+  function getDelta(p) {
+    if (!state.snapshot || !state.snapshot.views) return null;
+    if (p.views == null || p.views === '') return null;
+    var snap = state.snapshot.views;
+    if (!(p.id in snap)) return { type: 'new' };
+    var d = Number(p.views) - Number(snap[p.id]);
+    if (d > 0) return { type: 'up', diff: d };
+    return { type: 'same', diff: 0 };
+  }
+
+  /* ---------- render: hero + channels ---------- */
+  function renderHero() {
+    var d = state.data || {};
+    var k = d.kpis || {};
+    $('updatedLabel').textContent = d.updatedLabel || (d.updated ? d.updated + ' 기준' : '');
+    $('kpiViews').textContent = fmt(k.views || 0);
+    $('kpiLikes').textContent = fmt(k.likes || 0);
+    $('kpiComments').textContent = fmt(k.comments || 0);
+    $('kpiPosts').textContent = fmt(k.posts || 0);
+    $('scheduleNote').textContent = d.scheduleNote || '매일 아침 자동으로 확인해요';
+    var upd = d.updated || '';
+    $('footNote').textContent = '마지막 확인 ' + (d.updatedLabel || upd) + ' · 이 기기에 저장한 새 기록·수정은 내 휴대폰 브라우저(localStorage)에만 남아요.';
+  }
+
+  function renderChannels() {
+    var list = (state.data && state.data.channels) || [];
+    var html = '';
+    list.forEach(function (c) {
+      var dot = '<span class="ch-dot" style="background:' + esc(c.color || CH_COLOR[c.id] || '#999') + '"></span>';
+      var inner = dot + '<span class="ch-text"><b>' + esc(c.name) + '</b><small>' + esc(c.handle || '') + '</small></span>';
+      var main;
+      if (c.url) {
+        main = '<a class="ch-item" href="' + esc(c.url) + '" target="_blank" rel="noopener">' + inner + '<span class="ch-go" aria-hidden="true">↗</span></a>';
+      } else {
+        main = '<div class="ch-item">' + inner + '</div>';
+      }
+      html += '<li class="ch-cell">' + main + '</li>';
+    });
+    $('chList').innerHTML = html;
+    var chNote = $('chNote');
+    if (chNote) {
+      var noteText = (state.data && state.data.channelsNote) || '';
+      chNote.textContent = noteText;
+      chNote.hidden = !noteText;
+    }
+  }
+
+  /* ---------- render: chart ---------- */
+  function compactViews(v) {
+    v = Number(v);
+    if (v >= 10000) return (v / 10000).toFixed(2) + '만';
+    return fmt(v);
+  }
+
+  function renderChart() {
+    var daily = (state.data && state.data.daily) || [];
+    var barsEl = $('chartBars'), xEl = $('chartX'), tip = $('chartTip');
+    if (!daily.length) { barsEl.innerHTML = ''; xEl.innerHTML = ''; tip.classList.remove('is-on'); return; }
+    if (!state.selectedDate || !daily.some(function (d) { return d.date === state.selectedDate; })) {
+      state.selectedDate = daily[daily.length - 1].date;
+    }
+    var max = 0;
+    daily.forEach(function (d) { if (Number(d.views) > max) max = Number(d.views); });
+    if (max <= 0) max = 1;
+    // 날짜 수에 맞춰 막대 칸 수를 맞춘다 (10일 초과 시 칸 사이 간격·글자를 살짝 줄임)
+    var cols = 'repeat(' + daily.length + ',minmax(0,1fr))';
+    barsEl.style.gridTemplateColumns = cols;
+    xEl.style.gridTemplateColumns = cols;
+    var many = daily.length > 10;
+    barsEl.classList.toggle('is-many', many);
+    xEl.classList.toggle('is-many', many);
+    var H = 158, padTopForVal = 12;
+    var maxBar = H - padTopForVal;
+    var html = '', xhtml = '';
+    daily.forEach(function (d, idx) {
+      var v = Number(d.views) || 0;
+      var h = Math.max(5, Math.round(v / max * maxBar));
+      var sel = d.date === state.selectedDate;
+      html += '<button type="button" class="bar-col' + (sel ? ' is-sel' : '') + '" data-date="' + esc(d.date) + '"' +
+        ' aria-label="' + esc(d.label || shortDate(d.date)) + ' ' + fmt(v) + '회' + (sel ? ' 선택됨' : '') + '"' +
+        ' aria-pressed="' + (sel ? 'true' : 'false') + '">' +
+        (sel ? '' : '<span class="bar-val">' + esc(compactViews(v)) + '</span>') +
+        '<span class="bar" style="height:' + h + 'px"></span>' +
+        '</button>';
+      xhtml += '<span class="' + (sel ? 'is-sel' : '') + '">' + esc(d.label || shortDate(d.date)) + '</span>';
+    });
+    barsEl.innerHTML = html;
+    xEl.innerHTML = xhtml;
+
+    var sel = daily.filter(function (d) { return d.date === state.selectedDate; })[0];
+    tip.innerHTML = '<span class="tip-date">' + esc(sel.label || shortDate(sel.date)) + '</span><b>' + fmt(sel.views) + '회</b>';
+    tip.classList.add('is-on');
+    requestAnimationFrame(positionTip);
+    requestAnimationFrame(function () { setTimeout(positionTip, 60); });
+
+    // insight: biggest day-over-day jump
+    var best = null;
+    for (var i = 1; i < daily.length; i++) {
+      var diff = Number(daily[i].views) - Number(daily[i - 1].views);
+      if (!best || diff > best.diff) best = { diff: diff, cur: daily[i], prev: daily[i - 1] };
+    }
+    var ins = $('chartInsight');
+    if (best && best.diff > 0) {
+      ins.innerHTML = '<span aria-hidden="true">▲</span><span>가장 크게 늘어난 날은 <b>' + esc(best.cur.label || shortDate(best.cur.date)) + '</b> — 전날보다 <b>+' + fmt(best.diff) + '회</b> 늘어 ' + fmt(best.cur.views) + '회가 됐어요.</span>';
+    } else if (best) {
+      ins.innerHTML = '<span aria-hidden="true">•</span><span>확인한 기간 동안 조회수 합계는 ' + fmt(daily[0].views) + '회에서 ' + fmt(daily[daily.length - 1].views) + '회가 됐어요.</span>';
+    } else {
+      ins.hidden = true;
+    }
+    if (best) ins.hidden = false;
+
+    renderTable(daily);
+  }
+
+  function positionTip() {
+    var wrap = $('chartWrap'), tip = $('chartTip');
+    var col = wrap.querySelector('.bar-col.is-sel');
+    if (!col || tip.hidden) return;
+    var wrapRect = wrap.getBoundingClientRect();
+    var colRect = col.getBoundingClientRect();
+    var bar = col.querySelector('.bar');
+    var barRect = bar.getBoundingClientRect();
+    var tw = tip.offsetWidth, th = tip.offsetHeight;
+    var center = colRect.left - wrapRect.left + colRect.width / 2;
+    var left = center - tw / 2;
+    left = Math.max(2, Math.min(left, wrapRect.width - tw - 2));
+    var top = barRect.top - wrapRect.top - th - 9;
+    if (top < 2) top = 2;
+    tip.style.left = left + 'px';
+    tip.style.top = top + 'px';
+    tip.style.setProperty('--ax', (center - left) + 'px');
+  }
+
+  function renderTable(daily) {
+    var rows = '';
+    var prev = null;
+    daily.forEach(function (d) {
+      var v = Number(d.views) || 0;
+      var diffHtml = '<span class="flat">—</span>';
+      if (prev != null) {
+        var diff = v - prev;
+        if (diff > 0) diffHtml = '<span class="up">+' + fmt(diff) + '</span>';
+        else if (diff === 0) diffHtml = '<span class="flat">변화 없음</span>';
+        else diffHtml = '<span class="flat">' + fmt(diff) + '</span>';
+      }
+      rows += '<tr><td>' + esc(d.label || shortDate(d.date)) + '</td><td>' + fmt(v) + '</td><td>' + diffHtml + '</td></tr>';
+      prev = v;
+    });
+    $('dataTable').innerHTML = '<table><thead><tr><th>날짜</th><th>조회수(회)</th><th>전일 대비</th></tr></thead><tbody>' + rows + '</tbody></table>';
+  }
+
+  /* ---------- render: posts ---------- */
+  function renderPills() {
+    var posts = allPosts();
+    var counts = { all: posts.length };
+    CH_ORDER.forEach(function (id) { if (id !== 'all') counts[id] = 0; });
+    posts.forEach(function (p) { if (counts[p.channel] != null) counts[p.channel]++; });
+    var html = '';
+    CH_ORDER.forEach(function (id) {
+      var on = state.filter === id;
+      html += '<button type="button" class="pill' + (on ? ' is-on' : '') + '" role="tab" aria-selected="' + (on ? 'true' : 'false') +
+        '" data-filter="' + id + '">' + esc(CH_LABEL[id]) + '<span class="n">' + counts[id] + '</span></button>';
+    });
+    $('pills').innerHTML = html;
+  }
+
+  function renderPosts() {
+    var posts = allPosts();
+    var filtered = state.filter === 'all' ? posts : posts.filter(function (p) { return p.channel === state.filter; });
+    filtered = sortPosts(filtered);
+    var listEl = $('postList');
+
+    var note = $('listNote');
+    if (state.filter === 'all') {
+      note.textContent = '조회수를 적어 둔 영상·글부터 높은 순서대로 보여드려요. 수치는 카드를 눌러 언제든 고칠 수 있어요.';
+    } else {
+      note.textContent = CH_LABEL[state.filter] + '에 남긴 기록 ' + filtered.length + '개예요.';
+    }
+
+    if (!filtered.length) {
+      listEl.innerHTML = '<li class="empty-state"><b>' + esc(CH_LABEL[state.filter]) + '에는 아직 기록한 글이 없어요</b>' +
+        '오른쪽 위 <b style="display:inline">＋ 새 기록 추가</b>로 게시일·조회수를 남겨 보세요.</li>';
+    } else {
+      var html = '';
+      filtered.forEach(function (p, i) {
+        var hasViews = p.views != null && p.views !== '' && !isNaN(Number(p.views));
+        var delta = getDelta(p);
+        var deltaHtml = '';
+        if (delta) {
+          if (delta.type === 'up') deltaHtml = '<span class="delta is-up">▲ +' + fmt(delta.diff) + '회</span>';
+          else if (delta.type === 'new') deltaHtml = '<span class="delta is-new">새로 추가됨</span>';
+          else deltaHtml = '<span class="delta is-same">지난 확인과 같아요</span>';
+        }
+        var statsHtml;
+        if (hasViews) {
+          statsHtml = '<span class="st"><em>조회</em> <b>' + fmt(p.views) + '</b>회</span>';
+          if (p.likes != null && p.likes !== '') statsHtml += '<span class="st"><em>좋아요</em> <b>' + fmt(p.likes) + '</b></span>';
+          if (p.comments != null && p.comments !== '') statsHtml += '<span class="st"><em>댓글</em> <b>' + fmt(p.comments) + '</b></span>';
+          statsHtml += deltaHtml;
+        } else {
+          statsHtml = '<span class="st is-empty">조회수는 아직 안 적었어요</span>' + deltaHtml;
+        }
+
+        var linkHtml = '';
+        var acts = '';
+        if (!hasViews) {
+          acts += '<button type="button" class="quick-fill" data-edit="' + esc(p.id) + '">수치 입력</button>';
+        }
+        if (p.url) {
+          acts += '<a class="post-link" href="' + esc(p.url) + '" target="_blank" rel="noopener">원문 열기 ↗</a>';
+        }
+        if (acts) linkHtml = '<span class="post-foot-acts">' + acts + '</span>';
+        var noteHtml = p.note ? '<span class="post-note">' + esc(p.note) + '</span>' : '<span class="post-note"></span>';
+
+        html += '<li class="post-card' + (p._base ? '' : ' is-extra') + '" data-id="' + esc(p.id) + '">' +
+          '<div class="post-top">' +
+            '<span class="rank">' + (i + 1) + '</span>' +
+            '<div class="post-head">' +
+              '<h3 class="post-title">' + esc(p.title || '제목 없음') + '</h3>' +
+              '<p class="post-meta"><span class="ch-dot" style="background:' + esc(CH_COLOR[p.channel] || '#999') + '"></span>' +
+                esc(CH_FULL[p.channel] || CH_LABEL[p.channel] || p.channel) +
+                (p.format ? ' <span class="sep">·</span> ' + esc(p.format) : '') +
+                (p.date ? ' <span class="sep">·</span> ' + esc(shortDate(p.date)) + ' 게시' : '') +
+              '</p>' +
+            '</div>' +
+            '<button type="button" class="edit-btn" data-edit="' + esc(p.id) + '" aria-label="' + esc(p.title || '기록') + ' 수정">수정</button>' +
+          '</div>' +
+          '<div class="post-stats">' + statsHtml + '</div>' +
+          '<div class="post-foot">' + noteHtml + linkHtml + '</div>' +
+        '</li>';
+      });
+      listEl.innerHTML = html;
+    }
+
+    var hiddenIds = Object.keys(state.deleted);
+    var hn = $('hiddenNote');
+    if (hiddenIds.length) {
+      hn.hidden = false;
+      hn.innerHTML = '숨긴 기록이 ' + hiddenIds.length + '개 있어요. <button type="button" class="link-btn" id="btnRestoreHidden">모두 되돌리기</button>';
+    } else {
+      hn.hidden = true;
+      hn.innerHTML = '';
+    }
+  }
+
+  function renderAll() {
+    renderHero();
+    renderChannels();
+    renderChart();
+    renderPills();
+    renderPosts();
+  }
+
+  /* ---------- toast ---------- */
+  var toastTimer = null;
+  function toast(msg) {
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('is-on'); }, 2600);
+  }
+
+  /* ---------- live check ---------- */
+  function checkLive() {
+    if (state.liveBusy) return;
+    state.liveBusy = true;
+    var btn = $('btnCheck');
+    var oldText = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = '확인하는 중…';
+
+    var prevViews = state.snapshot && state.snapshot.views ? state.snapshot.views : viewsMap();
+    var prevKpis = state.snapshot && state.snapshot.kpis ? state.snapshot.kpis : ((state.data && state.data.kpis) || {});
+
+    fetch('./data.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (fresh) {
+        if (!fresh || !fresh.kpis || !Array.isArray(fresh.posts)) throw new Error('데이터 형식이 달라요');
+        state.data = fresh;
+        var newViews = viewsMap();
+        var deltas = {};
+        Object.keys(newViews).forEach(function (id) {
+          if (id in prevViews) deltas[id] = newViews[id] - Number(prevViews[id]);
+        });
+        var snap = {
+          at: new Date().toISOString(),
+          dataUpdated: fresh.updatedAt || fresh.updated || '',
+          views: newViews,
+          kpis: fresh.kpis
+        };
+        state.snapshot = snap;
+        try { localStorage.setItem(LS_SNAP, JSON.stringify(snap)); } catch (e) {}
+        renderAll();
+
+        var diff = Number(fresh.kpis.views || 0) - Number(prevKpis.views || 0);
+        var msg = '최신으로 확인했어요 · ' + (fresh.updatedLabel || '방금 확인');
+        if (diff > 0) msg += ' · 전체 조회수 +' + fmt(diff) + '회';
+        else if (diff === 0) msg += ' · 지난 확인과 같아요';
+        else if (diff < 0) msg += ' · 전체 조회수 ' + fmt(diff) + '회';
+        toast(msg);
+      })
+      .catch(function (err) {
+        toast('불러오지 못했어요. 인터넷 연결을 확인한 뒤 다시 눌러 주세요.');
+      })
+      .then(function () {
+        state.liveBusy = false;
+        btn.disabled = false;
+        btn.textContent = oldText;
+      });
+  }
+
+  /* ---------- post sheet ---------- */
+  function openSheet(mode, post) {
+    state.deleteArmed = false;
+    var backdrop = $('postBackdrop');
+    var isEdit = mode === 'edit';
+    $('sheetTitle').textContent = isEdit ? '기록 수정' : '새 기록 추가';
+    $('formErr').hidden = true;
+    $('btnDelete').hidden = true;
+    $('btnDelete').textContent = '삭제';
+    $('btnReset').hidden = true;
+    $('fChannel').value = post && post.channel ? post.channel : (state.filter !== 'all' ? state.filter : 'youtube');
+    $('fFormat').value = post && post.format ? post.format : '';
+    $('fTitle').value = post && post.title ? post.title : '';
+    $('fDate').value = post && post.date ? post.date : (state.data && state.data.updated) || '';
+    $('fViews').value = post && post.views != null ? post.views : '';
+    $('fLikes').value = post && post.likes != null ? post.likes : '';
+    $('fComments').value = post && post.comments != null ? post.comments : '';
+    $('fUrl').value = post && post.url ? post.url : '';
+    $('fNote').value = post && post.note ? post.note : '';
+    state.editingId = post ? post.id : null;
+    state.editingBase = !!(post && post._base);
+
+    if (isEdit) {
+      $('btnDelete').hidden = false;
+      $('btnDelete').textContent = state.editingBase ? '숨기기' : '삭제';
+      $('btnReset').hidden = !(state.editingBase && state.edits[post.id]);
+    }
+    backdrop.hidden = false;
+    document.body.classList.add('sheet-open');
+    setTimeout(function () { try { $('fTitle').focus({ preventScroll: true }); } catch (e) {} }, 80);
+  }
+
+  function closeSheet() {
+    $('postBackdrop').hidden = true;
+    document.body.classList.remove('sheet-open');
+    state.editingId = null;
+    state.editingBase = false;
+    state.deleteArmed = false;
+    clearTimeout(state.deleteTimer);
+  }
+
+  function parseNumOrNull(v) {
+    var s = String(v == null ? '' : v).trim();
+    if (s === '') return null;
+    var n = Number(s);
+    if (isNaN(n) || n < 0) return NaN;
+    return Math.floor(n);
+  }
+
+  function submitSheet(ev) {
+    if (ev) ev.preventDefault();
+    var err = $('formErr');
+    err.hidden = true;
+    var title = $('fTitle').value.trim();
+    if (!title) {
+      err.textContent = '제목을 꼭 넣어 주세요.';
+      err.hidden = false;
+      $('fTitle').focus();
+      return;
+    }
+    var views = parseNumOrNull($('fViews').value);
+    var likes = parseNumOrNull($('fLikes').value);
+    var comments = parseNumOrNull($('fComments').value);
+    if (isNaN(views) || isNaN(likes) || isNaN(comments)) {
+      err.textContent = '조회수·좋아요·댓글은 0 이상의 숫자로 넣어 주세요.';
+      err.hidden = false;
+      return;
+    }
+    var url = $('fUrl').value.trim();
+    if (url && !/^https?:\/\//i.test(url)) {
+      err.textContent = '링크는 http:// 또는 https://로 시작해야 해요.';
+      err.hidden = false;
+      $('fUrl').focus();
+      return;
+    }
+    var obj = {
+      id: state.editingId || ('local-' + Date.now().toString(36)),
+      channel: $('fChannel').value || 'youtube',
+      format: $('fFormat').value.trim(),
+      title: title,
+      date: $('fDate').value || '',
+      views: views,
+      likes: likes,
+      comments: comments,
+      url: url,
+      note: $('fNote').value.trim(),
+      source: 'local'
+    };
+    try {
+      if (state.editingId) {
+        if (state.editingBase) {
+          localStorage.setItem(LS_EDIT + state.editingId, JSON.stringify(obj));
+        } else {
+          localStorage.setItem(LS_ADD + state.editingId, JSON.stringify(obj));
+          state.extras = state.extras.map(function (p) { return p.id === state.editingId ? obj : p; });
+        }
+      } else {
+        localStorage.setItem(LS_ADD + obj.id, JSON.stringify(obj));
+        state.extras.push(obj);
+      }
+    } catch (e) {
+      err.textContent = '저장 공간에 기록을 쓰지 못했어요. 브라우저 저장 공간을 확인해 주세요.';
+      err.hidden = false;
+      return;
+    }
+    var wasEdit = !!state.editingId;
+    loadLocal();
+    closeSheet();
+    if (wasEdit && state.filter !== 'all' && state.filter !== obj.channel) {
+      state.filter = obj.channel;
+      try { sessionStorage.setItem(LS_TAB, state.filter); } catch (e) {}
+    }
+    renderAll();
+    toast(wasEdit ? '기록을 고쳤어요' : '새 기록을 저장했어요');
+  }
+
+  function armDelete() {
+    var btn = $('btnDelete');
+    if (!state.editingId) return;
+    if (!state.deleteArmed) {
+      state.deleteArmed = true;
+      btn.textContent = '정말 지울까요? 한 번 더 누르세요';
+      clearTimeout(state.deleteTimer);
+      state.deleteTimer = setTimeout(function () {
+        state.deleteArmed = false;
+        btn.textContent = state.editingBase ? '숨기기' : '삭제';
+      }, 4000);
+      return;
+    }
+    clearTimeout(state.deleteTimer);
+    var wasBase = state.editingBase;
+    try {
+      if (wasBase) {
+        localStorage.setItem(LS_DEL + state.editingId, '1');
+        localStorage.removeItem(LS_EDIT + state.editingId);
+      } else {
+        localStorage.removeItem(LS_ADD + state.editingId);
+        localStorage.removeItem(LS_EDIT + state.editingId);
+      }
+    } catch (e) {}
+    loadLocal();
+    closeSheet();
+    renderAll();
+    toast(wasBase ? '목록에서 숨겼어요. 아래 “모두 되돌리기”로 되살릴 수 있어요' : '기록을 지웠어요');
+  }
+
+  function resetEdit() {
+    if (!state.editingId || !state.editingBase) return;
+    try { localStorage.removeItem(LS_EDIT + state.editingId); } catch (e) {}
+    loadLocal();
+    closeSheet();
+    renderAll();
+    toast('처음 값으로 되돌렸어요');
+  }
+
+  /* ---------- install ---------- */
+  var deferredPrompt = null;
+  function isStandalone() {
+    return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+  }
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferredPrompt = e;
+  });
+  function openInstall() {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then(function () {
+        deferredPrompt = null;
+        if (isStandalone()) $('btnInstall').hidden = true;
+      });
+      return;
+    }
+    $('installBackdrop').hidden = false;
+    document.body.classList.add('sheet-open');
+  }
+  function closeInstall() {
+    $('installBackdrop').hidden = true;
+    document.body.classList.remove('sheet-open');
+  }
+
+  /* ---------- 실전 전략 탭 ---------- */
+  function stCheckboxes() {
+    return Array.prototype.slice.call(document.querySelectorAll('#viewStrategy input[type="checkbox"][data-check]'));
+  }
+  function updateStProgress() {
+    var all = stCheckboxes();
+    var done = all.filter(function (cb) { return cb.checked; }).length;
+    var num = $('stProgressNum');
+    if (num) num.innerHTML = '<em>' + done + '</em> / ' + all.length;
+    var bar = $('stProgressFill');
+    if (bar) bar.style.width = all.length ? Math.round(done / all.length * 100) + '%' : '0%';
+    var sum = $('stSummary');
+    if (sum) {
+      if (done === 0) sum.textContent = '아직 체크한 항목이 없어요';
+      else if (done === all.length) sum.textContent = '모두 체크했어요!';
+      else sum.textContent = done + '개 완료 · 남은 ' + (all.length - done) + '개';
+    }
+  }
+  function loadChecks() {
+    stCheckboxes().forEach(function (cb) {
+      var on = false;
+      try { on = localStorage.getItem(LS_CHECK + cb.getAttribute('data-check')) === '1'; } catch (e) {}
+      cb.checked = on;
+      var lbl = cb.closest ? cb.closest('.st-check') : null;
+      if (lbl) lbl.classList.toggle('is-done', on);
+    });
+    updateStProgress();
+  }
+  function toggleCheck(cb) {
+    var id = cb.getAttribute('data-check');
+    if (!id) return;
+    try {
+      if (cb.checked) localStorage.setItem(LS_CHECK + id, '1');
+      else localStorage.removeItem(LS_CHECK + id);
+    } catch (e) {}
+    var lbl = cb.closest ? cb.closest('.st-check') : null;
+    if (lbl) lbl.classList.toggle('is-done', cb.checked);
+    updateStProgress();
+  }
+  function armResetChecks() {
+    var btn = $('stReset');
+    if (!btn) return;
+    if (!state.resetArmed) {
+      state.resetArmed = true;
+      btn.textContent = '정말 지울까요? 한 번 더 누르세요';
+      btn.classList.add('is-armed');
+      clearTimeout(state.resetTimer);
+      state.resetTimer = setTimeout(function () {
+        state.resetArmed = false;
+        btn.textContent = '체크 모두 지우기';
+        btn.classList.remove('is-armed');
+      }, 4000);
+      return;
+    }
+    clearTimeout(state.resetTimer);
+    state.resetArmed = false;
+    btn.textContent = '체크 모두 지우기';
+    btn.classList.remove('is-armed');
+    try {
+      for (var i = localStorage.length - 1; i >= 0; i--) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf(LS_CHECK) === 0) localStorage.removeItem(k);
+      }
+    } catch (e) {}
+    loadChecks();
+    toast('체크를 모두 지웠어요');
+  }
+  var ST_CH_LABEL = { all: '전체', youtube: '유튜브', instagram: '인스타', tiktok: '틱톡', threads: '스레드', daangn: '당근' };
+  function renderStChannels() {
+    var cards = document.querySelectorAll('#stChannelCards .st-ch-card');
+    Array.prototype.forEach.call(cards, function (card) {
+      card.hidden = !(state.stCh === 'all' || card.getAttribute('data-ch') === state.stCh);
+    });
+    var pills = document.querySelectorAll('#stPills .pill');
+    Array.prototype.forEach.call(pills, function (b) {
+      var on = b.getAttribute('data-st-ch') === state.stCh;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    var note = $('stChNote');
+    if (note) {
+      note.textContent = state.stCh === 'all'
+        ? '5개 채널 카드 모두 보기 — 채널을 눌러 하나씩 볼 수도 있어요.'
+        : ST_CH_LABEL[state.stCh] + ' 카드만 보고 있어요 — 전체를 누르면 5채널을 다시 다 봐요.';
+    }
+  }
+  function setView(v, opts) {
+    v = v === 'strategy' ? 'strategy' : 'dashboard';
+    var was = state.view;
+    state.view = v;
+    var isSt = v === 'strategy';
+    $('viewDashboard').hidden = isSt;
+    $('viewStrategy').hidden = !isSt;
+    var tbD = $('tabDashboard'), tbS = $('tabStrategy');
+    tbD.classList.toggle('is-on', !isSt);
+    tbD.setAttribute('aria-selected', isSt ? 'false' : 'true');
+    tbD.tabIndex = isSt ? -1 : 0;
+    tbS.classList.toggle('is-on', isSt);
+    tbS.setAttribute('aria-selected', isSt ? 'true' : 'false');
+    tbS.tabIndex = isSt ? 0 : -1;
+    try { sessionStorage.setItem(SS_VIEW, v); } catch (e) {}
+    if (isSt) {
+      loadChecks();
+      renderStChannels();
+    } else if (state.data) {
+      renderChart();
+    }
+    if (opts && opts.hash) {
+      try { history.replaceState(null, '', isSt ? '#strategy' : location.pathname + location.search); } catch (e) {}
+    }
+    if (opts && opts.scroll) window.scrollTo(0, 0);
+    return was !== v;
+  }
+
+  /* ---------- events ---------- */
+  function bindEvents() {
+    $('btnCheck').addEventListener('click', checkLive);
+
+    $('btnTable').addEventListener('click', function () {
+      var el = $('dataTable');
+      var open = el.hidden;
+      el.hidden = !open;
+      this.setAttribute('aria-expanded', open ? 'true' : 'false');
+      this.textContent = open ? '숫자 표 접기' : '정확한 숫자 표로 보기';
+    });
+
+    $('chartBars').addEventListener('click', function (ev) {
+      var col = ev.target.closest ? ev.target.closest('.bar-col') : null;
+      if (!col) return;
+      state.selectedDate = col.getAttribute('data-date');
+      renderChart();
+    });
+    window.addEventListener('resize', function () { requestAnimationFrame(positionTip); });
+
+    $('pills').addEventListener('click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('.pill') : null;
+      if (!b) return;
+      state.filter = b.getAttribute('data-filter');
+      try { sessionStorage.setItem(LS_TAB, state.filter); } catch (e) {}
+      renderPills();
+      renderPosts();
+    });
+
+    $('btnAdd').addEventListener('click', function () { openSheet('add', null); });
+
+    $('postList').addEventListener('click', function (ev) {
+      var editBtn = ev.target.closest ? ev.target.closest('[data-edit]') : null;
+      if (!editBtn) return;
+      var id = editBtn.getAttribute('data-edit');
+      var post = allPosts().filter(function (p) { return p.id === id; })[0];
+      if (post) openSheet('edit', post);
+    });
+
+    $('hiddenNote').addEventListener('click', function (ev) {
+      if (!ev.target || ev.target.id !== 'btnRestoreHidden') return;
+      try {
+        Object.keys(state.deleted).forEach(function (id) { localStorage.removeItem(LS_DEL + id); });
+      } catch (e) {}
+      loadLocal();
+      renderAll();
+      toast('숨긴 기록을 모두 되돌렸어요');
+    });
+
+    $('postForm').addEventListener('submit', submitSheet);
+    $('postForm').addEventListener('input', function () { $('formErr').hidden = true; });
+    $('btnCancel').addEventListener('click', closeSheet);
+    $('sheetClose').addEventListener('click', closeSheet);
+    $('btnDelete').addEventListener('click', armDelete);
+    $('btnReset').addEventListener('click', resetEdit);
+    $('postBackdrop').addEventListener('click', function (ev) { if (ev.target === this) closeSheet(); });
+
+    $('btnInstall').addEventListener('click', openInstall);
+    $('installClose').addEventListener('click', closeInstall);
+    $('installOk').addEventListener('click', closeInstall);
+    $('installBackdrop').addEventListener('click', function (ev) { if (ev.target === this) closeInstall(); });
+
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape') {
+        if (!$('postBackdrop').hidden) closeSheet();
+        else if (!$('installBackdrop').hidden) closeInstall();
+      }
+    });
+
+    $('viewTabs').addEventListener('click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('.view-tab') : null;
+      if (!b) return;
+      setView(b.getAttribute('data-view'), { hash: true, scroll: true });
+    });
+    $('viewTabs').addEventListener('keydown', function (ev) {
+      if (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight') return;
+      var next = state.view === 'strategy' ? 'dashboard' : 'strategy';
+      setView(next, { hash: true, scroll: true });
+      $(next === 'strategy' ? 'tabStrategy' : 'tabDashboard').focus();
+    });
+    $('viewStrategy').addEventListener('change', function (ev) {
+      var cb = ev.target;
+      if (!cb || cb.type !== 'checkbox' || !cb.getAttribute || !cb.getAttribute('data-check')) return;
+      toggleCheck(cb);
+    });
+    $('stReset').addEventListener('click', armResetChecks);
+    $('stPills').addEventListener('click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('.pill') : null;
+      if (!b) return;
+      state.stCh = b.getAttribute('data-st-ch') || 'all';
+      renderStChannels();
+    });
+    window.addEventListener('hashchange', function () {
+      var v = location.hash === '#strategy' ? 'strategy' : 'dashboard';
+      if (v !== state.view) setView(v, { scroll: true });
+    });
+  }
+
+  /* ---------- boot ---------- */
+  function boot() {
+    loadLocal();
+    state.data = fallbackData && fallbackData.kpis ? fallbackData : { kpis: {}, daily: [], channels: [], posts: [] };
+    try { var t = sessionStorage.getItem(LS_TAB); if (t && CH_ORDER.indexOf(t) >= 0) state.filter = t; } catch (e) {}
+    if (isStandalone()) $('btnInstall').hidden = true;
+    bindEvents();
+    renderAll();
+    var startView = 'dashboard';
+    if (location.hash === '#strategy') startView = 'strategy';
+    else { try { if (sessionStorage.getItem(SS_VIEW) === 'strategy') startView = 'strategy'; } catch (e) {} }
+    loadChecks();
+    setView(startView, { scroll: false });
+
+    // 네트워크에서 최신 data.json을 먼저 읽어요 (오프라인이면 내장 데이터로 열림)
+    fetch('./data.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (live) {
+        if (!live || !live.kpis || !Array.isArray(live.posts)) return;
+        state.data = live;
+        loadLocal();
+        renderAll();
+      })
+      .catch(function () {});
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      });
+      if (document.readyState === 'complete') {
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      }
+    }
+    if (window.matchMedia) {
+      try {
+        var mq = window.matchMedia('(display-mode: standalone)');
+        if (mq.addEventListener) mq.addEventListener('change', function () { if (isStandalone()) $('btnInstall').hidden = true; });
+      } catch (e) {}
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+</body>
+</html>

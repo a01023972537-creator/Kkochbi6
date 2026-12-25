@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E7C66">
+<meta name="description" content="무료 기프티콘·경품 응모 현황과 당첨 발표 일정을 한눈에 보는 경품 레이더">
+<title>경품 레이더</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="경품레이더">
+<style>
+:root{
+  --bg:#F3F6F4;
+  --card:#FFFFFF;
+  --ink:#17211D;
+  --ink-2:#2C3B35;
+  --muted:#5A6B64;
+  --line:#E1EAE5;
+  --line-2:#EDF2EF;
+  --mint:#0E7C66;
+  --mint-dark:#0A5C4B;
+  --mint-soft:#E1F3EC;
+  --mint-softer:#F1FAF6;
+  --amber-soft:#FDE68A;
+  --amber-ink:#78350F;
+  --blue-soft:#DBEAFE;
+  --blue-ink:#1E40AF;
+  --red-soft:#FEE2E2;
+  --red-ink:#991B1B;
+  --indigo-soft:#ECEEFF;
+  --indigo-ink:#3730A3;
+  --radius:18px;
+  --shadow:0 1px 2px rgba(16,40,32,.05), 0 6px 18px rgba(16,40,32,.05);
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Segoe UI",sans-serif;
+  font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased;
+}
+body.modal-open{overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:none;padding:0}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+
+.app{max-width:680px;margin:0 auto;padding:0 14px calc(34px + env(safe-area-inset-bottom));min-height:100vh}
+
+/* ---------- header ---------- */
+.top{
+  position:sticky;top:0;z-index:30;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:calc(12px + env(safe-area-inset-top)) 2px 10px;
+  background:var(--bg);
+}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.brand-mark{font-size:26px;line-height:1;flex:none}
+.brand-text{min-width:0}
+.brand h1{font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+.brand-sub{margin-top:1px;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn-install{
+  flex:none;min-height:44px;padding:0 14px;border-radius:12px;
+  background:var(--mint);color:#fff;font-size:13.5px;font-weight:700;
+  box-shadow:0 2px 6px rgba(14,124,102,.25);
+  transition:transform .08s ease, background .15s;
+}
+.btn-install:active{transform:scale(.96);background:var(--mint-dark)}
+
+/* ---------- summary pills ---------- */
+.pills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:2px 0 10px}
+.pill{
+  min-height:62px;padding:8px 4px 7px;border-radius:14px;
+  background:var(--card);border:1px solid var(--line);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  box-shadow:0 1px 2px rgba(16,40,32,.04);
+  transition:transform .08s ease, border-color .15s;
+}
+.pill:active{transform:scale(.96)}
+.pill-label{font-size:11px;font-weight:600;color:var(--muted);line-height:1.25;word-break:keep-all;text-align:center}
+.pill b{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.2;color:var(--ink)}
+.pill-amber{background:linear-gradient(180deg,#FFFDF4,#FFFFFF 70%);border-color:#F1E3B5}
+.pill-amber b{color:var(--amber-ink)}
+.pill-mint{background:linear-gradient(180deg,var(--mint-softer),#FFFFFF 70%);border-color:#CBE7DC}
+.pill-mint b{color:var(--mint-dark)}
+
+/* ---------- tabs ---------- */
+.tabs{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;
+  background:#E4ECE8;border-radius:14px;padding:4px;margin-bottom:12px;
+  position:sticky;top:calc(64px + env(safe-area-inset-top));z-index:20;
+  box-shadow:0 6px 14px -8px rgba(16,40,32,.18);
+}
+.tab{
+  min-height:44px;border-radius:11px;padding:4px 2px;
+  font-size:12.5px;font-weight:700;line-height:1.25;color:var(--muted);
+  word-break:keep-all;transition:background .15s, color .15s, box-shadow .15s;
+}
+.tab:active{transform:scale(.97)}
+.tab.is-active{background:#fff;color:var(--mint-dark);box-shadow:0 1px 4px rgba(16,40,32,.12)}
+.tab:focus-visible{outline:3px solid #7CC9B3;outline-offset:1px}
+
+/* ---------- section titles ---------- */
+.sec-title{
+  display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;
+  font-size:15.5px;font-weight:800;letter-spacing:-.01em;
+  margin:18px 3px 8px;
+}
+.sec-title:first-child{margin-top:6px}
+.sec-sub{font-size:12.5px;font-weight:600;color:var(--muted)}
+.list-hint{font-size:12.5px;color:var(--muted);margin:-2px 3px 10px;line-height:1.5}
+
+/* ---------- cards ---------- */
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px 14px 13px;margin-bottom:10px;box-shadow:var(--shadow);
+}
+.card.has-win{border-color:#9AD7C3;background:linear-gradient(180deg,var(--mint-softer),#FFFFFF 64%)}
+.card.is-past{opacity:.72}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.agency{
+  display:inline-block;font-size:12.5px;font-weight:700;color:var(--mint-dark);
+  background:var(--mint-soft);padding:3px 8px;border-radius:8px;line-height:1.4;
+}
+.badges{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;flex:1 1 auto;min-width:0}
+.badge{
+  display:inline-block;font-size:11.5px;font-weight:700;line-height:1.45;
+  padding:2px 8px;border-radius:999px;white-space:nowrap;
+}
+.b-urgent{background:var(--amber-soft);color:var(--amber-ink);border:1px solid #F2C94C}
+.b-soon{background:var(--mint-soft);color:var(--mint-dark)}
+.b-day{background:var(--blue-soft);color:var(--blue-ink)}
+.b-check{background:var(--red-soft);color:var(--red-ink)}
+.b-past{background:#EBEFED;color:#5F6F68}
+.b-win{background:var(--mint);color:#fff}
+.b-src{background:var(--indigo-soft);color:var(--indigo-ink)}
+
+.card .title{font-size:17px;font-weight:800;letter-spacing:-.01em;line-height:1.4;margin:8px 0 7px;overflow-wrap:anywhere}
+.prize{display:flex;gap:6px;align-items:baseline;font-size:15px;font-weight:700;color:#183A30;margin-bottom:4px;overflow-wrap:anywhere}
+.k{
+  flex:none;font-size:11.5px;font-weight:700;color:var(--muted);
+  background:#EFF4F1;border-radius:6px;padding:1px 6px;line-height:1.5;
+}
+.meta-line{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap;font-size:13.5px;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}
+.date-line{font-size:12.5px;color:var(--muted);margin-top:6px}
+.note{font-size:12.5px;color:#7A8A84;margin-top:5px;line-height:1.5;overflow-wrap:anywhere}
+.win-line{
+  margin-top:7px;font-size:13px;font-weight:700;color:var(--mint-dark);
+  background:var(--mint-soft);border-radius:10px;padding:7px 10px;overflow-wrap:anywhere;
+}
+
+.card-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px;align-items:center}
+.btn{
+  min-height:44px;padding:0 14px;border-radius:12px;border:1px solid transparent;
+  font-size:14px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;
+  transition:transform .07s ease, background .15s, border-color .15s;
+  -webkit-tap-highlight-color:transparent;
+}
+.btn:active{transform:scale(.96)}
+.btn:focus-visible{outline:3px solid #7CC9B3;outline-offset:2px}
+.btn-primary{background:#17211D;color:#fff}
+.btn-primary:active{background:#000}
+.btn-toggle{background:#fff;border-color:#C8D7D1;color:var(--ink-2)}
+.btn-ghost{background:transparent;border-color:#C8D7D1;color:#3D4C46}
+.btn-win{background:var(--mint-soft);color:var(--mint-dark)}
+.btn-win.is-on{background:var(--mint);color:#fff}
+.btn-danger{background:#fff;border-color:#F0C4C4;color:#B91C1C}
+.link-none{font-size:12px;color:#83938D}
+
+/* ---------- today list / calendar ---------- */
+.today-list{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:2px 13px;box-shadow:var(--shadow);margin-bottom:4px}
+.today-row{display:flex;gap:8px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line-2);font-size:14px}
+.today-row:last-child{border-bottom:none}
+.today-row .t{flex:1;min-width:0;font-weight:700;line-height:1.45;overflow-wrap:anywhere}
+.today-row .s{display:block;margin-top:2px;font-size:12px;font-weight:500;color:var(--muted)}
+.ann-text{flex:none;font-size:12px;color:var(--muted);white-space:nowrap;padding-top:2px}
+.kind-chip{
+  flex:none;font-size:11.5px;font-weight:800;line-height:1.5;
+  padding:2px 7px;border-radius:6px;margin-top:1px;white-space:nowrap;
+}
+.k-ann{background:var(--blue-soft);color:var(--blue-ink)}
+.k-close{background:var(--amber-soft);color:var(--amber-ink)}
+
+.cal-group{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 13px 2px;box-shadow:var(--shadow);margin-bottom:9px}
+.cal-group.is-past{opacity:.75}
+.cal-date{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:var(--ink-2);padding:8px 0 4px;border-bottom:1px solid var(--line-2)}
+.cal-group .today-row{border-bottom:1px solid var(--line-2)}
+.cal-group .today-row:last-child{border-bottom:none}
+
+/* ---------- empty ---------- */
+.empty{
+  background:var(--card);border:1px dashed #C6D7D0;border-radius:16px;
+  padding:22px 16px;text-align:center;color:var(--muted);font-size:14px;line-height:1.6;
+}
+.empty-t{font-size:15px;font-weight:700;color:var(--ink-2)}
+.empty-s{margin-top:3px;font-size:13px}
+.empty .btn{margin-top:12px}
+
+/* ---------- details (past / hold) ---------- */
+details.past{margin:6px 0 4px}
+details.past>summary{
+  list-style:none;min-height:44px;display:flex;align-items:center;gap:6px;cursor:pointer;
+  font-size:13.5px;font-weight:700;color:var(--muted);padding:0 4px;user-select:none;
+}
+details.past>summary::-webkit-details-marker{display:none}
+details.past>summary::before{content:"▸";font-size:12px}
+details.past[open]>summary::before{content:"▾"}
+details.past>summary:focus-visible{outline:3px solid #7CC9B3;outline-offset:2px;border-radius:8px}
+.hold-row{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:12px 13px;margin-bottom:8px;font-size:13.5px;color:var(--muted);
+}
+.hold-row .hold-title{font-size:15px;font-weight:700;color:var(--ink-2);margin:6px 0 2px}
+.hold-row .btn{margin-top:8px}
+
+/* ---------- footer ---------- */
+.foot{margin-top:22px;padding:0 4px;font-size:11.5px;color:#7F9089;line-height:1.6;text-align:center}
+
+/* ---------- overlay / sheet ---------- */
+.overlay{
+  position:fixed;inset:0;z-index:60;background:rgba(13,26,22,.48);
+  display:flex;align-items:flex-end;justify-content:center;
+}
+.sheet{
+  width:100%;max-width:520px;max-height:90vh;overflow:auto;background:#fff;
+  border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));
+  box-shadow:0 -10px 34px rgba(0,0,0,.18);
+}
+@media(min-width:600px){
+  .overlay{align-items:center;padding:20px}
+  .sheet{border-radius:22px;padding-bottom:18px}
+}
+.sheet h2{font-size:18px;font-weight:800;letter-spacing:-.01em}
+.sheet-sub{margin-top:3px;font-size:13px;color:var(--muted);line-height:1.45;overflow-wrap:anywhere}
+.field{margin-top:13px}
+.field label{display:block;font-size:13px;font-weight:700;color:var(--ink-2);margin-bottom:5px}
+.field input,.field textarea{
+  width:100%;min-height:48px;border:1px solid #CBD9D3;border-radius:12px;
+  padding:10px 12px;font:inherit;font-size:16px;color:var(--ink);background:#FAFCFB;
+  -webkit-appearance:none;appearance:none;
+}
+.field textarea{min-height:76px;resize:vertical;line-height:1.5}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--mint);box-shadow:0 0 0 3px rgba(14,124,102,.16)}
+.sheet-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.sheet-actions .btn{flex:1 1 90px}
+.sheet-actions .btn-wide{flex:2 1 140px}
+.sheet-close{margin-top:10px}
+.sheet-close .btn{width:100%}
+.tip-list{margin-top:12px}
+.tip-list li{display:flex;gap:8px;padding:9px 0;border-bottom:1px solid var(--line-2);font-size:13.5px;line-height:1.55}
+.tip-list li:last-child{border-bottom:none}
+.tip-list b{flex:none;color:var(--mint-dark)}
+
+/* ---------- toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));z-index:90;
+  transform:translateX(-50%) translateY(12px);opacity:0;pointer-events:none;
+  background:#17211D;color:#fff;font-size:14px;font-weight:600;line-height:1.4;
+  padding:11px 16px;border-radius:12px;max-width:88vw;text-align:center;
+  transition:opacity .18s ease, transform .18s ease;box-shadow:0 8px 24px rgba(0,0,0,.22);
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">🎯</span>
+      <div class="brand-text">
+        <h1>경품 레이더</h1>
+        <p class="brand-sub" id="updatedLabel">경품 레이더</p>
+      </div>
+    </div>
+    <button type="button" class="btn-install" id="installBtn">앱 설치</button>
+  </header>
+
+  <section class="pills" aria-label="요약">
+    <button type="button" class="pill" data-go="applied"><span class="pill-label">응모 완료</span><b id="pillApplied">0</b></button>
+    <button type="button" class="pill" data-go="direct"><span class="pill-label">직접 하기</span><b id="pillDirect">0</b></button>
+    <button type="button" class="pill pill-amber" data-go="today"><span class="pill-label">오늘 마감·발표</span><b id="pillToday">0</b></button>
+    <button type="button" class="pill pill-mint" data-go="wins"><span class="pill-label">당첨 기록</span><b id="pillWins">0</b></button>
+  </section>
+
+  <nav class="tabs" role="tablist" aria-label="화면 전환">
+    <button type="button" class="tab" role="tab" id="tab-today" data-tab="today" aria-controls="panel-today" aria-selected="true">오늘·직접 하기</button>
+    <button type="button" class="tab" role="tab" id="tab-applied" data-tab="applied" aria-controls="panel-applied" aria-selected="false">응모 완료 (발표 대기)</button>
+    <button type="button" class="tab" role="tab" id="tab-cal" data-tab="cal" aria-controls="panel-cal" aria-selected="false">발표 일정</button>
+    <button type="button" class="tab" role="tab" id="tab-wins" data-tab="wins" aria-controls="panel-wins" aria-selected="false">당첨 기록</button>
+  </nav>
+
+  <main>
+    <section class="panel" id="panel-today" role="tabpanel" aria-labelledby="tab-today"></section>
+    <section class="panel" id="panel-applied" role="tabpanel" aria-labelledby="tab-applied" hidden></section>
+    <section class="panel" id="panel-cal" role="tabpanel" aria-labelledby="tab-cal" hidden></section>
+    <section class="panel" id="panel-wins" role="tabpanel" aria-labelledby="tab-wins" hidden></section>
+  </main>
+
+  <footer class="foot">
+    <p id="footText">경품 레이더</p>
+    <p>응모 체크·당첨 기록은 이 기기의 브라우저에만 저장돼요. (data.json을 바꿔도 기록은 그대로 유지)</p>
+  </footer>
+</div>
+
+<!-- 당첨 기록 입력 -->
+<div class="overlay" id="winOverlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="winTitle">
+    <h2 id="winTitle">당첨 기록</h2>
+    <p class="sheet-sub" id="winItem"></p>
+    <div class="field">
+      <label for="winPrize">당첨 경품</label>
+      <input type="text" id="winPrize" autocomplete="off" enterkeyhint="done">
+    </div>
+    <div class="field">
+      <label for="winDate">기록 날짜</label>
+      <input type="date" id="winDate">
+    </div>
+    <div class="field">
+      <label for="winMemo">메모 (선택)</label>
+      <textarea id="winMemo" placeholder="예: 문자로 기프티콘 받음 · 사용 기한 1/31"></textarea>
+    </div>
+    <div class="sheet-actions">
+      <button type="button" class="btn btn-primary btn-wide" data-act="win-save">저장</button>
+      <button type="button" class="btn btn-danger" id="winDelete" data-act="win-delete">기록 삭제</button>
+      <button type="button" class="btn btn-ghost" data-act="win-close">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 앱 설치 안내 -->
+<div class="overlay" id="installOverlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+    <h2 id="installTitle">홈 화면에 앱처럼 설치하기</h2>
+    <p class="sheet-sub">한 번 설치하면 아이콘을 눌러 바로 열려요.</p>
+    <ul class="tip-list">
+      <li><b>안드로이드</b><span>Chrome 주소창 오른쪽 메뉴 ⋮ → <strong>앱 설치</strong> 또는 <strong>홈 화면에 추가</strong></span></li>
+      <li><b>아이폰</b><span>Safari 아래 공유(↑) → <strong>홈 화면에 추가</strong></span></li>
+      <li><b>PC</b><span>Chrome 주소창 오른쪽의 설치 아이콘 클릭</span></li>
+    </ul>
+    <div class="sheet-close">
+      <button type="button" class="btn btn-primary" data-act="install-close">알겠어요</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="padding:20px;text-align:center">이 페이지를 보려면 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+
+<script id="fallbackData" type="application/json">{"updated":"2026-12-25","updatedLabel":"2026-12-25 기준","generatedAt":"2026-12-25T11:10:00+09:00","counts":{"applied":20,"direct":14,"hold":3,"calendar":25,"duplicatesRemoved":1},"items":[{"id":"r_20261221_t1","kind":"applied","agency":"SH 서울주택도시공사","title":"SH 청렴일보 「도전! 시민 팩트체커」","prize":"메가커피 카페라떼 (100명)","deadline":null,"announce":null,"announceText":"개별 연락","method":"퀴즈 3문항 · 정책투표","note":"정답 3문항·정책투표 입력 후 접수 완료 (개별 연락)","need":"","mins":"","url":"https://form.naver.com/response/IMG7wP92VsG","source":"경품 레이더"},{"id":"r_20261221_t2","kind":"applied","agency":"국민체육진흥공단","title":"국민체육진흥공단 경륜·경정 브랜드 공감도 조사","prize":"네이버페이 5,000원 (200명)","deadline":null,"announce":"2026-12-30","announceText":"발표 12/30","method":"설문 20문항","note":"20문항 응답 후 접수 완료 (발표 12/30)","need":"","mins":"","url":"https://form.naver.com/response/JrXZLp8092S","source":"경품 레이더"},{"id":"r_20261221_t3","kind":"applied","agency":"강남문화재단","title":"강남문화재단 12월 홍보 이벤트 만족도 조사","prize":"문화상품권 5만 원 (10명)","deadline":null,"announce":"2026-12-28","announceText":"발표 12/28","method":"설문","note":"설문 응답 후 접수 완료 (발표 12/28)","need":"","mins":"","url":"https://form.naver.com/response/JWE3vkc5d1B","source":"경품 레이더"},{"id":"r_20261221_t4","kind":"applied","agency":"ACE ETF","title":"ACE 미국AI TOP6 Plus 초성 퀴즈","prize":"투썸 케이크·음료 (100명)","deadline":null,"announce":"2027-01-07","announceText":"발표 1/7","method":"초성 퀴즈 정답 '앤트로픽' 입력","note":"정답 '앤트로픽' 입력 후 접수 완료 (발표 1/7)","need":"","mins":"","url":"https://www.aceetf.co.kr/cs/notice/7544","source":"경품 레이더"},{"id":"r_20261221_t5","kind":"applied","agency":"정보통신정책연구원(KISDI)","title":"정보통신정책연구원(KISDI) ICT 통계포털 만족도 조사","prize":"커피 기프티콘 (120명)","deadline":null,"announce":null,"announceText":"개별 연락","method":"설문 16문항","note":"16문항 응답 후 접수 완료 (개별 연락)","need":"","mins":"","url":"https://www.itstat.go.kr/itstat/kor/svy/SurveyDetail.html","source":"경품 레이더"},{"id":"r_20261221_t6","kind":"applied","agency":"순천시","title":"순천시 SNS 공식채널 만족도 조사","prize":"네이버페이 1만 원 (250명)","deadline":"2026-12-22","announce":null,"announceText":"발표 미정","method":"설문 (순천시 SNS 구독자만 추첨 대상)","note":"인스타(@kkochbi6_)로 접수 완료 (공식 계정 팔로우 필수 · 마감 12/22 · 발표 미정)","need":"","mins":"","url":"https://forms.gle/rxn5N5CRskAs9Ld86","source":"경품 레이더 + 기존 앱 이관"},{"id":"r_20261221_t7","kind":"applied","agency":"한국청소년활동진흥원","title":"한국청소년활동진흥원 글로벌 역량강화 설문","prize":"편의점 5,000원권 (100명)","deadline":"2026-12-23","announce":null,"announceText":"개별 연락","method":"설문 8단계","note":"8단계 설문 응답 후 접수 완료 (개별 연락)","need":"","mins":"","url":"https://form.naver.com/response/FolmPOA1eyh","source":"경품 레이더"},{"id":"r_20261221_t8","kind":"applied","agency":"해양환경공단","title":"해양환경공단 온라인 교육센터 만족도 설문","prize":"투썸 케이크·커피 (100명)","deadline":"2026-12-29","announce":"2026-12-30","announceText":"발표 12/30","method":"설문 25문항","note":"25문항 응답 후 접수 완료 (~12/29 마감)","need":"","mins":"","url":"https://form.naver.com/response/AfJ4VwFUBhq","source":"경품 레이더"},{"id":"r_20261221_t9","kind":"applied","agency":"서울시교육청","title":"서울시교육청 ‘모두를 위한 기본교육’ 캠페인 3종","prize":"치킨·피자·케이크·커피 (495명)","deadline":null,"announce":"2027-01-08","announceText":"발표 1/8 11시","method":"캠페인 3종 참여","note":"EVENT 01·02·03 모두 접수 완료 (발표 1/8 11시)","need":"","mins":"","url":"https://campaign.daum-kg.net/edu4all","source":"경품 레이더"},{"id":"r_20261221_t10","kind":"applied","agency":"한국환경공단","title":"한국환경공단 2026 에어코리아 만족도 조사","prize":"GS25 5,000원권 (200명)","deadline":"2026-12-31","announce":null,"announceText":"개별 연락","method":"설문 15문항","note":"15문항 응답 후 접수 완료 (~12/31 마감)","need":"","mins":"","url":"https://www.airkorea.or.kr/web/eventPopup","source":"경품 레이더"},{"id":"r_20261222_t11","kind":"applied","agency":"서울특별시·다음(카카오)","title":"서울특별시·다음(카카오) 「오늘밤 서울은?」 3종","prize":"치킨·피자·커피·편의점·아이스크림 (480명)","deadline":"2026-12-31","announce":"2027-01-08","announceText":"발표 1/8 11시","method":"스탬프투어·사용법·보드게임 3종","note":"스탬프투어·사용법·보드게임 3종 모두 접수 완료 (발표 1/8 11시)","need":"","mins":"","url":"https://campaign.daum-kg.net/seoul24open","source":"경품 레이더"},{"id":"r_20261222_t12","kind":"applied","agency":"기획예산처","title":"기획예산처 26년 정책 MVP 심사 투표","prize":"모바일 커피 쿠폰 2만 원 (100명)","deadline":"2026-12-24","announce":"2026-12-30","announceText":"발표 12/30~31 문자","method":"정책 3건 선택 투표","note":"정책 3건 선택 후 접수 완료 (발표 12/30~31 문자)","need":"","mins":"","url":"https://mpb.opentest.kr/","source":"경품 레이더"},{"id":"r_20261224_t13","kind":"applied","agency":"통일플러스센터","title":"통일플러스센터 홈페이지 2026년도 만족도 설문조사","prize":"스타벅스 아메리카노 Tall 모바일 상품권 (50명)","deadline":"2026-12-31","announce":"2027-01-04","announceText":"발표 2027-01-04","method":"네이버폼 설문 4단계(20문항)","note":"네이버폼 설문 4단계(20문항) 응답·이름/연락처 입력 후 접수 완료 (발표 2027-01-04)","need":"","mins":"","url":"https://naver.me/FRoJwSZS","source":"경품 레이더"},{"id":"r_20261224_m1","kind":"applied","agency":"식약지킴이","title":"수입수산물 위생약정 쇼츠 댓글 이벤트","prize":"올리브영 상품권 1만원권 (100명)","deadline":"2026-12-18","announce":null,"announceText":"발표 별도 공지","method":"네이버 블로그 댓글","note":"기존 앱에서 응모완료로 이관된 항목 (원문 링크 미확인)","need":"","mins":"","url":"","source":"기존 앱 이관"},{"id":"r_20261224_m2","kind":"applied","agency":"서울특별시 홍보담당관","title":"서울시 정책 투표 치킨·커피 기프티콘","prize":"치킨 50명 · 커피 300명","deadline":"2026-12-18","announce":"2026-12-24","announceText":"발표 12/24","method":"투표","note":"기존 앱에서 응모완료로 이관된 항목 (원문 링크 미확인)","need":"","mins":"","url":"","source":"기존 앱 이관"},{"id":"r_20261224_m3","kind":"applied","agency":"울산시청TV","title":"구독하고 선물 받자 (총 500명)","prize":"교촌치킨·배라 파인트·투썸·CU 3천원","deadline":"2026-12-20","announce":null,"announceText":"발표 별도 공지","method":"네이버 블로그 구독","note":"기존 앱에서 응모완료로 이관된 항목 (원문 링크 미확인)","need":"","mins":"","url":"","source":"기존 앱 이관"},{"id":"r_20261224_m4","kind":"applied","agency":"한국건강가정진흥원","title":"2026 가족친화경영 콘텐츠 만족도 설문","prize":"경품 미표기","deadline":null,"announce":"2026-12-21","announceText":"발표 12/21","method":"설문","note":"기존 앱에서 응모완료로 이관된 항목 (원문 링크 미확인)","need":"","mins":"","url":"","source":"기존 앱 이관"},{"id":"r_20261224_m5","kind":"applied","agency":"행정안전부","title":"지진안전 누리집 12월 퀴즈","prize":"모바일 상품권 5,000원 · 30명","deadline":"2026-12-22","announce":null,"announceText":"발표 미정","method":"O·X·O 퀴즈 정답 고르고 이름·연락처 제출","note":"기존 앱에서 응모완료로 이관된 항목 (원문 링크 미확인)","need":"","mins":"","url":"","source":"기존 앱 이관"},{"id":"r_20261224_m6","kind":"applied","agency":"독립기념관","title":"홈페이지 만족도 조사 이벤트","prize":"커피 모바일 기프티콘 (300명)","deadline":"2026-12-22","announce":null,"announceText":"발표 12월 중","method":"네이버폼 설문 + 인스타그램 게시물에 '참여완료' 댓글","note":"기존 앱에서 응모완료로 이관된 항목 (원문 링크 미확인)","need":"","mins":"","url":"","source":"기존 앱 이관"},{"id":"r_20261224_m7","kind":"applied","agency":"hy","title":"인스타그램 팔로우 이벤트","prize":"네이버페이 포인트 1만원 (50명)","deadline":"2026-12-23","announce":"2026-12-30","announceText":"발표 12/30","method":"인스타그램 팔로우","note":"기존 앱에서 응모완료로 이관된 항목 (원문 링크 미확인)","need":"","mins":"","url":"","source":"기존 앱 이관"},{"id":"r_20261224_d1","kind":"direct","agency":"기상청","title":"「내일도 지구 맑음!」 36번째 퀴즈","prize":"커피 쿠폰 (10명)","deadline":"2026-12-27","announce":"2026-12-28","announceText":"","method":"인스타그램 게시물 퀴즈 정답을 댓글로 남기기","note":"인스타그램 게시물 퀴즈 정답을 댓글로 남기기 (커피 쿠폰 10명 · 발표 12/28)","need":"인스타그램 로그인","mins":"2~3분","url":"https://www.instagram.com/p/DhSQYdygbxJ/","source":"경품 레이더"},{"id":"r_20261224_d2","kind":"direct","agency":"관악구청","title":"새해 소원 댓글 이벤트","prize":"모바일 커피 쿠폰 (30명)","deadline":"2026-12-27","announce":null,"announceText":"","method":"인스타그램 댓글로 새해 소원 한 줄 남기기","note":"인스타그램 댓글로 새해 소원 한 줄 남기기 (모바일 커피 쿠폰 30명)","need":"인스타그램 로그인","mins":"1분","url":"https://www.instagram.com/p/DhRdBSvEo71","source":"경품 레이더"},{"id":"r_20261224_d3","kind":"direct","agency":"안양시의회","title":"제10대 전반기 홍보영상 응원 댓글","prize":"롤케이크 (150명)","deadline":"2026-12-27","announce":"2026-12-28","announceText":"","method":"유튜브 홍보영상에 응원 댓글 + 인스타·페북 팔로우·유튜브 구독 캡처해 구글폼 제출","note":"유튜브 홍보영상에 응원 댓글 + 인스타·페북 팔로우·유튜브 구독 캡처해 구글폼 제출 (롤케이크 150명 · 발표 12/28)","need":"유튜브·인스타그램 로그인","mins":"1분","url":"https://www.instagram.com/p/DhR6WK6i3l_","source":"경품 레이더"},{"id":"r_20261224_d4","kind":"direct","agency":"KIAT 한국산업기술진흥원","title":"적기적소 시즌3 1화 퀴즈","prize":"신세계 상품권 5만원권 3명 · 배라 10명 · 배민 1만원 20명","deadline":"2026-12-29","announce":null,"announceText":"","method":"인스타그램 퀴즈 정답 댓글","note":"인스타그램 퀴즈 정답 댓글 (신세계 상품권 5만원권 3명·배스킨라빈스 10명·배달의민족 1만원 20명)","need":"인스타그램 로그인","mins":"2~3분","url":"https://www.instagram.com/p/DhSOk74k6Tp","source":"경품 레이더"},{"id":"r_20261222_d0","kind":"direct","agency":"경기도자원봉사센터","title":"홍보영상 설문","prize":"카페 기프티콘 (200명)","deadline":"2026-12-22","announce":null,"announceText":"","method":"휴대폰으로 직접 2분 무로그인 응답 (AI 대리응답 금지)","note":"휴대폰으로 직접 2분 무로그인 응답 (카페 기프티콘 200명, 내일 12/23 발표)","need":"본인 직접 접속 (AI 대리응답 금지)","mins":"2분","url":"https://moaform.com/q/3Vhn2h","source":"경품 레이더"},{"id":"r_20261222_d1","kind":"direct","agency":"국가유산진흥원","title":"설문 + 인스타 댓글","prize":"네이버페이 2만 원 (400명)","deadline":"2026-12-24","announce":null,"announceText":"","method":"구글폼 설문 + k.heritage.craft 팔로우 + 참여 완료 댓글","note":"구글폼 설문 + k.heritage.craft 팔로우 + 참여 완료 댓글 (네이버페이 2만 원 400명)","need":"인스타그램 로그인","mins":"5분","url":"https://freeticket.co.kr/deal/%EA%B5%AD%EA%B0%80%EC%9C%A0%EC%82%B0%EC%A7%84%ED%9D%A5%EC%9B%90-%EB%84%A4%EC%9D%B4%EB%B2%84%ED%8E%98%EC%9D%B4-%ED%8F%AC%EC%9D%B8%ED%8A%B8-2%EB%A7%8C%EC%9B%90%EA%B6%8C-202612/","source":"경품 레이더"},{"id":"r_20261221_d1","kind":"direct","agency":"캠코(한국자산관리공사)","title":"가치체계 공유도 설문조사","prize":"투썸 200명 + 파바 10명","deadline":"2026-12-22","announce":null,"announceText":"","method":"인스타(@kamco_kiwoomi) 팔로우·좋아요·댓글 후 네이버폼 응답","note":"인스타(@kamco_kiwoomi) 팔로우·좋아요·댓글 후 네이버폼 응답 (투썸 200명+파바 10명)","need":"인스타그램 로그인","mins":"3분","url":"https://www.kamco.or.kr/portal/bbs/view.do?bIdx=29563&mId=0701010000&ptIdx=380","source":"경품 레이더"},{"id":"r_20261221_d2","kind":"direct","agency":"안산도시공사","title":"눈썰매장 개장 기념 QUIZ","prize":"커피 (500명)","deadline":"2026-12-23","announce":null,"announceText":"","method":"공식 SNS 1곳 구독 캡처 + 네이버폼 정답 ③ 주말·공휴일 제출","note":"공식 SNS 1곳 구독 캡처 + 네이버폼 정답 ③ 주말·공휴일 제출 (커피 500명)","need":"SNS 구독 인증사진","mins":"3분","url":"https://www.instagram.com/p/DhJx-0bk5zB/","source":"경품 레이더"},{"id":"r_20261222_d2","kind":"direct","agency":"NH농협상호금융","title":"지갑참견 3편 유튜브 댓글","prize":"투썸 아메리카노 (100명)","deadline":"2026-12-31","announce":null,"announceText":"","method":"유튜브 구독·좋아요 + 줄이고 싶은 지출 댓글","note":"유튜브 구독·좋아요 + 줄이고 싶은 지출 댓글 (투썸 아메리카노 100명)","need":"유튜브 로그인","mins":"1분","url":"https://www.youtube.com/watch?v=C7ygVlndDYY","source":"경품 레이더"},{"id":"r_20261222_d3","kind":"direct","agency":"대한민국정부","title":"국민공감 캠페인 유튜브 댓글","prize":"도서문화상품권 5천 원 (100명)","deadline":"2026-12-31","announce":null,"announceText":"","method":"유튜브 댓글 참여","note":"유튜브 댓글 참여 (도서문화상품권 5천 원 100명)","need":"유튜브 로그인","mins":"1분","url":"https://www.youtube.com/watch?v=PHZYC768NBY","source":"경품 레이더"},{"id":"r_20261221_h1","kind":"hold","agency":"EBS","title":"2026 EBS 고객만족도 설문조사","prize":"네이버페이 5,000원 (400명)","deadline":null,"announce":null,"announceText":"","method":"EBS 홈페이지 회원 로그인 필요","note":"EBS 홈페이지 회원 로그인 필요 · 계정 여부 확인 후 진행","need":"","mins":"","url":"https://home.ebs.co.kr","source":"경품 레이더"},{"id":"r_20261221_h2","kind":"hold","agency":"국립민속박물관","title":"동지 O·X 퀴즈","prize":"팥죽 모바일 교환권 (50명)","deadline":"2026-12-22","announce":null,"announceText":"","method":"공식 SNS 세부 참여 경로 확인 필요","note":"공식 SNS 세부 참여 경로 확인 필요 (~12/22)","need":"","mins":"","url":"https://www.nfm.go.kr/user/museumbbs/home/1/1243/selectMuseumBbsView.do?museumBbsIdx=14530","source":"경품 레이더"},{"id":"r_20261222_h3","kind":"hold","agency":"지식재산처","title":"단기집중과제 우수사례 투표","prize":"음료 쿠폰 5,000원 (30명)","deadline":"2026-12-23","announce":null,"announceText":"","method":"모두의 광장 회원 로그인 필수","note":"모두의 광장 회원 로그인 필수 (~12/23)","need":"","mins":"","url":"https://modu.go.kr/fron/jdgmn/jdgmnView.do?menu_id=393&qustnr_id=7e6e5f4ba9cb4086ad825df613f56379","source":"경품 레이더"},{"id":"r_20261225_d1","kind":"direct","agency":"봉화군","title":"분천산타마을 개장식 유튜브 구독 이벤트","prize":"CU 5천원권 50명 · 투썸 1만원권 30명 · BBQ 치킨 20명","deadline":"2026-12-27","announce":null,"announceText":"","method":"유튜브 영상 구독 + 댓글","note":"분천산타마을 유튜브 구독 + 댓글 (CU 5천원권 50명·투썸 1만원권 30명·BBQ 치킨 20명)","need":"유튜브 로그인","mins":"1~2분","url":"https://www.youtube.com/watch?v=pfTPt5jbp3M","source":"경품 레이더"},{"id":"r_20261225_d2","kind":"direct","agency":"국토안전관리원","title":"국민의 생각을 듣습니다! 2026년 국정과제 이행 성과 체감도 조사","prize":"1만원 상당 기프티콘 (20명)","deadline":"2027-01-07","announce":null,"announceText":"","method":"2026년 국정과제 이행 성과 체감도 조사 참여","note":"모두의 광장에서 국정과제 이행 성과 체감도 조사 참여 (1만원 상당 기프티콘 20명)","need":"","mins":"1~3분","url":"https://modu.go.kr/front/otherPlatform/otherPlatformViewPage.do?menu_id=512&similar_propse_id=240203","source":"경품 레이더"},{"id":"r_20261225_d3","kind":"direct","agency":"(사)소비자공익네트워크","title":"건강한 하루 식사 릴스 좋아요·댓글 이벤트","prize":"네이버페이 포인트 5,000원 (100명)","deadline":"2026-12-27","announce":null,"announceText":"","method":"인스타·유튜브 팔로우 + 릴스 좋아요 + 저녁 메뉴 추천 댓글","note":"sobisobinet 팔로우 + 건강한 하루 식사 릴스 좋아요·저녁 메뉴 추천 댓글 (인스타·유튜브 중복 참여 가능)","need":"인스타그램·유튜브 로그인","mins":"1~2분","url":"https://freeticket.co.kr/deal/%EC%82%AC%EC%86%8C%EB%B9%84%EC%9E%90%EA%B3%B5%EC%9D%B5%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC-%EB%84%A4%EC%9D%B4%EB%B2%84%ED%8E%98%EC%9D%B4-%ED%8F%AC%EC%9D%B8%ED%8A%B8-5000%EC%9B%90-202612/","source":"경품 레이더"},{"id":"r_20261225_d4","kind":"direct","agency":"아티제","title":"인스타그램 팔로우·질문 댓글 이벤트","prize":"모바일 금액권 1만원권 (5명)","deadline":"2026-12-28","announce":"2026-12-30","announceText":"발표 12/30","method":"인스타그램 팔로우·좋아요·질문 댓글","note":"인스타그램 팔로우·좋아요·질문 댓글 (모바일 금액권 1만원권 5명 · 발표 12/30)","need":"인스타그램 로그인","mins":"1분","url":"https://www.instagram.com/p/DhUFGZMtiwW/","source":"경품 레이더"}],"calendar":[{"id":"r_20261221_c1","date":"2026-12-21","kind":"마감","title":"방송통계포털 12월 OX 퀴즈 (직접 응모 필요)"},{"id":"r_20261224_c7","date":"2026-12-21","kind":"발표 확인","title":"한국건강가정진흥원 가족친화경영 설문 당첨 발표"},{"id":"r_20261221_c2","date":"2026-12-22","kind":"마감","title":"KISDI · 순천시 · 캠코 마감"},{"id":"r_20261221_c2a","date":"2026-12-23","kind":"마감","title":"한국청소년활동진흥원 · 안산도시공사 마감"},{"id":"r_20261221_c2b","date":"2026-12-23","kind":"발표 확인","title":"방송통계포털 OX 퀴즈 발표 (응모 시)"},{"id":"r_20261221_c3","date":"2026-12-24","kind":"발표 확인","title":"kt M모바일 이벤트 당첨 발표 확인"},{"id":"r_20261224_c6","date":"2026-12-24","kind":"발표 확인","title":"서울특별시 홍보담당관 정책 투표 당첨 발표"},{"id":"r_20261224_c1","date":"2026-12-27","kind":"마감","title":"기상청 퀴즈 · 관악구청 · 안양시의회 마감"},{"id":"r_20261221_c7","date":"2026-12-28","kind":"발표 확인","title":"강남문화재단 만족도 조사 당첨 발표"},{"id":"r_20261221_c5","date":"2026-12-28","kind":"발표 확인","title":"임실 산타축제 2026 당첨 발표 확인"},{"id":"r_20261224_c2","date":"2026-12-28","kind":"발표 확인","title":"기상청 커피 쿠폰 · 안양시의회 롤케이크 발표"},{"id":"r_20261224_c3","date":"2026-12-29","kind":"마감","title":"KIAT 적기적소 퀴즈 마감"},{"id":"r_20261221_c6","date":"2026-12-29","kind":"발표 확인","title":"국립중앙도서관 설문 당첨 발표 확인"},{"id":"r_20261221_c8","date":"2026-12-30","kind":"발표 확인","title":"경륜·경정 · 해양환경공단 당첨 발표"},{"id":"r_20261222_c1","date":"2026-12-30","kind":"발표 확인","title":"기획예산처 정책 MVP 투표 발표 (12/30~31 문자)"},{"id":"r_20261224_c8","date":"2026-12-30","kind":"발표 확인","title":"hy 인스타그램 팔로우 이벤트 당첨 발표"},{"id":"r_20261224_c4","date":"2026-12-31","kind":"마감","title":"통일플러스센터 만족도 설문 마감"},{"id":"r_20261224_c5","date":"2027-01-04","kind":"발표 확인","title":"통일플러스센터 만족도 설문 당첨자 발표"},{"id":"r_20261221_c9","date":"2027-01-07","kind":"발표 확인","title":"ACE 미국AI 초성 퀴즈 당첨자 발표"},{"id":"r_20261221_c10","date":"2027-01-08","kind":"발표 확인","title":"서울시교육청 기본교육 캠페인 발표"},{"id":"r_20261222_c2","date":"2027-01-08","kind":"발표 확인","title":"서울시 오늘밤 서울은? 3종 발표 (11:00)"},{"id":"r_20261225_c1","date":"2026-12-27","kind":"마감","title":"봉화군 · 소비자공익네트워크 마감"},{"id":"r_20261225_c2","date":"2026-12-28","kind":"마감","title":"아티제 인스타 댓글 이벤트 마감"},{"id":"r_20261225_c3","date":"2026-12-30","kind":"발표 확인","title":"아티제 모바일 금액권 당첨 발표"},{"id":"r_20261225_c4","date":"2027-01-07","kind":"마감","title":"국토안전관리원 국정과제 체감도 조사 마감"}]}</script>
+<script>
+(function () {
+  'use strict';
+
+  var FALLBACK = JSON.parse(document.getElementById('fallbackData').textContent);
+  var DATA = FALLBACK;
+  var LS = window.localStorage;
+  var ST_KEY = 'gr.status.';
+  var WIN_KEY = 'gr.win.';
+  var WD = ['일', '월', '화', '수', '목', '금', '토'];
+  var NOW = new Date();
+  var TODAY = ymd(NOW);
+  var byId = {};
+  var modalId = null;
+  var toastTimer = null;
+
+  function $(id) { return document.getElementById(id); }
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function ymd(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function isoUtc(iso) { var p = iso.split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]); }
+  function diffDays(iso) { return Math.round((isoUtc(iso) - isoUtc(TODAY)) / 86400000); }
+  function dateLabel(iso) {
+    if (!iso) return '';
+    var p = iso.split('-');
+    var d = new Date(+p[0], +p[1] - 1, +p[2]);
+    var base = (d.getFullYear() === NOW.getFullYear()) ? (+p[1]) + '/' + (+p[2]) : p[0] + '.' + (+p[1]) + '.' + (+p[2]);
+    return base + ' (' + WD[d.getDay()] + ')';
+  }
+  function norm(s) { return String(s || '').replace(/\s+/g, '').replace(/\(.*?\)/g, ''); }
+  function withAgency(agency, title) {
+    var a = norm(agency), t = norm(title);
+    return (a && t.indexOf(a) === 0) ? title : (agency + ' ' + title);
+  }
+
+  function indexData() {
+    byId = {};
+    DATA.items.forEach(function (it) { byId[it.id] = it; });
+  }
+
+  /* ---------------- user state (localStorage, keyed by item id) ---------------- */
+  function defaultStatus(it) { return it.kind === 'applied' ? 'done' : (it.kind === 'direct' ? 'todo' : 'hold'); }
+  function status(it) {
+    if (it.kind === 'hold') return 'hold';
+    var s = LS.getItem(ST_KEY + it.id);
+    if (s === 'done' || s === 'todo') return s;
+    return defaultStatus(it);
+  }
+  function setStatus(id, s) {
+    var it = byId[id];
+    if (!it) return;
+    if (s === defaultStatus(it)) LS.removeItem(ST_KEY + id); else LS.setItem(ST_KEY + id, s);
+  }
+  function getWin(id) {
+    try { return JSON.parse(LS.getItem(WIN_KEY + id) || 'null'); } catch (e) { return null; }
+  }
+  function allWins() {
+    var out = [];
+    try {
+      for (var i = 0; i < LS.length; i++) {
+        var k = LS.key(i);
+        if (k && k.indexOf(WIN_KEY) === 0) {
+          var w = getWin(k.slice(WIN_KEY.length));
+          if (w) out.push({ id: k.slice(WIN_KEY.length), win: w });
+        }
+      }
+    } catch (e) {}
+    out.sort(function (a, b) { return String(b.win.date || '').localeCompare(String(a.win.date || '')); });
+    return out;
+  }
+
+  /* ---------------- badges / cards ---------------- */
+  function deadlineBadge(it, force) {
+    if (!it.deadline) return '';
+    var d = diffDays(it.deadline);
+    if (d < 0) return force ? '<span class="badge b-past">마감 지남</span>' : '';
+    if (d === 0) return '<span class="badge b-urgent">오늘 마감!</span>';
+    return '<span class="badge b-soon">D-' + d + '</span>';
+  }
+  function announceBadge(it) {
+    if (!it.announce) return '';
+    var d = diffDays(it.announce);
+    if (d < 0) return '<span class="badge b-check">발표 지남</span>';
+    if (d === 0) return '<span class="badge b-urgent">발표 오늘!</span>';
+    return '<span class="badge b-day">발표 D-' + d + '</span>';
+  }
+
+  function cardHTML(it, opts) {
+    opts = opts || {};
+    var st = status(it);
+    var win = getWin(it.id);
+    var cls = 'card' + (win ? ' has-win' : '') + (opts.expired ? ' is-past' : '');
+    var h = '<article class="' + cls + '" id="card-' + esc(it.id) + '">';
+    h += '<div class="card-top"><span class="agency">' + esc(it.agency) + '</span><div class="badges">';
+    if (win) h += '<span class="badge b-win">당첨 기록</span>';
+    if (st === 'todo') h += deadlineBadge(it, true);
+    else h += deadlineBadge(it, false);
+    h += announceBadge(it);
+    if (it.source && it.source.indexOf('기존 앱 이관') >= 0) h += '<span class="badge b-src">기존 앱 이관</span>';
+    h += '</div></div>';
+    h += '<h3 class="title">' + esc(it.title) + '</h3>';
+    h += '<p class="prize"><span class="k">경품</span><span>' + esc(it.prize) + '</span></p>';
+    if (it.method) h += '<p class="meta-line"><span class="k">방법</span><span>' + esc(it.method) + '</span></p>';
+    if (it.need) h += '<p class="meta-line"><span class="k">준비</span><span>' + esc(it.need) + (it.mins ? ' · ' + esc(it.mins) : '') + '</span></p>';
+    var lines = [];
+    if (it.deadline) {
+      var dd = diffDays(it.deadline);
+      lines.push('마감 ' + dateLabel(it.deadline) + (dd < 0 ? ' (지남)' : (dd === 0 ? ' (오늘)' : '')));
+    }
+    if (it.announceText) lines.push(it.announceText);
+    if (lines.length) h += '<p class="date-line">' + esc(lines.join(' · ')) + '</p>';
+    if (it.note) {
+      var hideNote = (it.source && it.source.indexOf('기존 앱 이관') >= 0 && it.note.indexOf('원문 링크 미확인') >= 0) ||
+        (it.method && norm(it.note).indexOf(norm(it.method)) === 0);
+      if (!hideNote) h += '<p class="note">' + esc(it.note) + '</p>';
+    }
+    if (win) {
+      h += '<p class="win-line">당첨 기록 · ' + esc(win.prize || '') + (win.date ? ' · ' + esc(win.date) : '') + (win.memo ? ' · ' + esc(win.memo) : '') + '</p>';
+    }
+    h += '<div class="card-actions">';
+    if (it.url) h += '<a class="btn btn-primary" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">원문 열기</a>';
+    if (st === 'done') {
+      h += '<button type="button" class="btn btn-ghost" data-act="toggle" data-id="' + esc(it.id) + '" data-to="todo">응모 취소</button>';
+    } else if (st === 'todo') {
+      h += '<button type="button" class="btn btn-toggle" data-act="toggle" data-id="' + esc(it.id) + '" data-to="done">응모 완료</button>';
+    }
+    h += '<button type="button" class="btn btn-win' + (win ? ' is-on' : '') + '" data-act="win" data-id="' + esc(it.id) + '">' + (win ? '당첨 기록 수정' : '당첨 기록') + '</button>';
+    if (!it.url) h += '<span class="link-none">원문 링크 미확인</span>';
+    h += '</div></article>';
+    return h;
+  }
+
+  function kindChip(kind) {
+    return kind === '마감'
+      ? '<span class="kind-chip k-close">마감</span>'
+      : '<span class="kind-chip k-ann">발표</span>';
+  }
+
+  /* ---------------- today events ---------------- */
+  function computeToday() {
+    var evs = [];
+    DATA.calendar.forEach(function (c) {
+      if (c.date === TODAY) evs.push({ kind: c.kind, title: c.title, note: '' });
+    });
+    DATA.items.forEach(function (it) {
+      if (it.announce === TODAY) {
+        var n = norm(it.agency);
+        var dup = evs.some(function (e) { return n && norm(e.title).indexOf(n) >= 0; });
+        if (!dup) evs.push({ kind: '발표 확인', title: withAgency(it.agency, it.title) + ' 당첨 발표', note: '' });
+      }
+      if (it.deadline === TODAY) {
+        var n2 = norm(it.agency);
+        var dup2 = evs.some(function (e) { return e.kind === '마감' && n2 && norm(e.title).indexOf(n2) >= 0; });
+        if (!dup2) {
+          var st = status(it);
+          var note = st === 'done' ? '이미 응모 완료' : (it.kind === 'direct' ? '아직 응모 전 · 직접 하기' : '응모 전');
+          evs.push({ kind: '마감', title: withAgency(it.agency, it.title) + ' 마감', note: note });
+        }
+      }
+    });
+    // 발표가 오늘인데 캘린더에 없던 항목 중 '마감 오늘'과 중복 제거
+    return evs;
+  }
+
+  function counts() {
+    var done = 0, todoActive = 0, todoPast = 0;
+    DATA.items.forEach(function (it) {
+      var st = status(it);
+      if (st === 'done') done++;
+      else if (st === 'todo') {
+        if (it.deadline && diffDays(it.deadline) < 0) todoPast++; else todoActive++;
+      }
+    });
+    return { done: done, todoActive: todoActive, todoPast: todoPast, today: computeToday().length, wins: allWins().length };
+  }
+
+  /* ---------------- panels ---------------- */
+  function renderToday() {
+    var evs = computeToday();
+    var h = '';
+    h += '<h2 class="sec-title">오늘 <span class="sec-sub">' + dateLabel(TODAY) + '</span></h2>';
+    if (evs.length) {
+      h += '<div class="today-list">';
+      evs.forEach(function (e) {
+        h += '<div class="today-row">' + kindChip(e.kind) + '<span class="t">' + esc(e.title) + (e.note ? '<span class="s">' + esc(e.note) + '</span>' : '') + '</span></div>';
+      });
+      h += '</div>';
+    } else {
+      h += '<div class="empty">오늘 마감되거나 발표하는 일정이 없어요.</div>';
+    }
+
+    var todo = DATA.items.filter(function (it) { return status(it) === 'todo'; });
+    var active = todo.filter(function (it) { return !(it.deadline && diffDays(it.deadline) < 0); });
+    var past = todo.filter(function (it) { return (it.deadline && diffDays(it.deadline) < 0); });
+    active.sort(function (a, b) {
+      var da = a.deadline || '9999-12-31', db = b.deadline || '9999-12-31';
+      if (da !== db) return da < db ? -1 : 1;
+      return 0;
+    });
+    h += '<h2 class="sec-title" id="sec-direct">직접 하기 <span class="sec-sub">' + active.length + '건 남음</span></h2>';
+    if (active.length) {
+      active.forEach(function (it) { h += cardHTML(it); });
+    } else {
+      h += '<div class="empty">직접 할 일이 없어요. 오늘도 수고했어요!</div>';
+    }
+    if (past.length) {
+      h += '<details class="past"><summary>마감 지난 항목 ' + past.length + '건</summary>';
+      past.forEach(function (it) { h += cardHTML(it, { expired: true }); });
+      h += '</details>';
+    }
+
+    var holdItems = DATA.items.filter(function (it) { return it.kind === 'hold'; });
+    if (holdItems.length) {
+      h += '<details class="past"><summary>보류 ' + holdItems.length + '건 (로그인·참여 경로 확인 필요)</summary>';
+      holdItems.forEach(function (it) {
+        h += '<div class="hold-row"><span class="agency">' + esc(it.agency) + '</span>';
+        h += '<div class="hold-title">' + esc(it.title) + '</div>';
+        h += '<p class="meta-line"><span class="k">경품</span><span>' + esc(it.prize) + '</span></p>';
+        h += '<p class="note">' + esc(it.note) + '</p>';
+        if (it.url) h += '<a class="btn btn-ghost" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">원문 열기</a>';
+        h += '</div>';
+      });
+      h += '</details>';
+    }
+    $('panel-today').innerHTML = h;
+  }
+
+  function renderApplied() {
+    var list = DATA.items.filter(function (it) { return it.kind !== 'hold' && status(it) === 'done'; });
+    var idx = {};
+    list.forEach(function (it, i) { idx[it.id] = i; });
+    list.sort(function (a, b) {
+      function g(it) {
+        if (it.announce === TODAY) return 0;
+        if (it.announce && diffDays(it.announce) < 0) return 1;
+        if (it.announce) return 2;
+        return 3;
+      }
+      var ga = g(a), gb = g(b);
+      if (ga !== gb) return ga - gb;
+      if (ga === 2) { if (a.announce !== b.announce) return a.announce < b.announce ? -1 : 1; }
+      return idx[a.id] - idx[b.id];
+    });
+    var h = '<h2 class="sec-title">응모 완료 <span class="sec-sub">' + list.length + '건 · 발표 대기</span></h2>';
+    h += '<p class="list-hint">발표일이 지난 항목은 당첨 여부를 확인한 뒤 [당첨 기록]에 남겨 두세요.</p>';
+    list.forEach(function (it) { h += cardHTML(it); });
+    $('panel-applied').innerHTML = h;
+  }
+
+  function renderCal() {
+    var groups = {};
+    DATA.calendar.forEach(function (c) { (groups[c.date] = groups[c.date] || []).push(c); });
+    var dates = Object.keys(groups).sort();
+    var h = '<h2 class="sec-title">발표 일정 <span class="sec-sub">' + DATA.calendar.length + '건</span></h2>';
+    dates.forEach(function (d) {
+      var dd = diffDays(d);
+      var badge = dd === 0 ? '<span class="badge b-urgent">오늘</span>'
+        : dd < 0 ? '<span class="badge b-past">지남</span>'
+        : (dd <= 3 ? '<span class="badge b-soon">D-' + dd + '</span>' : '');
+      h += '<div class="cal-group' + (dd < 0 ? ' is-past' : '') + '"><div class="cal-date">' + dateLabel(d) + badge + '</div>';
+      groups[d].forEach(function (c) {
+        h += '<div class="today-row">' + kindChip(c.kind) + '<span class="t">' + esc(c.title) + '</span></div>';
+      });
+      h += '</div>';
+    });
+    var pending = DATA.items.filter(function (it) { return it.kind !== 'hold' && status(it) === 'done' && !it.announce; });
+    if (pending.length) {
+      h += '<h2 class="sec-title">발표일 미정 <span class="sec-sub">' + pending.length + '건</span></h2><div class="today-list">';
+      pending.forEach(function (it) {
+        h += '<div class="today-row"><span class="t">' + esc(it.agency) + ' · ' + esc(it.title) + '</span><span class="ann-text">' + esc(it.announceText || '발표 미정') + '</span></div>';
+      });
+      h += '</div>';
+    }
+    $('panel-cal').innerHTML = h;
+  }
+
+  function renderWins() {
+    var wins = allWins();
+    var h = '<h2 class="sec-title">당첨 기록 <span class="sec-sub">' + wins.length + '건</span></h2>';
+    if (!wins.length) {
+      h += '<div class="empty"><p class="empty-t">아직 기록된 당첨이 없어요.</p><p class="empty-s">응모 카드에서 [당첨 기록]을 누르면 여기에 차곡차곡 쌓여요.</p><button type="button" class="btn btn-toggle" data-act="tab" data-tab="applied">응모 완료 보기</button></div>';
+    } else {
+      wins.forEach(function (w) {
+        var ww = w.win;
+        var it = byId[w.id] || {};
+        var title = ww.title || it.title || '항목';
+        var agency = ww.agency || it.agency || '';
+        h += '<article class="card has-win"><div class="card-top"><span class="agency">' + esc(agency) + '</span><div class="badges"><span class="badge b-win">당첨</span>' + (ww.date ? '<span class="badge b-past">' + esc(ww.date) + '</span>' : '') + '</div></div>';
+        h += '<h3 class="title">' + esc(title) + '</h3>';
+        h += '<p class="prize"><span class="k">당첨 경품</span><span>' + esc(ww.prize || '') + '</span></p>';
+        if (ww.memo) h += '<p class="note">' + esc(ww.memo) + '</p>';
+        h += '<div class="card-actions">';
+        h += '<button type="button" class="btn btn-toggle" data-act="win" data-id="' + esc(w.id) + '">수정</button>';
+        h += '<button type="button" class="btn btn-danger" data-act="delwin" data-id="' + esc(w.id) + '">기록 삭제</button>';
+        h += '</div></article>';
+      });
+    }
+    $('panel-wins').innerHTML = h;
+  }
+
+  function renderAll() {
+    indexData();
+    var c = counts();
+    $('updatedLabel').textContent = DATA.updatedLabel + ' · 응모 완료 ' + c.done + '건 · 직접 하기 ' + c.todoActive + '건';
+    $('pillApplied').textContent = c.done;
+    $('pillDirect').textContent = c.todoActive;
+    $('pillToday').textContent = c.today;
+    $('pillWins').textContent = c.wins;
+    $('footText').textContent = '경품 레이더 · ' + DATA.updatedLabel + ' · 응모 완료 ' + c.done + '건 · 일정 ' + DATA.calendar.length + '건';
+    renderToday();
+    renderApplied();
+    renderCal();
+    renderWins();
+  }
+
+  /* ---------------- tabs ---------------- */
+  var TABS = ['today', 'applied', 'cal', 'wins'];
+  var currentTab = 'today';
+  try { currentTab = sessionStorage.getItem('gr.tab') || 'today'; } catch (e) {}
+  if (TABS.indexOf(currentTab) < 0) currentTab = 'today';
+
+  function switchTab(name, scroll) {
+    if (TABS.indexOf(name) < 0) name = 'today';
+    currentTab = name;
+    try { sessionStorage.setItem('gr.tab', name); } catch (e) {}
+    TABS.forEach(function (n) {
+      var btn = $('tab-' + n), panel = $('panel-' + n);
+      var on = n === name;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+      btn.tabIndex = on ? 0 : -1;
+      panel.hidden = !on;
+    });
+    if (scroll !== false) window.scrollTo(0, 0);
+  }
+
+  /* ---------------- toast ---------------- */
+  function toast(msg) {
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2400);
+  }
+
+  /* ---------------- win modal ---------------- */
+  function openWin(id) {
+    var it = byId[id] || null;
+    var w = getWin(id);
+    if (!it && !w) return;
+    modalId = id;
+    var item = it || { agency: (w && w.agency) || '', title: (w && w.title) || '', prize: '' };
+    $('winItem').textContent = (item.agency ? item.agency + ' · ' : '') + (item.title || '');
+    $('winDate').value = (w && w.date) || TODAY;
+    $('winPrize').value = (w && w.prize) || (it ? it.prize : '');
+    $('winMemo').value = (w && w.memo) || '';
+    $('winDelete').hidden = !w;
+    $('winOverlay').hidden = false;
+    document.body.classList.add('modal-open');
+    setTimeout(function () { try { $('winPrize').focus(); } catch (e) {} }, 60);
+  }
+  function closeWin() {
+    $('winOverlay').hidden = true;
+    modalId = null;
+    document.body.classList.remove('modal-open');
+  }
+  function saveWin() {
+    if (!modalId) return;
+    var it = byId[modalId] || {};
+    var old = getWin(modalId) || {};
+    var w = {
+      date: $('winDate').value || TODAY,
+      prize: $('winPrize').value.trim() || it.prize || old.prize || '',
+      memo: $('winMemo').value.trim(),
+      title: it.title || old.title || '',
+      agency: it.agency || old.agency || ''
+    };
+    LS.setItem(WIN_KEY + modalId, JSON.stringify(w));
+    closeWin();
+    renderAll();
+    toast('당첨 기록을 저장했어요');
+  }
+  function deleteWin(id) {
+    if (!id) return;
+    LS.removeItem(WIN_KEY + id);
+    renderAll();
+    toast('당첨 기록을 삭제했어요');
+  }
+
+  /* ---------------- events ---------------- */
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('[data-act],[data-tab],[data-go]') : null;
+    if (!t) return;
+
+    if (t.hasAttribute('data-tab')) {
+      switchTab(t.getAttribute('data-tab'));
+      return;
+    }
+    if (t.hasAttribute('data-go')) {
+      var g = t.getAttribute('data-go');
+      if (g === 'applied') switchTab('applied');
+      else if (g === 'wins') switchTab('wins');
+      else if (g === 'today') switchTab('today');
+      else if (g === 'direct') {
+        switchTab('today', false);
+        var sec = $('sec-direct');
+        if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      return;
+    }
+
+    var act = t.getAttribute('data-act');
+    if (act === 'toggle') {
+      var id = t.getAttribute('data-id');
+      var to = t.getAttribute('data-to');
+      setStatus(id, to);
+      renderAll();
+      toast(to === 'done' ? '응모 완료로 옮겼어요' : '응모 완료에서 뺐어요 · 오늘·직접 하기에 있어요');
+    } else if (act === 'win') {
+      openWin(t.getAttribute('data-id'));
+    } else if (act === 'delwin') {
+      deleteWin(t.getAttribute('data-id'));
+    } else if (act === 'win-save') {
+      saveWin();
+    } else if (act === 'win-close') {
+      closeWin();
+    } else if (act === 'win-delete') {
+      var mid = modalId;
+      closeWin();
+      deleteWin(mid);
+    } else if (act === 'install-close') {
+      $('installOverlay').hidden = true;
+    } else if (act === 'tab') {
+      switchTab(t.getAttribute('data-tab'));
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      if (!$('winOverlay').hidden) closeWin();
+      if (!$('installOverlay').hidden) $('installOverlay').hidden = true;
+    }
+  });
+
+  $('winOverlay').addEventListener('click', function (e) { if (e.target === this) closeWin(); });
+  $('installOverlay').addEventListener('click', function (e) { if (e.target === this) this.hidden = true; });
+
+  /* ---------------- PWA install ---------------- */
+  var deferredPrompt = null;
+  function isStandalone() {
+    return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+  }
+  function refreshInstallBtn() { $('installBtn').hidden = isStandalone(); }
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferredPrompt = e;
+  });
+  window.addEventListener('appinstalled', function () {
+    deferredPrompt = null;
+    refreshInstallBtn();
+    toast('앱을 설치했어요 · 홈 화면에서 열어 보세요');
+  });
+  $('installBtn').addEventListener('click', function () {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      if (deferredPrompt.userChoice && deferredPrompt.userChoice.then) {
+        deferredPrompt.userChoice.then(function () { deferredPrompt = null; });
+      } else {
+        deferredPrompt = null;
+      }
+    } else {
+      $('installOverlay').hidden = false;
+    }
+  });
+
+  /* ---------------- data refresh from data.json ---------------- */
+  function loadData() {
+    if (!/^https?:/.test(location.protocol) || !window.fetch) return;
+    fetch('./data.json', { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+      .then(function (j) {
+        if (j && j.items && j.items.length) {
+          DATA = j;
+          renderAll();
+        }
+      })
+      .catch(function () { /* 오프라인이면 내장 데이터 사용 */ });
+  }
+
+  /* ---------------- init ---------------- */
+  renderAll();
+  switchTab(currentTab, false);
+  refreshInstallBtn();
+  loadData();
+
+  if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js').catch(function () {});
+    });
+  }
+})();
+</script>
+</body>
+</html>

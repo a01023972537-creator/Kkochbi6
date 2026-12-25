@@ -1,0 +1,394 @@
+{
+  "updated": "2026-12-25",
+  "updatedAt": "2026-12-25T10:55:00+09:00",
+  "updatedLabel": "12월 25일 오전 10:55 확인",
+  "scheduleNote": "매일 아침 9시 10분쯤 자동으로 확인해요",
+  "kpis": {
+    "views": 19649,
+    "likes": 177,
+    "comments": 37,
+    "posts": 136
+  },
+  "daily": [
+    {
+      "date": "2026-12-15",
+      "label": "12/15",
+      "views": 25
+    },
+    {
+      "date": "2026-12-16",
+      "label": "12/16",
+      "views": 111
+    },
+    {
+      "date": "2026-12-17",
+      "label": "12/17",
+      "views": 12598
+    },
+    {
+      "date": "2026-12-18",
+      "label": "12/18",
+      "views": 13231
+    },
+    {
+      "date": "2026-12-19",
+      "label": "12/19",
+      "views": 13430
+    },
+    {
+      "date": "2026-12-20",
+      "label": "12/20",
+      "views": 13621
+    },
+    {
+      "date": "2026-12-21",
+      "label": "12/21",
+      "views": 15319
+    },
+    {
+      "date": "2026-12-22",
+      "label": "12/22",
+      "views": 15582
+    },
+    {
+      "date": "2026-12-23",
+      "label": "12/23",
+      "views": 15768
+    },
+    {
+      "date": "2026-12-24",
+      "label": "12/24",
+      "views": 17114
+    },
+    {
+      "date": "2026-12-25",
+      "label": "12/25",
+      "views": 19649
+    }
+  ],
+  "channels": [
+    {
+      "id": "youtube",
+      "name": "유튜브",
+      "fullName": "유튜브",
+      "handle": "1조 황금꽃비",
+      "url": "https://www.youtube.com/channel/UCeshRS0jBAqrdARH-brKjqQ",
+      "color": "#D9382B"
+    },
+    {
+      "id": "tiktok",
+      "name": "틱톡",
+      "fullName": "틱톡",
+      "handle": "@user6921617383630",
+      "url": "https://www.tiktok.com/@user6921617383630",
+      "color": "#1B1B1F"
+    },
+    {
+      "id": "instagram",
+      "name": "인스타·스레드",
+      "fullName": "인스타그램",
+      "handle": "@kkochbi6_",
+      "url": "https://www.instagram.com/kkochbi6_/",
+      "url2": "https://www.threads.com/@kkochbi6_",
+      "url2Label": "스레드",
+      "color": "#C13584"
+    },
+    {
+      "id": "daangn",
+      "name": "당근",
+      "fullName": "당근",
+      "handle": "태평동 · 미확인(이전 기준 유지)",
+      "url": "",
+      "color": "#F26B1D"
+    }
+  ],
+  "posts": [
+    {
+      "id": "yt-20261209-toilet-fix",
+      "channel": "youtube",
+      "format": "쇼츠",
+      "title": "변기, 10분이면 직접 고칠 수 있습니다",
+      "date": "2026-12-09",
+      "views": 1307,
+      "likes": 18,
+      "comments": 1,
+      "url": "https://www.youtube.com/shorts/ZR2ePWGIDng",
+      "note": "12/25 오전 10:50 유튜브 스튜디오 확인",
+      "source": "screenshot"
+    },
+    {
+      "id": "yt-20261207-freezer",
+      "channel": "youtube",
+      "format": "쇼츠",
+      "title": "냉동실 정리, 이 3가지만 하면 자리가 2배",
+      "date": "2026-12-07",
+      "views": 1291,
+      "likes": 7,
+      "comments": 0,
+      "url": "https://www.youtube.com/shorts/s0DWnX9D3xU",
+      "note": "12/25 오전 10:50 유튜브 스튜디오 확인",
+      "source": "screenshot"
+    },
+    {
+      "id": "yt-20261213-bathroom-smell",
+      "channel": "youtube",
+      "format": "쇼츠",
+      "title": "청소해도 냄새나는 화장실, 원인은 변기 뒷부분입니다",
+      "date": "2026-12-13",
+      "views": 1148,
+      "likes": 22,
+      "comments": 1,
+      "url": "https://www.youtube.com/shorts/fu0ZYH_AIco",
+      "note": "12/25 오전 10:50 유튜브 스튜디오 확인",
+      "source": "screenshot"
+    },
+    {
+      "id": "yt-20261212-grafted-kiwi",
+      "channel": "youtube",
+      "format": "쇼츠",
+      "title": "접목한 키위, 실생보다 열매가 훨씬 빠릅니다",
+      "date": "2026-12-12",
+      "views": 1080,
+      "likes": 3,
+      "comments": 1,
+      "url": "https://www.youtube.com/shorts/gtC6Nfcj7xI",
+      "note": "12/25 오전 10:50 유튜브 스튜디오 확인",
+      "source": "screenshot"
+    },
+    {
+      "id": "yt-20261216-denim-shorts",
+      "channel": "youtube",
+      "format": "쇼츠",
+      "title": "청바지의 놀라운 변신!",
+      "date": "2026-12-16",
+      "views": 199,
+      "likes": 1,
+      "comments": 2,
+      "url": "https://www.youtube.com/shorts/frGfbHq78Tg",
+      "note": "12/25 오전 10:50 유튜브 스튜디오 확인 · 수제 데님 가방·키링 쇼츠",
+      "source": "record"
+    },
+    {
+      "id": "yt-20261217-au-mart",
+      "channel": "youtube",
+      "format": "쇼츠",
+      "title": "호주 마트 계산대 영어",
+      "date": "2026-12-17",
+      "views": 36,
+      "likes": 1,
+      "comments": 1,
+      "url": "https://youtube.com/shorts/lwRYkVoJyc0",
+      "note": "12/25 오전 10:50 유튜브 스튜디오 확인",
+      "source": "record"
+    },
+    {
+      "id": "yt-20261221-christmas-gift",
+      "channel": "youtube",
+      "format": "쇼츠",
+      "title": "크리스마스 선물 무드등 3종",
+      "date": "2026-12-21",
+      "views": 25,
+      "likes": 1,
+      "comments": 1,
+      "url": "https://youtube.com/shorts/HHfAwLKFvWg",
+      "note": "12/25 오전 10:50 유튜브 스튜디오 확인",
+      "source": "record"
+    },
+    {
+      "id": "ig-20261216-denim-carousel",
+      "channel": "instagram",
+      "format": "캐러셀",
+      "title": "수제 데님 가방·키링",
+      "date": "2026-12-16",
+      "views": null,
+      "likes": null,
+      "comments": null,
+      "url": "https://www.instagram.com/p/Dg_VfFPkj2q/",
+      "note": "100% 손으로 만든 핸드메이드 수제 강조 · 조회수는 아직 기록 전",
+      "source": "record"
+    },
+    {
+      "id": "ig-20261221-christmas-reel",
+      "channel": "instagram",
+      "format": "릴스",
+      "title": "크리스마스 선물 무드등 3종",
+      "date": "2026-12-21",
+      "views": null,
+      "likes": 1,
+      "comments": 0,
+      "url": "https://www.instagram.com/p/DhMxRWDzOcR/",
+      "note": "12/25 확인 · 인스타 공개 화면에는 조회수가 안 보여요",
+      "source": "record"
+    },
+    {
+      "id": "ig-20261213-plumbing-affiliate",
+      "channel": "instagram",
+      "format": "제휴 글",
+      "title": "수전·배수구 살림템 3종",
+      "date": "2026-12-13",
+      "views": null,
+      "likes": null,
+      "comments": null,
+      "url": "https://www.instagram.com/p/Dg4dhtSnC1V/",
+      "note": "첫 제휴 글 · 조회수는 아직 기록 전",
+      "source": "record"
+    },
+    {
+      "id": "ig-20261214-windex",
+      "channel": "instagram",
+      "format": "제휴 글",
+      "title": "윈덱스 후기",
+      "date": "2026-12-14",
+      "views": null,
+      "likes": null,
+      "comments": null,
+      "url": "https://www.instagram.com/p/Dg6dIzXGFfd/",
+      "note": "두 번째 제휴 글 · 조회수는 아직 기록 전",
+      "source": "record"
+    },
+    {
+      "id": "ig-20261213-first-post",
+      "channel": "instagram",
+      "format": "글",
+      "title": "인스타그램 첫 글",
+      "date": "2026-12-13",
+      "views": null,
+      "likes": null,
+      "comments": null,
+      "url": "https://www.instagram.com/p/Dg4Xyf_mDWT/",
+      "note": "계정을 연 날 올린 첫 글 · 조회수는 아직 기록 전",
+      "source": "record"
+    },
+    {
+      "id": "tt-20261214-paintings",
+      "channel": "tiktok",
+      "format": "영상",
+      "title": "명화 그리기 5점",
+      "date": "2026-12-14",
+      "views": 0,
+      "likes": 1,
+      "comments": 0,
+      "url": "https://www.tiktok.com/@user6921617383630/video/7719098050077134098",
+      "note": "12/25 오전 10:50 틱톡 확인 · 틱톡 첫 영상",
+      "source": "record"
+    },
+    {
+      "id": "tt-20261217-au-mart",
+      "channel": "tiktok",
+      "format": "영상",
+      "title": "호주 마트 계산대 영어",
+      "date": "2026-12-17",
+      "views": 79,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://www.tiktok.com/@user6921617383630/video/7720094277732142388",
+      "note": "12/25 오전 10:50 틱톡 확인",
+      "source": "record"
+    },
+    {
+      "id": "yt-20261225-bank-shorts",
+      "channel": "youtube",
+      "format": "쇼츠",
+      "title": "호주 은행 가서 미국 영어 썼다간 3분 만에 멘붕 옵니다 #shorts",
+      "date": "2026-12-25",
+      "views": 13,
+      "likes": 1,
+      "comments": 1,
+      "url": "https://www.youtube.com/shorts/KBnx30fwjKI",
+      "note": "오늘 직접 올린 호주 은행·계좌 개설 영어 쇼츠 · 12/25 오전 10:50 확인",
+      "source": "studio"
+    },
+    {
+      "id": "yt-20261225-rug-clean",
+      "channel": "youtube",
+      "format": "쇼츠",
+      "title": "러그 먼지 청소, 빗이랑 테이프면 끝! 🧹 #shorts",
+      "date": "2026-12-25",
+      "views": 803,
+      "likes": 2,
+      "comments": 0,
+      "url": "https://www.youtube.com/shorts/d8GxwqcJfdY",
+      "note": "12/25 오전 10:50 유튜브 스튜디오 확인",
+      "source": "studio"
+    },
+    {
+      "id": "yt-20261225-drain-snake",
+      "channel": "youtube",
+      "format": "쇼츠",
+      "title": "막힌 배수구, 전동 스프링 청소기로 한 번에 뚫기 🚿 #shorts",
+      "date": "2026-12-25",
+      "views": 809,
+      "likes": 3,
+      "comments": 0,
+      "url": "https://www.youtube.com/shorts/H6hBje1EveU",
+      "note": "12/25 오전 10:50 유튜브 스튜디오 확인",
+      "source": "studio"
+    },
+    {
+      "id": "yt-20261225-door-handle",
+      "channel": "youtube",
+      "format": "쇼츠",
+      "title": "둥근 방문 손잡이 셀프 교체, 순서만 알면 끝! 🚪 #shorts",
+      "date": "2026-12-25",
+      "views": 243,
+      "likes": 1,
+      "comments": 0,
+      "url": "https://www.youtube.com/shorts/cvJto78c-rM",
+      "note": "12/25 오전 10:50 유튜브 스튜디오 확인",
+      "source": "studio"
+    },
+    {
+      "id": "yt-20261225-bathroom-handle",
+      "channel": "youtube",
+      "format": "쇼츠",
+      "title": "화장실 문 손잡이 교체, 규격부터 확인하세요! 🚿 #shorts",
+      "date": "2026-12-25",
+      "views": 64,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://www.youtube.com/shorts/mg3SPK6_uDg",
+      "note": "12/25 오전 10:50 유튜브 스튜디오 확인",
+      "source": "studio"
+    },
+    {
+      "id": "yt-20261225-hinge",
+      "channel": "youtube",
+      "format": "쇼츠",
+      "title": "방화문 처졌다면 피벗힌지 교체, 기사 부르기 전에 셀프 수리 🚪 #shorts",
+      "date": "2026-12-25",
+      "views": 8,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://www.youtube.com/shorts/ZzcXcpbxgu4",
+      "note": "12/25 오전 10:50 유튜브 스튜디오 확인",
+      "source": "studio"
+    },
+    {
+      "id": "yt-20261225-smoke-detector",
+      "channel": "youtube",
+      "format": "쇼츠",
+      "title": "소방 감지기 3종, 어디에 달아야 할까? 🔥 #shorts",
+      "date": "2026-12-25",
+      "views": 5,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://www.youtube.com/shorts/QfJzrpXthZc",
+      "note": "12/25 오전 10:50 유튜브 스튜디오 확인",
+      "source": "studio"
+    },
+    {
+      "id": "yt-20261225-melasma",
+      "channel": "youtube",
+      "format": "쇼츠",
+      "title": "천연 재료로 기미 제거? 주의하세요! 기미 관리 핵심 2가지 #shorts",
+      "date": "2026-12-25",
+      "views": 5,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://www.youtube.com/shorts/dPXGxU90-5g",
+      "note": "12/25 오전 10:50 유튜브 스튜디오 확인",
+      "source": "studio"
+    }
+  ],
+  "channelsNote": "유튜브 16,537 · 틱톡 1,652 · 인스타 릴스 1,460 · 스레드 최근 30일 106회(별도) · 좋아요 166+11 · 댓글 37 · 당근은 미확인(이전 기준 유지)"
+}
