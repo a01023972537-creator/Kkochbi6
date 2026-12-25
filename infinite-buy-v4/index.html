@@ -350,6 +350,40 @@
   .storage-warn { background: #B45309; color: #FFFFFF; font-size: 12.5px; font-weight: 600; padding: 9px 14px; line-height: 1.45; text-align: center; }
   .top-side { display: flex; align-items: center; gap: 8px; }
   .install-btn { min-height: 36px; padding: 0 12px; font-size: 12px; border-radius: 999px; }
+
+  /* backtest reference (16y, read-only) */
+  .card.bt-card { margin-top: 14px; padding: 0; }
+  .bt-summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    min-height: 52px; padding: 14px 16px; cursor: pointer; list-style: none;
+    font-size: 15px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.35;
+  }
+  .bt-summary::-webkit-details-marker { display: none; }
+  .bt-summary:focus-visible { outline: 2px solid var(--key); outline-offset: -2px; border-radius: 20px; }
+  .bt-sum-t { min-width: 0; }
+  .bt-sum-s { display: block; margin-top: 2px; font-size: 12px; font-weight: 500; color: var(--quiet); }
+  .bt-chev { flex: 0 0 auto; font-size: 12px; color: var(--quiet); transition: transform 150ms ease-out; }
+  .bt-card[open] .bt-chev { transform: rotate(180deg); }
+  .bt-body { padding: 0 16px 16px; }
+  .bt-cond { background: var(--fill); border-radius: 12px; padding: 10px 12px; font-size: 12px; color: var(--quiet); line-height: 1.5; }
+  .bt-cond b { color: var(--text); font-weight: 700; }
+  .bt-table { width: 100%; table-layout: fixed; border-collapse: collapse; margin-top: 10px; font-size: 12.5px; }
+  .bt-table th, .bt-table td { padding: 7px 4px; text-align: right; vertical-align: top; border-bottom: 1px solid var(--fill); overflow-wrap: anywhere; }
+  .bt-table th { font-size: 11.5px; color: var(--quiet); font-weight: 600; }
+  .bt-table th:first-child, .bt-table td:first-child { width: 34%; text-align: left; color: var(--quiet); }
+  .bt-table td { font-weight: 600; }
+  .bt-table td.bt-big { font-size: 13.5px; font-weight: 800; color: var(--text); }
+  .bt-table td.bt-best { color: var(--green); font-weight: 800; }
+  .bt-table tr:last-child td { border-bottom: 0; }
+  @media (max-width: 420px) {
+    .bt-table { font-size: 12px; }
+    .bt-table th, .bt-table td { padding: 6px 3px; }
+    .bt-table td.bt-big { font-size: 13px; }
+  }
+  .bt-keys { margin-top: 10px; background: var(--fill); border-radius: 12px; padding: 11px 13px; font-size: 13px; font-weight: 700; line-height: 1.55; }
+  .bt-note { margin-top: 8px; font-size: 12px; color: var(--quiet); line-height: 1.5; }
+  .bt-links { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+  .bt-links .link-title { font-size: 13.5px; }
 </style>
 </head>
 <body>
@@ -535,6 +569,50 @@
           </div>
         </div>
       </div>
+
+      <details class="card bt-card" id="btCard">
+        <summary class="bt-summary">
+          <span class="bt-sum-t">📊 16년 백테스트 참고 (바사고 · 2010~2026.12.10)
+            <span class="bt-sum-s">SOXL · TQQQ 무한매수법 · 1억 원 시작 · 읽기 전용</span>
+          </span>
+          <span class="bt-chev" aria-hidden="true">▼</span>
+        </summary>
+        <div class="bt-body">
+          <div class="bt-cond">
+            <b>1억 원 시작</b> · 세전 · 매수/매도 수수료 0.1% · 환율 고정 · <b>책 기본 규칙 재현본</b><br>
+            V4.0의 별% 등 새 공식과는 다른, 책 원문 규칙 기준 결과입니다.
+          </div>
+          <table class="bt-table">
+            <thead>
+              <tr><th>항목 (1억 원 시작)</th><th>SOXL</th><th>TQQQ</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>기본 40분할 · +10%</td><td class="bt-big">35.6억</td><td class="bt-big">63.9억</td></tr>
+              <tr><td>완료 바퀴 (전승)</td><td>128바퀴 전승</td><td>87바퀴 전승</td></tr>
+              <tr><td>한 바퀴 중간값</td><td>18일</td><td>37일</td></tr>
+              <tr><td>시드 수익 중간값</td><td>2.17%</td><td>4.45%</td></tr>
+              <tr><td>평균 투입 비중</td><td>22%</td><td>59%</td></tr>
+              <tr><td>최적 20분할</td><td class="bt-best">+12% · 104억</td><td class="bt-best">+15% · 168억</td></tr>
+              <tr><td>5년 구간 142번 중</td><td>139번 승 · 원금 손실 0번</td><td>원금 손실 1번</td></tr>
+              <tr><td>목표 +20% (과욕)</td><td>28억</td><td>80억</td></tr>
+              <tr><td>쿼터손절 시</td><td>16억</td><td>—</td></tr>
+              <tr><td>최장 물림</td><td>871일 (-50%↓)</td><td>1,045일 (-30%↓)</td></tr>
+            </tbody>
+          </table>
+          <div class="bt-keys">덜 쪼개고(40→20분할), 목표 수익률은 살짝만 높게(SOXL +12%, TQQQ +15%). 과거 수익률이 미래를 보장하지 않음.</div>
+          <p class="bt-note">참고용 기록입니다 · 앱의 V4.0 설정·계산에는 적용되지 않습니다. SOXL은 시드의 평균 22%만 들어간 채 일찍 매도된 점(TQQQ 59%), 세전·환율 고정·과거 반도체/나스닥 우상향 구간이라는 한계를 함께 봐 주세요.</p>
+          <div class="bt-links">
+            <a class="link-row" href="https://youtu.be/cBpgzX2rHf8" target="_blank" rel="noopener noreferrer">
+              <span><span class="link-title">SOXL 무한매수법 16년 128바퀴 · 바사고</span><span class="link-sub">유튜브 영상 · 1억 → 35.6억</span></span>
+              <span class="link-host">youtu.be</span>
+            </a>
+            <a class="link-row" href="https://youtu.be/KtTEkUDh1Jg" target="_blank" rel="noopener noreferrer">
+              <span><span class="link-title">TQQQ 무한매수법 16년 87바퀴 · 바사고</span><span class="link-sub">유튜브 영상 · 1억 → 63.9억</span></span>
+              <span class="link-host">youtu.be</span>
+            </a>
+          </div>
+        </div>
+      </details>
     </section>
 
     <!-- ================= 시뮬레이터 ================= -->

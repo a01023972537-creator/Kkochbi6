@@ -1,5 +1,5 @@
 /* 무한매수법 V4.0 · 오프라인 캐시 (앱 파일을 고치면 CACHE 버전을 올리세요) */
-var CACHE = 'ib4-v2';
+var CACHE = 'ib4-v3';
 var ASSETS = ['./', './index.html', './manifest.json', './icon.svg', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', function (event) {
