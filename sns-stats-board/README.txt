@@ -20,9 +20,10 @@
   scheduleNote      : 히어로 아래 안내 문구 ("매일 아침 9시 10분쯤 자동으로 확인해요")
   kpis              : { views(전체 조회수), likes(좋아요·관심), comments(댓글·채팅), posts(영상·글) }
   daily[]           : 날짜별 조회수 합계 — { date:"2026-12-24", label:"12/24", views:17114 }
-  channels[]        : 채널 링크 — { id:"youtube|tiktok|instagram|daangn", name, handle, url, color }
-  posts[]           : 영상·글 — { id, channel, format, title, date, views, likes, comments, url, note, source }
+  channels[]        : 채널 링크 — { id:"youtube|tiktok|instagram|daangn", name, handle, url, color, views(채널 합계 조회수, 모르면 null), noneLabel(합계 없을 때 표시, 예:"미확인"), subMetric[](보조 1~2줄: 글 수·좋아요·팔로워 등) }
+  posts[]           : 영상·글 — { id, channel, format, title, date, views, likes, comments, url, note, statsLabel, source }
                       * views/likes/comments 는 모르면 null (화면에 "아직 안 적었어요"로 표시, 나중에 수치 입력 가능)
+                      * statsLabel: 조회수가 공개 화면에 없을 때 대신 보여 줄 문구 (예:"사진 글 · 조회수 공개 미표시", "삭제됨 · 공개 화면 없음")
                       * source: "screenshot"(화면에서 옮긴 값) | "record"(기록 당시 링크만 확인) | "local"(내가 추가)
 
 [화면 기능]
@@ -36,8 +37,9 @@
       - 체크 항목은 모두 60개(기존 55개 + 인스타 꿀팁 5개)
       - 체크는 항목별로 이 휴대폰 브라우저에 저장돼요: sns.st.check.<id> = "1" (맨 위 [체크 모두 지우기]는 두 번 눌러 확인)
       - 지금 보고 있는 탭은 sessionStorage의 sns.view 에만 기억해요(대시보드가 기본, 주소 끝에 #strategy로도 열려요)
-  · 히어로: 전체 조회수 19,649회 · 좋아요·관심 177개 · 댓글·채팅 37개 · 영상·글 136개 + [지금 확인하기]
-    (12/25 오전 10:55 확인 · 유튜브 16,537 + 인스타 릴스 1,460 + 틱톡 1,652 · 스레드 최근 30일 106회는 별도 · 당근 미확인(이전 기준 유지))
+  · 히어로: 전체 조회수 20,119회 · 좋아요·관심 205개 · 댓글·채팅 37개 · 영상·글 137개 + [지금 확인하기]
+    (12/25 낮 12:20 확인 · 유튜브 16,537(오전 10:50 스튜디오 기준) + 인스타 릴스 1,803 + 틱톡 1,779 · 스레드 최근 30일 106회는 별도 · 당근 미확인(이전 기준 유지))
+  · 내 채널 카드 4개: 채널마다 합계 조회수를 큰 숫자로 표시(예: 틱톡 1,779회 · 인스타 릴스 1,803회), 아래에 글 수·좋아요·팔로워를 1~2줄로 표시
   · 날짜별 조회수 막대그래프: 막대를 누르면 정확한 숫자(예: 12/25 19,649회)가 말풍선으로 보여요.
     막대 위에는 1.26만 같은 짧은 숫자만 표시해서 390px에서도 글자가 겹치지 않아요.
     [정확한 숫자 표로 보기]를 누르면 날짜·조회수·전일 대비 표가 펼쳐져요.
