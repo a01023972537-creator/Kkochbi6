@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-25",
-  "updatedLabel": "2026-12-25 기준",
-  "generatedAt": "2026-12-25T11:10:00+09:00",
+  "updated": "2026-12-26",
+  "updatedLabel": "2026-12-26 기준",
+  "generatedAt": "2026-12-26T11:04:20+09:00",
   "counts": {
     "applied": 20,
-    "direct": 14,
+    "direct": 19,
     "hold": 3,
-    "calendar": 25,
+    "calendar": 31,
     "duplicatesRemoved": 1
   },
   "items": [
@@ -601,6 +601,86 @@
       "mins": "1분",
       "url": "https://www.instagram.com/p/DhUFGZMtiwW/",
       "source": "경품 레이더"
+    },
+    {
+      "id": "hp_20261226_1",
+      "kind": "direct",
+      "agency": "한국원자력안전기술원(KINS)",
+      "title": "KINS 유튜브 댓글 작성 이벤트",
+      "prize": "GS25 모바일 상품권 3천원권 (30명)",
+      "deadline": "2026-12-27",
+      "announce": "2026-12-28",
+      "announceText": "발표 12/28",
+      "method": "유튜브 구독·댓글",
+      "note": "1분 컷 · 공공기관 공식 이벤트",
+      "need": "유튜브",
+      "mins": "1분",
+      "url": "https://blog.naver.com/kins20/224526740525",
+      "source": "한푼줍줍"
+    },
+    {
+      "id": "hp_20261226_2",
+      "kind": "direct",
+      "agency": "한국자산관리공사 캠코TV",
+      "title": "캠코TV 박군 전설의 일꾼 영상 시청 댓글 이벤트",
+      "prize": "배스킨라빈스 홀리데이 기프트 와츄원 (6명)",
+      "deadline": "2026-12-27",
+      "announce": "2026-12-30",
+      "announceText": "발표 12/30",
+      "method": "유튜브 구독·좋아요·댓글",
+      "note": "1분 컷 · 공기업 공식 이벤트",
+      "need": "유튜브",
+      "mins": "1분",
+      "url": "https://www.youtube.com/watch?v=LlYc_oS9z0E",
+      "source": "한푼줍줍"
+    },
+    {
+      "id": "hp_20261226_3",
+      "kind": "direct",
+      "agency": "매헌윤봉길의사기념관",
+      "title": "윤봉길 의사 귀환 환영 이벤트",
+      "prize": "치킨 기프티콘 (20명)",
+      "deadline": "2026-12-27",
+      "announce": "2026-12-29",
+      "announceText": "발표 12/29",
+      "method": "인스타그램 팔로우·좋아요·댓글",
+      "note": "1~2분 · 기념관 공식 이벤트",
+      "need": "인스타그램",
+      "mins": "1~2분",
+      "url": "https://www.instagram.com/p/DgtzyETz73D/",
+      "source": "한푼줍줍"
+    },
+    {
+      "id": "ft_20261226_4",
+      "kind": "direct",
+      "agency": "한국중부발전",
+      "title": "한국중부발전 네이버폼 설문 이벤트",
+      "prize": "투썸플레이스 아메리카노 T (100명)",
+      "deadline": "2026-12-31",
+      "announce": "2027-01-06",
+      "announceText": "발표 1/6",
+      "method": "네이버폼 설문 응답",
+      "note": "약 3~5분 · 응답 완료 시 자동 등록",
+      "need": "설문",
+      "mins": "3~5분",
+      "url": "https://freeticket.co.kr/deal/%ED%95%9C%EA%B5%AD%EC%A4%91%EB%B6%80%EB%B0%9C%EC%A0%84-%ED%88%AC%EC%8D%B8%ED%94%8C%EB%A0%88%EC%9D%B4%EC%8A%A4-%EC%95%84%EB%A9%94%EB%A6%AC%EC%B9%B4%EB%85%B8-t-202612/",
+      "source": "프리티켓"
+    },
+    {
+      "id": "ft_20261226_5",
+      "kind": "direct",
+      "agency": "국립보건연구원",
+      "title": "국립보건연구원 관심 연구 주제 댓글 이벤트",
+      "prize": "교촌치킨(10명)·맘스터치(12명)·메가커피 5천원(8명)",
+      "deadline": "2026-12-27",
+      "announce": "2026-12-29",
+      "announceText": "발표 12/29",
+      "method": "인스타그램 팔로우·좋아요·댓글",
+      "note": "약 2~3분 · 공공기관 공식 이벤트",
+      "need": "인스타그램",
+      "mins": "2~3분",
+      "url": "https://freeticket.co.kr/deal/%EA%B5%AD%EB%A6%BD%EB%B3%B4%EA%B1%B4%EC%97%B0%EA%B5%AC%EC%9B%90-%EA%B5%90%EC%B4%8C%EC%B9%98%ED%82%A8%EB%A7%98%EC%8A%A4%ED%84%B0%EC%B9%98%EB%A9%94%EA%B0%80%EC%BB%A4%ED%94%BC-%EA%B8%B0%ED%94%84%ED%8B%B0%EC%BD%98-202612/",
+      "source": "프리티켓"
     }
   ],
   "calendar": [
@@ -753,6 +833,42 @@
       "date": "2027-01-07",
       "kind": "마감",
       "title": "국토안전관리원 국정과제 체감도 조사 마감"
+    },
+    {
+      "id": "r_20261226_c1",
+      "date": "2026-12-27",
+      "kind": "마감",
+      "title": "KINS · 캠코TV · 윤봉길기념관 · 국립보건연구원 마감"
+    },
+    {
+      "id": "r_20261226_c2",
+      "date": "2026-12-28",
+      "kind": "발표 확인",
+      "title": "KINS GS25 3천원권 당첨 발표"
+    },
+    {
+      "id": "r_20261226_c3",
+      "date": "2026-12-29",
+      "kind": "발표 확인",
+      "title": "매헌윤봉길의사기념관 · 국립보건연구원 당첨 발표"
+    },
+    {
+      "id": "r_20261226_c4",
+      "date": "2026-12-30",
+      "kind": "발표 확인",
+      "title": "캠코TV 배스킨라빈스 와츄원 당첨 발표"
+    },
+    {
+      "id": "r_20261226_c5",
+      "date": "2026-12-31",
+      "kind": "마감",
+      "title": "한국중부발전 네이버폼 설문 마감 (18:00)"
+    },
+    {
+      "id": "r_20261226_c6",
+      "date": "2027-01-06",
+      "kind": "발표 확인",
+      "title": "한국중부발전 투썸 아메리카노 T 당첨 발표"
     }
   ]
 }
