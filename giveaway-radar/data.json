@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-26",
-  "updatedLabel": "2026-12-26 기준",
-  "generatedAt": "2026-12-26T11:04:20+09:00",
+  "updated": "2026-12-27",
+  "updatedLabel": "2026-12-27 기준",
+  "generatedAt": "2026-12-27T11:07:45+09:00",
   "counts": {
     "applied": 20,
-    "direct": 19,
+    "direct": 23,
     "hold": 3,
-    "calendar": 31,
+    "calendar": 37,
     "duplicatesRemoved": 1
   },
   "items": [
@@ -681,6 +681,70 @@
       "mins": "2~3분",
       "url": "https://freeticket.co.kr/deal/%EA%B5%AD%EB%A6%BD%EB%B3%B4%EA%B1%B4%EC%97%B0%EA%B5%AC%EC%9B%90-%EA%B5%90%EC%B4%8C%EC%B9%98%ED%82%A8%EB%A7%98%EC%8A%A4%ED%84%B0%EC%B9%98%EB%A9%94%EA%B0%80%EC%BB%A4%ED%94%BC-%EA%B8%B0%ED%94%84%ED%8B%B0%EC%BD%98-202612/",
       "source": "프리티켓"
+    },
+    {
+      "id": "hp_20261227_1",
+      "kind": "direct",
+      "agency": "교육부 청년정책",
+      "title": "청년정책 참여하고 올리브영 상품권 받자 이벤트",
+      "prize": "올리브영 5천원권 (400명)",
+      "deadline": "2026-12-27",
+      "announce": null,
+      "announceText": "",
+      "method": "링크에서 청년정책 참여",
+      "note": "1~3분 · 공공기관 공식 이벤트",
+      "need": "",
+      "mins": "1~3분",
+      "url": "https://hanpun.xyz/e/eventhouse-321598.html",
+      "source": "한푼줍줍"
+    },
+    {
+      "id": "hp_20261227_2",
+      "kind": "direct",
+      "agency": "사이버진로교육센터",
+      "title": "사이버진로교육센터 빈칸 퀴즈",
+      "prize": "컴포즈커피 핫 아메리카노 (1,600명)",
+      "deadline": "2026-12-27",
+      "announce": "2026-12-30",
+      "announceText": "발표 12/30",
+      "method": "인스타그램 빈칸 퀴즈 정답 댓글",
+      "note": "2~3분 · 공공기관 공식 이벤트",
+      "need": "인스타그램",
+      "mins": "2~3분",
+      "url": "https://hanpun.xyz/e/f262f0eb50.html",
+      "source": "한푼줍줍"
+    },
+    {
+      "id": "hp_20261227_3",
+      "kind": "direct",
+      "agency": "국가아동권리보장원",
+      "title": "사연잇는사이 EP1 영상 응원 댓글 이벤트",
+      "prize": "올리브영 상품권 1만원권 (20명) · 네이버페이 3천원 (100명)",
+      "deadline": "2026-12-30",
+      "announce": "2027-01-06",
+      "announceText": "발표 1/6",
+      "method": "유튜브 채널 구독 + 영상에 응원 댓글",
+      "note": "1분 · 국가아동권리보장원 유튜브 youtu.be/auYjzOKlK0k 영상에 응원 댓글",
+      "need": "유튜브",
+      "mins": "1분",
+      "url": "https://hanpun.xyz/e/3dbd510958.html",
+      "source": "한푼줍줍"
+    },
+    {
+      "id": "hp_20261227_4",
+      "kind": "direct",
+      "agency": "GS25 (@gs25_official)",
+      "title": "허그데이 카페25 나 안아 댓글 이벤트",
+      "prize": "GS25 모바일 상품권 3,000원권 (100명)",
+      "deadline": "2026-12-31",
+      "announce": "2027-01-13",
+      "announceText": "발표 1/13",
+      "method": "인스타그램 댓글에 안아주고 싶은 사람 태그 + 이유",
+      "note": "1분 · 게시물 댓글에 가장 안아주고 싶은 사람 태그 + 안아주고 싶은 이유 남기기 (DM 공유 시 당첨 확률 UP)",
+      "need": "인스타그램",
+      "mins": "1분",
+      "url": "https://www.instagram.com/reel/Dg6IN9SRfT5",
+      "source": "한푼줍줍"
     }
   ],
   "calendar": [
@@ -869,6 +933,42 @@
       "date": "2027-01-06",
       "kind": "발표 확인",
       "title": "한국중부발전 투썸 아메리카노 T 당첨 발표"
+    },
+    {
+      "id": "r_20261227_c1",
+      "date": "2026-12-27",
+      "kind": "마감",
+      "title": "교육부 청년정책 · 사이버진로교육센터 마감"
+    },
+    {
+      "id": "r_20261227_c2",
+      "date": "2026-12-30",
+      "kind": "마감",
+      "title": "국가아동권리보장원 유튜브 응원 댓글 이벤트 마감"
+    },
+    {
+      "id": "r_20261227_c3",
+      "date": "2026-12-30",
+      "kind": "발표 확인",
+      "title": "사이버진로교육센터 컴포즈커피 당첨 발표"
+    },
+    {
+      "id": "r_20261227_c4",
+      "date": "2026-12-31",
+      "kind": "마감",
+      "title": "GS25 허그데이 카페25 댓글 이벤트 마감"
+    },
+    {
+      "id": "r_20261227_c5",
+      "date": "2027-01-06",
+      "kind": "발표 확인",
+      "title": "국가아동권리보장원 올리브영·네이버페이 당첨 발표"
+    },
+    {
+      "id": "r_20261227_c6",
+      "date": "2027-01-13",
+      "kind": "발표 확인",
+      "title": "GS25 모바일 상품권 3천원권 당첨 발표"
     }
   ]
 }
