@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-27",
-  "updatedLabel": "2026-12-27 기준",
-  "generatedAt": "2026-12-27T11:07:45+09:00",
+  "updated": "2026-12-28",
+  "updatedLabel": "2026-12-28 기준",
+  "generatedAt": "2026-12-28T11:11:35+09:00",
   "counts": {
     "applied": 20,
-    "direct": 23,
+    "direct": 28,
     "hold": 3,
-    "calendar": 37,
+    "calendar": 44,
     "duplicatesRemoved": 1
   },
   "items": [
@@ -745,6 +745,86 @@
       "mins": "1분",
       "url": "https://www.instagram.com/reel/Dg6IN9SRfT5",
       "source": "한푼줍줍"
+    },
+    {
+      "id": "hp_20261228_1",
+      "kind": "direct",
+      "agency": "EBS",
+      "title": "2026 EBS 고객만족도 설문조사",
+      "prize": "네이버페이 포인트 쿠폰 5,000원 (400명)",
+      "deadline": "2026-12-28",
+      "announce": "2027-01-13",
+      "announceText": "발표 1/13",
+      "method": "EBS 로그인 후 온라인 설문",
+      "note": "3~5분 · EBS 이벤트페이지 로그인 후 설문조사 참여 (발표 1/13)",
+      "need": "EBS 로그인",
+      "mins": "3~5분",
+      "url": "https://hanpun.xyz/e/ccaf05de04.html",
+      "source": "한푼줍줍"
+    },
+    {
+      "id": "hp_20261228_2",
+      "kind": "direct",
+      "agency": "노년 자살예방 캠페인",
+      "title": "「내 일상의 따뜻한 연결」 온라인 캠페인 참여 이벤트",
+      "prize": "다이소 5,000원 기프티콘 (300명)",
+      "deadline": "2026-12-28",
+      "announce": "2026-12-29",
+      "announceText": "발표 12/29",
+      "method": "영상 캠페인 참여",
+      "note": "서울시민·노년 유관기관 종사자 대상 · 생명사랑 마음이음TV 구독 + 영상 좋아요 + 구글폼 퀴즈 정답 (발표 12/29)",
+      "need": "유튜브",
+      "mins": "2~3분",
+      "url": "https://hanpun.xyz/e/925079dd15.html",
+      "source": "한푼줍줍"
+    },
+    {
+      "id": "hp_20261228_3",
+      "kind": "direct",
+      "agency": "경기문화재단",
+      "title": "경기문화재단 SNS 만족도 조사 이벤트",
+      "prize": "GS25 모바일 상품권 2천 원권 (300명)",
+      "deadline": "2026-12-28",
+      "announce": "2026-12-31",
+      "announceText": "발표 12/31",
+      "method": "SNS 만족도 조사",
+      "note": "3~5분 · 회원가입 없이 인스타그램 설문 응답 (발표 12/31)",
+      "need": "인스타그램",
+      "mins": "3~5분",
+      "url": "https://hanpun.xyz/e/ffb2a9ee32.html",
+      "source": "한푼줍줍"
+    },
+    {
+      "id": "hp_20261228_4",
+      "kind": "direct",
+      "agency": "국가유산돌봄",
+      "title": "국가유산돌봄 블로그 짝꿍 찾기 퀴즈",
+      "prize": "CU 모바일 상품권 5,000원권 (30명 · 약 7:1)",
+      "deadline": "2026-12-28",
+      "announce": "2026-12-30",
+      "announceText": "발표 12/30",
+      "method": "블로그 퀴즈",
+      "note": "2~3분 · 네이버 블로그에서만 참여(인스타 댓글은 응모 아님) · 이웃 추가 + 게시글 좋아요 + 퀴즈 정답 댓글 (발표 12/30)",
+      "need": "네이버 블로그",
+      "mins": "2~3분",
+      "url": "https://hanpun.xyz/e/2b487fe1a6.html",
+      "source": "한푼줍줍"
+    },
+    {
+      "id": "ft_20261228_5",
+      "kind": "direct",
+      "agency": "진천군",
+      "title": "진천군 SNS 만족도 조사 이벤트",
+      "prize": "신세계·이마트 10만 원(1명)·5만 원(2명)·네이버페이 1만 원(100명)",
+      "deadline": "2026-12-31",
+      "announce": "2027-01-05",
+      "announceText": "발표 1/5",
+      "method": "카톡 채널 친구추가 + 네이버폼 설문",
+      "note": "약 5분 · 진천군 카톡 채널 친구 추가 인증 후 네이버폼 설문 (발표 1/5)",
+      "need": "카카오톡·설문",
+      "mins": "약 5분",
+      "url": "https://freeticket.co.kr/deal/%EC%A7%84%EC%B2%9C%EA%B5%B0-%EC%8B%A0%EC%84%B8%EA%B3%84%EC%9D%B4%EB%A7%88%ED%8A%B8-10%EB%A7%8C-%EC%9B%90-%EC%83%81%ED%92%88%EA%B6%8C-%EB%93%B1-%EA%B2%BD%ED%92%88-202612/",
+      "source": "프리티켓"
     }
   ],
   "calendar": [
@@ -969,6 +1049,48 @@
       "date": "2027-01-13",
       "kind": "발표 확인",
       "title": "GS25 모바일 상품권 3천원권 당첨 발표"
+    },
+    {
+      "id": "r_20261228_c1",
+      "date": "2026-12-28",
+      "kind": "마감",
+      "title": "EBS · 노년 자살예방 캠페인 · 경기문화재단 · 국가유산돌봄 마감"
+    },
+    {
+      "id": "r_20261228_c2",
+      "date": "2026-12-29",
+      "kind": "발표 확인",
+      "title": "노년 자살예방 캠페인 다이소 5,000원 기프티콘 당첨 발표"
+    },
+    {
+      "id": "r_20261228_c3",
+      "date": "2026-12-30",
+      "kind": "발표 확인",
+      "title": "국가유산돌봄 CU 모바일 상품권 당첨 발표"
+    },
+    {
+      "id": "r_20261228_c4",
+      "date": "2026-12-31",
+      "kind": "마감",
+      "title": "진천군 SNS 만족도 조사 마감"
+    },
+    {
+      "id": "r_20261228_c5",
+      "date": "2026-12-31",
+      "kind": "발표 확인",
+      "title": "경기문화재단 GS25 모바일 상품권 당첨 발표"
+    },
+    {
+      "id": "r_20261228_c6",
+      "date": "2027-01-05",
+      "kind": "발표 확인",
+      "title": "진천군 SNS 만족도 조사 당첨 발표"
+    },
+    {
+      "id": "r_20261228_c7",
+      "date": "2027-01-13",
+      "kind": "발표 확인",
+      "title": "EBS 고객만족도 설문조사 당첨 발표"
     }
   ]
 }
