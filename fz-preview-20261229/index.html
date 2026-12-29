@@ -559,8 +559,9 @@
   .pb-calc { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
   .pb-calc .input { flex: 1 1 140px; }
   .pb-calc-modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 8px; }
-  .pb-calc-modes .seg-btn { min-height: 44px; padding: 0 4px; font-size: 12px; border-radius: 12px; background: var(--fill); }
-  .pb-calc-modes .seg-btn.active { background: var(--key); color: var(--on-key); }
+  .pb-seg { appearance: none; border: 0; background: var(--fill); color: var(--quiet); min-height: 44px; padding: 0 4px; border-radius: 12px; font-size: 12px; font-weight: 800; cursor: pointer; transition: transform .12s ease-out, background-color .15s ease-out; }
+  .pb-seg.active { background: var(--key); color: var(--on-key); }
+  .pb-seg:active { transform: scale(.97); }
   .pb-calc-out { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
   .pb-calc-out > div { background: var(--fill); border-radius: 12px; padding: 9px 6px; text-align: center; min-width: 0; }
   .pb-calc-out span { display: block; font-size: 10.5px; color: var(--quiet); font-weight: 700; }
@@ -2241,12 +2242,12 @@ window.initialData = { account: '5947-****', watch: [], pollSeconds: 30 };
     if (!f || !sf) return;
     f.innerHTML = zonePaneHtml('f');
     sf.innerHTML = zonePaneHtml('sf');
-    document.querySelectorAll('.seg-btn').forEach(b => {
+    document.querySelectorAll('.zone-pick .seg-btn').forEach(b => {
       b.classList.toggle('active', zoneView[b.dataset.side] === b.dataset.view);
       b.setAttribute('aria-selected', zoneView[b.dataset.side] === b.dataset.view ? 'true' : 'false');
     });
   }
-  document.querySelectorAll('.seg-btn').forEach(b => {
+  document.querySelectorAll('.zone-pick .seg-btn').forEach(b => {
     b.addEventListener('click', () => {
       zoneView[b.dataset.side] = b.dataset.view;
       try { sessionStorage.setItem('fz_zone_view', JSON.stringify(zoneView)); } catch (e) {}
@@ -2847,8 +2848,8 @@ window.initialData = { account: '5947-****', watch: [], pollSeconds: 30 };
     const modesBox = el('goldCalcModes');
     const mode = GOLD_MODES.find(m => m.id === goldMode) || GOLD_MODES[0];
     if (modesBox) {
-      modesBox.innerHTML = GOLD_MODES.map(m => '<button type="button" class="seg-btn' + (m.id === mode.id ? ' active' : '') + '" data-gm="' + m.id + '">' + m.label + '</button>').join('');
-      modesBox.querySelectorAll('.seg-btn').forEach(b => b.addEventListener('click', () => {
+      modesBox.innerHTML = GOLD_MODES.map(m => '<button type="button" class="pb-seg' + (m.id === mode.id ? ' active' : '') + '" data-gm="' + m.id + '">' + m.label + '</button>').join('');
+      modesBox.querySelectorAll('.pb-seg').forEach(b => b.addEventListener('click', () => {
         goldMode = b.dataset.gm;
         try { sessionStorage.setItem('fz_gold_mode', goldMode); } catch (e) {}
         renderGoldCalc();
