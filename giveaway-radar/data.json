@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-28",
-  "updatedLabel": "2026-12-28 기준",
-  "generatedAt": "2026-12-28T11:11:35+09:00",
+  "updated": "2026-12-29",
+  "updatedLabel": "2026-12-29 기준",
+  "generatedAt": "2026-12-29T11:12:55+09:00",
   "counts": {
     "applied": 20,
-    "direct": 28,
+    "direct": 33,
     "hold": 3,
-    "calendar": 44,
+    "calendar": 48,
     "duplicatesRemoved": 1
   },
   "items": [
@@ -825,6 +825,86 @@
       "mins": "약 5분",
       "url": "https://freeticket.co.kr/deal/%EC%A7%84%EC%B2%9C%EA%B5%B0-%EC%8B%A0%EC%84%B8%EA%B3%84%EC%9D%B4%EB%A7%88%ED%8A%B8-10%EB%A7%8C-%EC%9B%90-%EC%83%81%ED%92%88%EA%B6%8C-%EB%93%B1-%EA%B2%BD%ED%92%88-202612/",
       "source": "프리티켓"
+    },
+    {
+      "id": "ft_20261229_1",
+      "kind": "direct",
+      "agency": "한국환경공단 에어코리아",
+      "title": "한국환경공단 에어코리아 고객 만족도조사 설문 이벤트",
+      "prize": "GS모바일 쿠폰 5천원권 (200명)",
+      "deadline": "2026-12-29",
+      "announce": null,
+      "announceText": "",
+      "method": "고객 만족도조사 설문",
+      "note": "3~5분 · 에어코리아 공식 설문 페이지에서 만족도 문항 응답 후 개인정보 동의·정보 입력 (오늘 마감)",
+      "need": "설문",
+      "mins": "3~5분",
+      "url": "https://freeticket.co.kr/deal/%ED%95%9C%EA%B5%AD%ED%99%98%EA%B2%BD%EA%B3%B5%EB%8B%A8-%EC%97%90%EC%96%B4%EC%BD%94%EB%A6%AC%EC%95%84-gs%EB%AA%A8%EB%B0%94%EC%9D%BC-%EC%83%81%ED%92%88%EA%B6%8C-5000%EC%9B%90-202612/",
+      "source": "프리티켓"
+    },
+    {
+      "id": "ft_20261229_2",
+      "kind": "direct",
+      "agency": "NH농협손해보험",
+      "title": "NH농협손해보험 비회원 퀴즈 빈칸 정답 이벤트",
+      "prize": "골드바 3.75g (1명) · 신세계이마트 10만원권 (10명) 등 총 4,011명",
+      "deadline": "2026-12-29",
+      "announce": "2026-12-30",
+      "announceText": "발표 12/30",
+      "method": "비회원 퀴즈 빈칸 정답 (이름·휴대폰 입력)",
+      "note": "약 3분 · 공식 이벤트 페이지에서 퀴즈 빈칸 정답 선택 후 이름·휴대폰 인증으로 응모 (로그인 없이 가능 · 발표 12/30)",
+      "need": "퀴즈",
+      "mins": "약 3분",
+      "url": "https://freeticket.co.kr/deal/nh%EB%86%8D%ED%98%91%EC%86%90%ED%95%B4%EB%B3%B4%ED%97%98-%EA%B3%A8%EB%93%9C%EB%B0%94-375g-202612/",
+      "source": "프리티켓"
+    },
+    {
+      "id": "ft_20261229_3",
+      "kind": "direct",
+      "agency": "정부24",
+      "title": "정부24 인스타그램 팔로우 이벤트",
+      "prize": "네이버페이 상품권 (200명)",
+      "deadline": "2026-12-30",
+      "announce": null,
+      "announceText": "",
+      "method": "인스타그램 팔로우",
+      "note": "1분 · 정부24 인스타그램 팔로우 후 경품 받을 때까지 팔로우 유지 (당첨자는 인스타 아이디로 확인)",
+      "need": "인스타그램",
+      "mins": "1분",
+      "url": "https://freeticket.co.kr/deal/%EC%A0%95%EB%B6%8024-%EB%84%A4%EC%9D%B4%EB%B2%84%ED%8E%98%EC%9D%B4-%EC%83%81%ED%92%88%EA%B6%8C-202612/",
+      "source": "프리티켓"
+    },
+    {
+      "id": "hp_20261229_4",
+      "kind": "direct",
+      "agency": "사이버진로교육센터",
+      "title": "사이버진로교육센터 새해 소망 댓글 이벤트",
+      "prize": "컴포즈커피 핫 아메리카노 (1,100명)",
+      "deadline": "2026-12-31",
+      "announce": null,
+      "announceText": "",
+      "method": "새해 소망 댓글",
+      "note": "1분 · 새해 소망 댓글 참여",
+      "need": "댓글",
+      "mins": "1분",
+      "url": "https://hanpun.xyz/e/8a0e25155e.html",
+      "source": "한푼줍줍"
+    },
+    {
+      "id": "ft_20261229_5",
+      "kind": "direct",
+      "agency": "세종시 공영자전거 어울링",
+      "title": "세종시 공영자전거 어울링 설문 이벤트",
+      "prize": "투썸플레이스 기프티콘 5,000원권 (300명)",
+      "deadline": "2026-12-31",
+      "announce": null,
+      "announceText": "",
+      "method": "네이버폼 객관식 설문 (거주지 '기타' 선택 가능)",
+      "note": "약 3분 · 네이버폼 객관식 설문 응답 후 연락처 입력 (거주지 '기타' 가능 · 18:00 마감)",
+      "need": "설문",
+      "mins": "약 3분",
+      "url": "https://freeticket.co.kr/deal/%EC%84%B8%EC%A2%85%EC%8B%9C-%EA%B3%B5%EC%98%81%EC%9E%90%EC%A0%84%EA%B1%B0-%EC%96%B4%EC%9A%B8%EB%A7%81-%ED%88%AC%EC%8D%B8%ED%94%8C%EB%A0%88%EC%9D%B4%EC%8A%A4-%EA%B8%B0%ED%94%84%ED%8B%B0%EC%BD%98-5000%EC%9B%90%EA%B6%8C-202612/",
+      "source": "프리티켓"
     }
   ],
   "calendar": [
@@ -1091,6 +1171,30 @@
       "date": "2027-01-13",
       "kind": "발표 확인",
       "title": "EBS 고객만족도 설문조사 당첨 발표"
+    },
+    {
+      "id": "r_20261229_c1",
+      "date": "2026-12-29",
+      "kind": "마감",
+      "title": "한국환경공단 에어코리아 · NH농협손해보험 마감"
+    },
+    {
+      "id": "r_20261229_c2",
+      "date": "2026-12-30",
+      "kind": "마감",
+      "title": "정부24 인스타그램 팔로우 이벤트 마감"
+    },
+    {
+      "id": "r_20261229_c3",
+      "date": "2026-12-30",
+      "kind": "발표 확인",
+      "title": "NH농협손해보험 골드바·신세계이마트 10만원권 등 당첨 발표"
+    },
+    {
+      "id": "r_20261229_c4",
+      "date": "2026-12-31",
+      "kind": "마감",
+      "title": "사이버진로교육센터 새해 소망 댓글 · 세종시 어울링 설문 마감 (18:00)"
     }
   ]
 }
