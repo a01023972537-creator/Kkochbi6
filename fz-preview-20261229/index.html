@@ -1,0 +1,3085 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>꽃비 4대존 스캐너</title>
+<style>
+  :root {
+    --ground: #F6F7F9;
+    --card: #FFFFFF;
+    --fill: #F3F4F6;
+    --text: #111214;
+    --quiet: #6B7078;
+    --faint: #9AA0A8;
+    --key: #000000;
+    --on-key: #FFFFFF;
+    --up: #C92A1E;
+    --down: #1D4ED8;
+    --warn: #9A4B07;
+    --ok: #046C4E;
+    --purple: #6D28D9;
+    --cake1: #166534; --cake1-soft: rgba(22, 101, 52, .11);
+    --cake2: #1D4ED8; --cake2-soft: rgba(29, 78, 216, .10);
+    --cake3: #0E7490; --cake3-soft: rgba(14, 116, 144, .11);
+    --cake4: #9A4B07; --cake4-soft: rgba(154, 75, 7, .11);
+    --cake5: #6D28D9; --cake5-soft: rgba(109, 40, 217, .10);
+    --up-soft: rgba(201, 42, 30, .08);
+    --down-soft: rgba(29, 78, 216, .08);
+    --warn-soft: rgba(154, 75, 7, .09);
+    --ok-soft: rgba(4, 108, 78, .08);
+    --purple-soft: rgba(109, 40, 217, .08);
+    /* 차트·SVG가 쓰는 이름 */
+    --accent: var(--up);
+    --blue: var(--down);
+    --gold: var(--warn);
+    --green: var(--ok);
+    --ink: var(--text);
+    --ink-2: var(--quiet);
+    --ink-3: var(--faint);
+    --line: #E3E5E9;
+    --surface: var(--card);
+    --surface-2: var(--fill);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101114;
+      --card: #1B1D22;
+      --fill: rgb(255 255 255 / .07);
+      --text: #F4F5F7;
+      --quiet: #B6BAC4;
+      --faint: #7E8490;
+      --key: #F4F5F7;
+      --on-key: #111214;
+      --up: #F87171;
+      --down: #60A5FA;
+      --warn: #FBBF24;
+      --ok: #34D399;
+      --purple: #A78BFA;
+      --cake1: #6EE7B7; --cake1-soft: rgba(110, 231, 183, .15);
+      --cake2: #93C5FD; --cake2-soft: rgba(147, 197, 253, .15);
+      --cake3: #67E8F9; --cake3-soft: rgba(103, 232, 249, .14);
+      --cake4: #FCD34D; --cake4-soft: rgba(252, 211, 77, .15);
+      --cake5: #C4B5FD; --cake5-soft: rgba(196, 181, 253, .15);
+      --up-soft: rgba(248, 113, 113, .15);
+      --down-soft: rgba(96, 165, 250, .15);
+      --warn-soft: rgba(251, 191, 36, .15);
+      --ok-soft: rgba(52, 211, 153, .15);
+      --purple-soft: rgba(167, 139, 250, .15);
+      --line: rgba(255, 255, 255, .12);
+    }
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--ground); color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", sans-serif;
+    font-size: 14.5px; line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all; overflow-wrap: anywhere;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: hidden;
+  }
+  button, input, select { font: inherit; color: inherit; }
+  .app { max-width: 980px; margin: 0 auto; padding: calc(14px + env(safe-area-inset-top)) 14px calc(32px + env(safe-area-inset-bottom)); }
+
+  /* 헤더 */
+  .head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+  .title { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -.02em; text-wrap: balance; min-width: 0; }
+  .pill-btn {
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    min-height: 44px; padding: 0 14px; border-radius: 999px;
+    background: var(--fill); color: var(--text); text-decoration: none;
+    font-size: 13px; font-weight: 700; transition: transform .12s ease-out;
+  }
+  .pill-btn:active { transform: scale(.97); }
+
+  /* 메인 탭 (가로 스크롤) */
+  .tabs {
+    position: sticky; top: 8px; z-index: 30;
+    display: flex; gap: 4px;
+    padding: 4px; margin-bottom: 12px;
+    background: var(--card); border-radius: 20px;
+    overflow-x: auto; overflow-y: hidden;
+    -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    appearance: none; border: 0; background: transparent; color: var(--quiet);
+    flex: 1 0 auto; min-width: 62px;
+    min-height: 46px; padding: 0 12px; border-radius: 14px;
+    font-size: 13.5px; font-weight: 800; white-space: nowrap;
+    cursor: pointer; transition: transform .12s ease-out, background-color .15s ease-out;
+  }
+  @media (min-width: 520px) { .tab-btn { font-size: 14px; } }
+  .tab-btn.active { background: var(--key); color: var(--on-key); }
+  .tab-btn:active { transform: scale(.97); }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .card { background: var(--card); border-radius: 20px; padding: 16px; margin-bottom: 10px; min-width: 0; }
+  .card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .card-title { margin: 0; font-size: 15.5px; font-weight: 800; letter-spacing: -.01em; }
+  .caption, .muted { color: var(--quiet); font-size: 12.5px; line-height: 1.5; }
+  .mono { font-variant-numeric: tabular-nums; }
+
+  .pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 4px 9px; border-radius: 999px;
+    background: var(--fill); color: var(--quiet);
+    font-size: 11.5px; font-weight: 700; white-space: nowrap;
+  }
+  .pill.key { background: var(--key); color: var(--on-key); }
+  .pill.up, .pill.red { background: var(--up-soft); color: var(--up); }
+  .pill.down, .pill.blue { background: var(--down-soft); color: var(--down); }
+  .pill.warn, .pill.gold { background: var(--warn-soft); color: var(--warn); }
+  .pill.ok, .pill.green { background: var(--ok-soft); color: var(--ok); }
+  .pill.purple { background: var(--purple-soft); color: var(--purple); }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .chip {
+    appearance: none; border: 0; background: var(--fill); color: var(--quiet);
+    min-height: 44px; padding: 0 13px; border-radius: 999px;
+    font-size: 12.5px; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; transition: transform .12s ease-out;
+  }
+  .chip:active { transform: scale(.97); }
+  .chip.active { background: var(--key); color: var(--on-key); }
+  .chip-label { display: inline-flex; align-items: center; font-size: 11.5px; font-weight: 800; color: var(--faint); padding: 0 2px; }
+  .chip-hint { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-bottom: 8px; font-size: 11.5px; color: var(--quiet); font-weight: 600; }
+
+  /* 내계좌 */
+  .live-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+    background: var(--ok-soft); color: var(--ok);
+  }
+  .live-chip.closed { background: var(--fill); color: var(--quiet); }
+  .live-chip.err { background: var(--up-soft); color: var(--up); }
+  .live-chip .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .live-chip:not(.closed):not(.err) .dot { animation: pulse 1.8s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+
+  .hero { padding: 2px 0 12px; }
+  .hero-label { font-size: 12.5px; color: var(--quiet); font-weight: 600; }
+  .hero-val { font-size: 32px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; margin-top: 3px; }
+  .hero-sub { font-size: 13.5px; font-weight: 700; margin-top: 4px; }
+  .kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  @media (min-width: 520px) { .kpis { grid-template-columns: repeat(4, 1fr); } }
+  .kpi { background: var(--fill); border-radius: 12px; padding: 10px 12px; min-width: 0; }
+  .kpi-k { display: block; font-size: 11.5px; color: var(--quiet); font-weight: 600; }
+  .kpi-v { display: block; font-size: 14.5px; font-weight: 800; margin-top: 2px; }
+  .meta-row { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 10px; font-size: 11.5px; color: var(--faint); }
+  .wide-btn {
+    display: flex; align-items: center; justify-content: center; width: 100%;
+    min-height: 46px; margin-top: 10px; border: 0; border-radius: 14px;
+    background: var(--fill); color: var(--text); text-decoration: none;
+    font-size: 13px; font-weight: 700; cursor: pointer; transition: transform .12s ease-out;
+  }
+  .wide-btn:active { transform: scale(.98); }
+  .acct-warn { background: var(--up-soft); color: var(--up); border-radius: 12px; padding: 10px 12px; font-size: 12.5px; font-weight: 600; margin-top: 9px; }
+  .acct-warn a { color: inherit; }
+
+  .chg-up { color: var(--up); }
+  .chg-dn { color: var(--down); }
+
+  /* 보유 종목 티켓 */
+  .hold-list { display: flex; flex-direction: column; gap: 8px; }
+  .ticket { border-radius: 14px; background: var(--fill); padding: 12px 13px 11px; cursor: pointer; min-width: 0; transition: transform .12s ease-out; }
+  .ticket:active { transform: scale(.985); }
+  .tk-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .tk-top > div:first-child { min-width: 0; }
+  .tk-name { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 14.5px; font-weight: 800; letter-spacing: -.01em; }
+  .tk-code { font-size: 10.5px; color: var(--faint); font-weight: 600; }
+  .tk-sub { font-size: 11.5px; color: var(--quiet); margin-top: 4px; }
+  .tk-right { text-align: right; flex-shrink: 0; }
+  .tk-cur { display: block; font-size: 10px; color: var(--faint); }
+  .tk-price { font-size: 15.5px; font-weight: 800; letter-spacing: -.02em; }
+  .tk-pl { font-size: 11.5px; font-weight: 700; margin-top: 2px; }
+  .lad { margin-top: 13px; }
+  .lad-track { position: relative; height: 2px; border-radius: 1px; background: linear-gradient(90deg, var(--down), var(--line) 46%, var(--line) 54%, var(--up)); }
+  .lad-t { position: absolute; top: -3px; width: 1px; height: 8px; background: var(--line); }
+  .lad-dot { position: absolute; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 3px var(--warn-soft); }
+  .lad-lbls { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; margin-top: 8px; }
+  .lad-lbls > div { min-width: 0; text-align: center; }
+  .lad-lbls > div:first-child { text-align: left; }
+  .lad-lbls > div:last-child { text-align: right; }
+  .lad-lbls b { display: block; font-size: 10px; font-weight: 700; letter-spacing: -.04em; white-space: nowrap; overflow: hidden; }
+  .lad-lbls span { display: block; font-size: 9.5px; color: var(--faint); margin-top: 1px; }
+  .lv-stop b { color: var(--down); }
+  .lv-avg b { color: var(--quiet); }
+  .lv-t b { color: var(--up); }
+  .tk-status { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: 10px; font-size: 11.5px; color: var(--quiet); font-weight: 600; }
+  .tk-news { font-size: 10.5px; color: var(--faint); flex-shrink: 0; }
+
+  /* 관심 종목 */
+  .watch-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  @media (min-width: 620px) { .watch-grid { grid-template-columns: repeat(3, 1fr); } }
+  .watch-cell {
+    appearance: none; border: 0; border-radius: 12px; background: var(--fill);
+    padding: 9px 11px; cursor: pointer; min-width: 0; text-align: left;
+    transition: transform .12s ease-out;
+  }
+  .watch-cell:active { transform: scale(.97); }
+  .watch-nm { font-size: 12.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .watch-line { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; margin-top: 3px; }
+  .watch-pr { font-size: 12.5px; font-weight: 800; }
+  .watch-chg { font-size: 11.5px; font-weight: 800; }
+  .watch-td { margin-top: 4px; }
+  .watch-td .td-badge { font-size: 9.5px; padding: 1px 5px; }
+
+  /* TD 배지 */
+  .td-badge { display: inline-block; font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 999px; color: var(--quiet); white-space: nowrap; letter-spacing: -.02em; }
+  .td-badge.done { background: var(--up); color: #fff; }
+  .td-badge.mid { background: var(--up-soft); color: var(--up); }
+  .td-badge.near { background: var(--warn-soft); color: var(--warn); }
+  .td-badge.run { color: var(--quiet); }
+  .tk-name .td-badge, .zrow-name .td-badge, .stock-name-line .td-badge { font-size: 9.5px; padding: 1px 5px; }
+
+  /* 뉴스 */
+  .news-list { display: flex; flex-direction: column; gap: 6px; }
+  .news-item { display: block; text-decoration: none; color: inherit; padding: 10px 12px; border-radius: 12px; background: var(--fill); }
+  .news-item:active { transform: scale(.985); }
+  .news-title { font-size: 13px; font-weight: 600; line-height: 1.42; }
+  .news-meta { font-size: 11px; color: var(--faint); margin-top: 3px; }
+
+  /* 접힘 섹션 */
+  .more { padding: 0; }
+  .more > summary {
+    list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    min-height: 52px; padding: 0 16px; font-size: 14.5px; font-weight: 800; cursor: pointer; user-select: none;
+  }
+  .more > summary::-webkit-details-marker { display: none; }
+  .more > summary::after { content: "+"; font-size: 18px; font-weight: 600; color: var(--quiet); line-height: 1; }
+  .more[open] > summary::after { content: "–"; }
+  .more-body { padding: 0 16px 16px; }
+
+  /* 매매 순서 체크리스트 */
+  .progress-bar-wrap { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .progress-track { flex: 1; height: 8px; background: var(--fill); border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; width: 0%; background: var(--key); transition: width .2s ease; }
+  .reset-btn { appearance: none; border: 0; background: var(--fill); color: var(--quiet); min-height: 44px; font-size: 12px; font-weight: 700; padding: 0 12px; border-radius: 999px; cursor: pointer; }
+  .step-item { background: var(--fill); border-radius: 14px; padding: 12px 13px; margin-bottom: 8px; }
+  .step-item:last-child { margin-bottom: 0; }
+  .step-item.checked { opacity: .72; }
+  .step-top { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; min-height: 44px; }
+  .step-check { width: 24px; height: 24px; border-radius: 8px; border: 1.5px solid var(--faint); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; font-size: 14px; font-weight: 800; color: var(--on-key); }
+  .step-item.checked .step-check { background: var(--key); border-color: var(--key); }
+  .step-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 3px; }
+  .step-num { font-size: 11px; font-weight: 800; color: var(--quiet); }
+  .step-time { font-size: 11.5px; color: var(--up); font-weight: 700; }
+  .step-name { font-size: 15px; font-weight: 800; margin: 0 0 4px; }
+  .step-desc { font-size: 13px; color: var(--quiet); margin: 0; }
+  .step-bullets { margin: 8px 0 0 34px; padding: 9px 11px; background: var(--card); border-radius: 12px; font-size: 12.5px; color: var(--quiet); }
+  .step-bullets div { margin-bottom: 3px; }
+  .step-bullets div:last-child { margin-bottom: 0; }
+
+  /* 테마 */
+  .theme-block { background: var(--card); border-radius: 20px; padding: 16px; margin-bottom: 10px; }
+  .theme-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+  .theme-title { font-size: 15.5px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+  .theme-rank-num { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 24px; border-radius: 8px; background: var(--key); color: var(--on-key); font-size: 12px; font-weight: 800; }
+  .stock-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 12px; border-radius: 14px; background: var(--fill); margin-bottom: 7px; cursor: pointer; min-width: 0; transition: transform .12s ease-out; }
+  .stock-row:last-child { margin-bottom: 0; }
+  .stock-row:active { transform: scale(.985); }
+  .stock-left { display: flex; align-items: flex-start; gap: 9px; min-width: 0; flex: 1; }
+  .rank-badge { font-size: 10.5px; font-weight: 800; padding: 3px 7px; border-radius: 999px; flex-shrink: 0; margin-top: 1px; background: var(--card); color: var(--quiet); white-space: nowrap; }
+  .rank-badge.r1 { background: var(--key); color: var(--on-key); }
+  .stock-name-line { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .stock-name { font-weight: 800; font-size: 14.5px; }
+  .stock-code { font-size: 10.5px; color: var(--faint); }
+  .stock-supply { font-size: 12.5px; font-weight: 600; margin-top: 3px; }
+  .stock-note { font-size: 12px; color: var(--quiet); margin-top: 2px; }
+  .stock-right { text-align: right; flex-shrink: 0; }
+  .stock-price { font-size: 11.5px; color: var(--quiet); margin-bottom: 1px; }
+  .stock-chg { font-size: 13px; font-weight: 800; }
+  .stock-actions { display: flex; gap: 4px; justify-content: flex-end; margin-top: 5px; }
+  .mini-btn { appearance: none; border: 0; background: var(--card); color: var(--quiet); font-size: 11.5px; font-weight: 700; min-height: 44px; padding: 0 12px; border-radius: 999px; cursor: pointer; }
+  .mini-btn:active { transform: scale(.97); }
+
+  /* 수급 1등주 · TD */
+  .tp-list { display: flex; flex-direction: column; gap: 7px; }
+  .tp-row {
+    appearance: none; border: 0; width: 100%; text-align: left;
+    display: flex; align-items: center; gap: 9px; padding: 10px 12px;
+    border-radius: 14px; background: var(--fill); cursor: pointer; min-width: 0;
+    transition: transform .12s ease-out;
+  }
+  .tp-row:active { transform: scale(.985); }
+  .tp-num { font-size: 12px; font-weight: 800; color: var(--up); flex-shrink: 0; min-width: 18px; text-align: center; }
+  .tp-body { flex: 1; min-width: 0; }
+  .tp-name-line { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  .tp-name { font-weight: 800; font-size: 14px; letter-spacing: -.01em; }
+  .tp-code { font-size: 10.5px; color: var(--faint); }
+  .tp-why { font-size: 11.5px; color: var(--quiet); margin-top: 2px; word-break: keep-all; }
+  .tp-quote { text-align: right; flex-shrink: 0; }
+  .tp-price { font-size: 13.5px; font-weight: 800; letter-spacing: -.02em; }
+  .tp-chg { font-size: 11.5px; font-weight: 800; margin-top: 1px; color: var(--quiet); }
+  .tp-tag { font-size: 10px; padding: 2px 6px; }
+
+  /* 수급 시장 카드 */
+  .mkt { background: var(--fill); border-radius: 14px; padding: 12px 13px; margin-bottom: 8px; }
+  .mkt:last-child { margin-bottom: 0; }
+  .mkt-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .mkt-name { font-size: 14.5px; font-weight: 800; }
+  .mkt-idx { font-size: 18px; font-weight: 800; letter-spacing: -.02em; }
+  .mkt-chg { font-size: 12.5px; font-weight: 800; }
+  .mkt-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 9px; }
+  .stat { min-width: 0; padding: 2px 0; }
+  .stat-k { display: block; font-size: 11px; color: var(--quiet); font-weight: 600; }
+  .stat-v { display: block; font-size: 14px; font-weight: 800; margin-top: 2px; }
+  .mkt-prog { display: flex; flex-wrap: wrap; gap: 2px 10px; margin-top: 8px; font-size: 12px; color: var(--quiet); font-weight: 600; }
+  .mkt-prog b { font-weight: 800; }
+  .flow-note { font-size: 11px; color: var(--faint); margin-top: 7px; }
+
+  /* 수급 5대 체크 등 KV */
+  .kv-list { display: grid; grid-template-columns: 1fr; gap: 6px; margin-top: 10px; }
+  .kv-row { display: flex; flex-direction: column; gap: 2px; padding: 9px 11px; background: var(--fill); border-radius: 12px; }
+  .kv-k { font-size: 11.5px; color: var(--quiet); font-weight: 700; }
+  .kv-v { font-size: 13px; font-weight: 600; word-break: keep-all; }
+
+  .hts-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+  @media (min-width: 620px) { .hts-grid { grid-template-columns: repeat(3, 1fr); } }
+  .hts-box { background: var(--fill); border-radius: 12px; padding: 9px 11px; min-width: 0; }
+  .hts-num { font-size: 13px; font-weight: 800; color: var(--up); }
+  .hts-desc { font-size: 11.5px; color: var(--quiet); margin-top: 2px; }
+
+  /* 4대존: 좌 F존 | 우 SF존 */
+  .zone-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+  .zone-pick-col { background: var(--card); border-radius: 20px; padding: 12px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .zone-pick-name { font-size: 17px; font-weight: 800; letter-spacing: -.01em; }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; background: var(--fill); padding: 3px; border-radius: 999px; }
+  .seg-btn { appearance: none; border: 0; background: transparent; color: var(--quiet); min-height: 44px; border-radius: 999px; font-size: 13px; font-weight: 800; cursor: pointer; transition: transform .12s ease-out, background-color .15s ease-out; }
+  .seg-btn.active { background: var(--key); color: var(--on-key); }
+  .seg-btn:active { transform: scale(.97); }
+  .zone-board { display: grid; grid-template-columns: 1fr; gap: 10px; align-items: start; margin-bottom: 10px; }
+  @media (min-width: 760px) { .zone-board { grid-template-columns: 1fr 1fr; } }
+  .zone-pane { background: var(--card); border-radius: 20px; padding: 16px; min-width: 0; margin-bottom: 0; }
+  .zone-pane-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+  .zone-pane-title { margin: 0; font-size: 15.5px; font-weight: 800; }
+  .zone-diagram { width: 100%; height: auto; background: var(--fill); border-radius: 14px; margin: 10px 0; display: block; }
+  .code-box { background: var(--fill); border-radius: 12px; padding: 10px 12px; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11.5px; line-height: 1.55; white-space: pre-wrap; margin-top: 8px; word-break: break-word; }
+  .zrow {
+    appearance: none; border: 0; width: 100%; text-align: left;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    background: var(--fill); border-radius: 14px; padding: 10px 12px; margin-bottom: 7px;
+    min-height: 56px; cursor: pointer; transition: transform .12s ease-out;
+  }
+  .zrow:last-child { margin-bottom: 0; }
+  .zrow:active { transform: scale(.985); }
+  .zrow-main { min-width: 0; flex: 1; }
+  .zrow-name { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; font-size: 14px; font-weight: 800; }
+  .zrow-code { font-size: 10.5px; color: var(--faint); font-weight: 600; }
+  .zrow-sub { font-size: 11px; color: var(--quiet); margin-top: 3px; }
+  .zrow-right { text-align: right; flex-shrink: 0; }
+  .zrow-price { font-size: 13.5px; font-weight: 800; }
+  .zrow-chg { font-size: 11.5px; font-weight: 800; }
+  .status-tag { display: inline-block; margin-top: 3px; font-size: 10.5px; font-weight: 700; padding: 2px 6px; border-radius: 999px; background: var(--card); color: var(--quiet); white-space: nowrap; }
+  .status-tag.up { background: var(--up-soft); color: var(--up); }
+  .status-tag.mid { background: var(--warn-soft); color: var(--warn); }
+  .status-tag.down { background: var(--down-soft); color: var(--down); }
+  .empty { background: var(--fill); border-radius: 14px; padding: 14px; font-size: 12.5px; color: var(--quiet); text-align: center; }
+
+  /* 종목별 4대존 차트 */
+  .zc-quote { display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; margin: 1px 0 10px; }
+  .zc-name { font-size: 15.5px; font-weight: 800; letter-spacing: -.01em; }
+  .zc-code { font-size: 10.5px; color: var(--faint); }
+  .zc-price { font-size: 21px; font-weight: 800; letter-spacing: -.02em; }
+  .zc-chg { font-size: 12.5px; font-weight: 800; }
+  .zc-status { font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: var(--fill); color: var(--quiet); }
+  .zc-status.up { background: var(--up-soft); color: var(--up); }
+  .zc-status.mid { background: var(--warn-soft); color: var(--warn); }
+  .zc-status.down { background: var(--down-soft); color: var(--down); }
+  .zc-svg { width: 100%; height: auto; display: block; background: var(--fill); border-radius: 14px; }
+  .zc-legend { display: flex; flex-wrap: wrap; gap: 4px 11px; margin-top: 9px; font-size: 10.5px; font-weight: 700; }
+  .zc-legend i { display: inline-block; width: 13px; height: 0; margin-right: 4px; border-top: 2px dashed currentColor; vertical-align: middle; }
+  .zc-legend i.solid { border-top-style: solid; }
+  .zc-kv { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 9px; }
+  .zc-kv > div { background: var(--fill); border-radius: 12px; padding: 8px 10px; min-width: 0; }
+  .zc-kv b { display: block; font-size: 12.5px; font-weight: 800; letter-spacing: -.02em; }
+  .zc-kv span { display: block; font-size: 10.5px; color: var(--quiet); margin-top: 1px; }
+  .zc-note { font-size: 10.5px; color: var(--faint); margin-top: 8px; line-height: 1.5; }
+  @media (min-width: 620px) { .zc-kv { grid-template-columns: repeat(4, 1fr); } }
+
+  /* 폼 */
+  .watch-form { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+  .input { appearance: none; -webkit-appearance: none; border: 0; background: var(--fill); color: var(--text); font-size: 13px; min-height: 44px; padding: 0 12px; border-radius: 12px; min-width: 0; }
+  .input:focus { outline: 2px solid var(--key); outline-offset: -2px; }
+  .input-grow { flex: 1 1 120px; }
+  select.input {
+    padding-right: 30px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%236B7078' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 12px center;
+  }
+  .btn { appearance: none; border: 0; background: var(--key); color: var(--on-key); font-size: 13px; font-weight: 800; min-height: 44px; padding: 0 16px; border-radius: 12px; cursor: pointer; transition: transform .12s ease-out; }
+  .btn:active { transform: scale(.97); }
+
+  /* 🎂 AI 5층 케이크 */
+  .cake-hero .caption b { color: var(--text); }
+  .cake-stack { display: flex; flex-direction: column; align-items: center; gap: 7px; margin-bottom: 10px; }
+  .cake-layer {
+    width: var(--w, 100%); max-width: 100%;
+    background: var(--card); border-radius: 20px; overflow: hidden;
+    transition: width .22s ease;
+  }
+  .cake-layer.open { width: 100%; }
+  .cake-head {
+    appearance: none; border: 0; background: transparent; color: inherit;
+    display: flex; flex-direction: column; align-items: stretch; gap: 6px;
+    width: 100%; min-height: 56px;
+    padding: 10px 14px; text-align: left; cursor: pointer;
+    transition: transform .12s ease-out;
+  }
+  .cake-head:active { transform: scale(.985); }
+  .cake-head-row { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .cake-mine { display: flex; flex-wrap: wrap; gap: 3px 10px; padding-left: 54px; font-size: 11px; color: var(--quiet); line-height: 1.4; }
+  .cake-mine-item { display: inline-flex; align-items: center; gap: 4px; }
+  .cake-mine-item em { font-style: normal; font-weight: 800; font-size: 10px; padding: 1px 6px; border-radius: 999px; white-space: nowrap; }
+  .cake-mine-item em.hold { background: var(--up-soft); color: var(--up); }
+  .cake-mine-item em.watch { background: var(--ok-soft); color: var(--ok); }
+  .cake-mine-item b { font-weight: 700; color: var(--text); }
+  .cake-tier {
+    flex-shrink: 0; min-width: 44px; height: 44px; padding: 0 6px;
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 14px; background: var(--cake-soft); color: var(--cake);
+    font-size: 14px; font-weight: 800; line-height: 1;
+  }
+  .cake-title-wrap { flex: 1; min-width: 0; }
+  .cake-name { display: flex; align-items: baseline; gap: 4px 6px; flex-wrap: wrap; font-size: 15px; font-weight: 800; letter-spacing: -.01em; }
+  .cake-en { font-size: 10.5px; font-weight: 700; color: var(--faint); letter-spacing: .01em; }
+  .cake-sub { display: block; font-size: 11.5px; color: var(--quiet); margin-top: 2px; line-height: 1.4; }
+  .cake-chev {
+    flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--fill); color: var(--quiet);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 700; line-height: 1;
+  }
+  .cake-layer.open .cake-chev { background: var(--cake-soft); color: var(--cake); }
+  .cake-body { display: none; padding: 0 14px 14px; }
+  .cake-layer.open .cake-body { display: block; }
+  .cake-desc { margin: 0 0 9px; font-size: 13px; line-height: 1.55; color: var(--text); }
+  .cake-kw { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 11px; }
+  .cake-kw span {
+    display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px;
+    background: var(--cake-soft); color: var(--cake); font-size: 11px; font-weight: 700; white-space: nowrap;
+  }
+  .cake-cols { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 640px) { .cake-cols { grid-template-columns: 1fr 1fr; } }
+  .cake-col-title { margin: 0 0 6px; font-size: 12px; font-weight: 800; color: var(--quiet); }
+  .cake-col-title .cnt { color: var(--faint); font-weight: 700; margin-left: 3px; }
+  .cake-rows { display: flex; flex-direction: column; gap: 6px; }
+  .cake-row {
+    appearance: none; border: 0; width: 100%; text-align: left;
+    background: var(--fill); color: inherit; border-radius: 12px;
+    padding: 8px 11px 9px; min-height: 48px; min-width: 0;
+  }
+  button.cake-row { cursor: pointer; transition: transform .12s ease-out; }
+  button.cake-row:active { transform: scale(.985); }
+  .cake-row-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+  .cake-stk { font-size: 13.5px; font-weight: 800; letter-spacing: -.01em; }
+  .cake-code { font-size: 10.5px; color: var(--faint); font-weight: 600; }
+  .cake-badge { display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 999px; font-size: 10px; font-weight: 800; white-space: nowrap; }
+  .cake-badge.hold { background: var(--up-soft); color: var(--up); }
+  .cake-badge.watch { background: var(--ok-soft); color: var(--ok); }
+  .cake-q { margin-left: auto; display: inline-flex; align-items: baseline; gap: 4px; font-size: 11.5px; font-weight: 800; white-space: nowrap; }
+  .cake-q b { font-size: 12.5px; }
+  .cake-role { font-size: 11.5px; color: var(--quiet); margin-top: 2px; line-height: 1.4; }
+  .cake-src { font-size: 11px; color: var(--faint); line-height: 1.55; }
+  @media (prefers-reduced-motion: reduce) { .cake-layer { transition: none; } }
+
+  /* 매매법 플레이북 (전상·약상 / 골드존·38스윙 / 상따·돌파·종베 / 핵심 원칙) */
+  .hook {
+    background: var(--key); color: var(--on-key);
+    border-radius: 18px; padding: 14px 16px; margin-bottom: 10px;
+    font-size: 15.5px; font-weight: 800; line-height: 1.45; letter-spacing: -.01em;
+    word-break: keep-all;
+  }
+  .hook small { display: block; font-size: 11px; font-weight: 700; opacity: .68; margin-bottom: 4px; letter-spacing: .02em; }
+  .regime {
+    display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline;
+    background: var(--up-soft); color: var(--up);
+    border-radius: 14px; padding: 11px 13px; margin-bottom: 10px;
+    font-size: 12.5px; font-weight: 800; line-height: 1.45;
+  }
+  .regime span:last-child { font-weight: 600; }
+  .pb-rules { display: flex; flex-direction: column; gap: 6px; }
+  .pb-rule { display: flex; gap: 9px; align-items: flex-start; background: var(--fill); border-radius: 12px; padding: 10px 12px; }
+  .pb-rule .k { flex-shrink: 0; min-width: 52px; font-size: 12px; font-weight: 800; color: var(--up); padding-top: 1px; word-break: keep-all; }
+  .pb-rule .v { font-size: 13px; font-weight: 600; color: var(--text); line-height: 1.5; min-width: 0; }
+  .pb-rule .v em { font-style: normal; font-weight: 800; color: var(--up); }
+  .pb-rule .v b { font-weight: 800; }
+  .pb-check {
+    display: flex; align-items: flex-start; gap: 10px; min-height: 52px;
+    padding: 11px 12px; background: var(--fill); border-radius: 14px; margin-bottom: 7px;
+    cursor: pointer; user-select: none; transition: transform .12s ease-out;
+  }
+  .pb-check:last-child { margin-bottom: 0; }
+  .pb-check:active { transform: scale(.985); }
+  .pb-check .box {
+    width: 24px; height: 24px; border-radius: 8px; border: 1.5px solid var(--faint);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    font-size: 14px; font-weight: 800; color: var(--on-key); margin-top: 1px;
+  }
+  .pb-check.on .box { background: var(--key); border-color: var(--key); }
+  .pb-check.on .t { opacity: .72; }
+  .pb-check .t { font-size: 13.5px; font-weight: 700; line-height: 1.45; min-width: 0; }
+  .pb-check .t small { display: block; font-size: 11.5px; color: var(--quiet); font-weight: 600; margin-top: 2px; }
+  .pb-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .pb-table th, .pb-table td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: center; font-weight: 700; }
+  .pb-table th { color: var(--quiet); font-size: 11.5px; font-weight: 700; }
+  .pb-table tr.now td { background: var(--warn-soft); color: var(--warn); font-weight: 800; }
+  .pb-table tr:last-child td { border-bottom: 0; }
+  .pb-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pb-chip { display: inline-flex; flex-direction: column; gap: 1px; padding: 8px 11px; border-radius: 12px; background: var(--fill); font-size: 12px; font-weight: 600; min-width: 0; flex: 1 1 140px; }
+  .pb-chip b { font-size: 12.5px; font-weight: 800; }
+  .pb-chip.warn { background: var(--up-soft); color: var(--up); }
+  .pb-chip.good { background: var(--ok-soft); color: var(--ok); }
+  .pb-stock {
+    appearance: none; border: 0; width: 100%; text-align: left; color: inherit;
+    background: var(--fill); border-radius: 14px; padding: 11px 12px; margin-bottom: 7px;
+    cursor: pointer; display: block; min-width: 0; transition: transform .12s ease-out;
+  }
+  .pb-stock:last-child { margin-bottom: 0; }
+  .pb-stock:active { transform: scale(.985); }
+  .pb-stock-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .pb-stock-name { font-size: 14px; font-weight: 800; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; min-width: 0; }
+  .pb-stock-name .code { font-size: 10.5px; color: var(--faint); font-weight: 600; }
+  .pb-stock-quote { text-align: right; flex-shrink: 0; }
+  .pb-stock-quote b { display: block; font-size: 14px; font-weight: 800; letter-spacing: -.02em; }
+  .pb-stock-quote span { font-size: 11.5px; font-weight: 800; }
+  .pb-stock-meta { font-size: 11.5px; color: var(--quiet); margin-top: 4px; line-height: 1.55; word-break: keep-all; }
+  .pb-stock-meta b { color: var(--text); font-weight: 800; }
+  .pb-gold-lines { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-top: 8px; }
+  .pb-gold-lines > div { background: var(--card); border-radius: 10px; padding: 6px 4px; text-align: center; min-width: 0; }
+  .pb-gold-lines span { display: block; font-size: 10px; color: var(--quiet); font-weight: 700; }
+  .pb-gold-lines b { display: block; font-size: 12.5px; font-weight: 800; margin-top: 1px; }
+  .pb-stock-foot { margin-top: 7px; display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .pb-calc { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .pb-calc .input { flex: 1 1 140px; }
+  .pb-calc-modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 8px; }
+  .pb-calc-modes .seg-btn { min-height: 44px; padding: 0 4px; font-size: 12px; border-radius: 12px; background: var(--fill); }
+  .pb-calc-out { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
+  .pb-calc-out > div { background: var(--fill); border-radius: 12px; padding: 9px 6px; text-align: center; min-width: 0; }
+  .pb-calc-out span { display: block; font-size: 10.5px; color: var(--quiet); font-weight: 700; }
+  .pb-calc-out b { display: block; font-size: 14px; font-weight: 800; margin-top: 2px; letter-spacing: -.02em; }
+  .pb-calc-out .t b { color: var(--up); }
+  .pb-cycle { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .pb-cycle span { background: var(--fill); border-radius: 999px; padding: 8px 12px; font-size: 12.5px; font-weight: 800; }
+  .pb-cycle span.arr { background: transparent; padding: 0 2px; color: var(--faint); }
+  .pb-sub { margin: 12px 0 6px; font-size: 13px; font-weight: 800; color: var(--quiet); }
+  .pb-sub:first-child { margin-top: 0; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="head">
+    <h1 class="title">꽃비 4대존 스캐너</h1>
+    <a class="pill-btn" href="prompt:스캐너 테마별 1등주·수급 순위를 오늘 장 기준으로 새로고침해 줘">순위 새로고침</a>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="메인 탭">
+    <button class="tab-btn active" data-tab="acct" role="tab">내계좌</button>
+    <button class="tab-btn" data-tab="theme" role="tab">테마</button>
+    <button class="tab-btn" data-tab="supply" role="tab">수급</button>
+    <button class="tab-btn" data-tab="zone" role="tab">4대존</button>
+    <button class="tab-btn" data-tab="cake" role="tab" aria-label="🎂 AI 5층 케이크" title="젠슨 황의 5층 케이크 이론">🎂 5층</button>
+    <button class="tab-btn" data-tab="jeonsang" role="tab">전상·약상</button>
+    <button class="tab-btn" data-tab="gold" role="tab">골드존·38스윙</button>
+    <button class="tab-btn" data-tab="chase" role="tab">상따·돌파·종베</button>
+    <button class="tab-btn" data-tab="rules" role="tab">핵심 원칙</button>
+  </nav>
+
+  <!-- ══════════ 1. 내계좌 ══════════ -->
+  <section id="panel-acct" class="panel active">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">내 계좌</h2>
+        <span class="live-chip" id="liveChip"><span class="dot"></span>불러오는 중</span>
+      </div>
+      <div class="hero">
+        <div class="hero-label">총 평가금액</div>
+        <div class="hero-val" id="acctTotal">—</div>
+        <div class="hero-sub" id="acctPl">키움 계좌 불러오는 중…</div>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><span class="kpi-k">총 매입</span><b class="kpi-v" id="acctBuy">—</b></div>
+        <div class="kpi"><span class="kpi-k">추정예탁자산</span><b class="kpi-v" id="acctAsset">—</b></div>
+        <div class="kpi"><span class="kpi-k">예수금</span><b class="kpi-v" id="acctCash">—</b></div>
+        <div class="kpi"><span class="kpi-k">주문가능</span><b class="kpi-v" id="acctOrderable">—</b></div>
+      </div>
+      <div class="caption" style="margin-top:8px">평가손익은 현재가 − 평단(수수료 전) 계산. 잔고·예수금은 마지막 키움 확인분입니다.</div>
+      <div id="acctWarn"></div>
+      <div class="meta-row">
+        <span id="acctStamp">—</span>
+        <span>키움증권 <b>5947-****</b></span>
+      </div>
+      <a class="wide-btn" href="prompt:F존 스캐너 내 키움 잔고 최신으로 새로고침해 줘">키움 잔고 새로고침 요청</a>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">보유 종목</h2>
+        <span class="pill">탭하면 뉴스</span>
+      </div>
+      <div id="holdList" class="hold-list"><div class="muted">불러오는 중…</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">관심 종목 현재가</h2>
+        <span class="pill ok">네이버 실시간</span>
+      </div>
+      <div id="watchList" class="watch-grid"><div class="muted">불러오는 중…</div></div>
+    </div>
+
+    <div class="card" id="newsCard">
+      <div class="card-head">
+        <h2 class="card-title">종목 뉴스</h2>
+        <span class="pill" id="newsFor">종목을 탭하세요</span>
+      </div>
+      <div id="newsList" class="news-list">
+        <div class="muted">보유·관심 종목을 누르면 최신 뉴스 3~5건이 여기에 나옵니다.</div>
+      </div>
+      <button class="wide-btn" id="newsChartBtn" type="button" style="display:none">이 종목 4대존 차트 보기</button>
+    </div>
+
+    <details class="card more" id="stepsCard">
+      <summary>오늘의 실전 매매 순서 (5단계)</summary>
+      <div class="more-body">
+        <div class="card-head" style="margin-bottom:8px">
+          <span class="caption">순서대로 밟아야 뇌동매매가 안 나옵니다. 기준에 안 맞으면 2단계에서 과감히 쉬세요.</span>
+          <button class="reset-btn" id="resetStepsBtn" type="button">체크 초기화</button>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-track"><div class="progress-fill" id="stepProgress"></div></div>
+          <span class="mono muted" id="stepCount">0 / 5</span>
+        </div>
+        <div id="stepsContainer"></div>
+      </div>
+    </details>
+  </section>
+
+  <!-- ══════════ 2. 테마 ══════════ -->
+  <section id="panel-theme" class="panel">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">테마별 가장 센 1등주 · 수급 순위</h2>
+        <span class="pill ok">수급 2026-12-11 기준 · 가격 실시간</span>
+      </div>
+      <div class="muted">가장 세고 외인·기관 수급이 붙은 테마 순서입니다. 같은 테마 안에서 <b>1등주</b>만 노리고 2·3등은 커플링 확인용으로만 보세요.</div>
+    </div>
+
+    <div class="chips" id="themeFilterPills"></div>
+    <div id="themeRankContainer"></div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">상한가 · 급등 흐름</h2>
+        <span class="pill up" id="limitUpStamp">시세 대기</span>
+      </div>
+      <div class="caption" style="margin-bottom:9px">관심·보유 종목 중 지금 +15% 이상 오른 종목입니다. 없으면 상승률 상위 3종목을 보여드려요.</div>
+      <div id="limitUpList" class="tp-list"><div class="empty">시세를 불러오는 중…</div></div>
+      <a class="wide-btn" href="prompt:오늘 상한가·급등 테마 흐름을 정리해서 알려 줘">오늘 상한가 흐름 피클에게 묻기</a>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">내 테마·종목 순위 직접 추가</h2>
+        <span class="caption">장중 바뀐 1등주 추가</span>
+      </div>
+      <div class="watch-form">
+        <select class="input" id="addThemeSelect">
+          <option value="robot">로봇 · 피지컬AI</option>
+          <option value="defense">방산 · 우주</option>
+          <option value="power">전력기기 · 원전</option>
+          <option value="semi">반도체 소부장</option>
+          <option value="auto">자동차 · 물류</option>
+          <option value="aisw">AI·SW·보안(내종목)</option>
+        </select>
+        <select class="input" id="addRankSelect">
+          <option value="1">1등 대장주</option>
+          <option value="2">2등 후발주</option>
+          <option value="3">3등 참고주</option>
+        </select>
+        <input class="input input-grow" id="addStockName" placeholder="종목명" />
+        <input class="input input-grow" id="addStockSupply" placeholder="수급·메모 (예: 외인 +200억)" />
+        <button class="btn" id="addThemeStockBtn" type="button">추가</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 3. 수급 ══════════ -->
+  <section id="panel-supply" class="panel">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">코스피 · 코스닥 수급</h2>
+        <span class="pill" id="supplyStamp">불러오는 중</span>
+      </div>
+      <div id="supplyBody"><div class="empty">시장 수급을 불러오는 중…</div></div>
+      <div class="flow-note">외인·기관·개인과 프로그램 순매수는 네이버 금융 공개 데이터(장중 누적, 억 원) 기준입니다.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">수급 5대 필수 체크</h2>
+        <span class="pill ok">단타·스윙 공통</span>
+      </div>
+      <div class="kv-list">
+        <div class="kv-row"><span class="kv-k">① 외인·기관 수급</span><span class="kv-v">코스피 1조↑ / 코스닥 3,000억↑ · 양매수·연기금 연속</span></div>
+        <div class="kv-row"><span class="kv-k">② 프로그램 가집계</span><span class="kv-v mono">09:50 · 11:00 · 13:17 · 14:19</span></div>
+        <div class="kv-row"><span class="kv-k">③ 비차익 &amp; 2등주</span><span class="kv-v">비차익 연속 순매수 + 동종 섹터 2등주 동반 유입</span></div>
+        <div class="kv-row"><span class="kv-k">④ 호가 &amp; 체결강도</span><span class="kv-v">체결강도 100↑ · 매도잔량 &gt; 매수잔량 · 3천만↑ 체결</span></div>
+        <div class="kv-row"><span class="kv-k">⑤ VWAP &amp; OBV</span><span class="kv-v">VWAP 60·120 골든크로스 + OBV 상승 다이버전스</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">수급 1등주 · 테마별 1위 종목</h2>
+        <span class="pill ok" id="tpStamp">가격 실시간</span>
+      </div>
+      <div class="muted" style="margin-bottom:9px">5대 체크를 통과한 테마별 1등주만 모았습니다. 현재가·등락률은 자동 갱신되고, 종목을 누르면 뉴스로 이동합니다.</div>
+      <div class="tp-list" id="topPickList">
+        <button class="tp-row" type="button" data-code="000660" data-name="SK하이닉스">
+          <span class="tp-num">1</span>
+          <span class="tp-body">
+            <span class="tp-name-line">
+              <span class="tp-name">SK하이닉스</span>
+              <span class="tp-code">000660</span>
+              <span class="pill down tp-tag">반도체</span>
+            </span>
+            <span class="tp-why" style="display:block">외인·기관·거래대금 1위 — 거래대금 최상위 · 수급 핵심 주도주</span>
+          </span>
+          <span class="tp-quote">
+            <span class="tp-price" style="display:block">—</span>
+            <span class="tp-chg" style="display:block">시세 대기</span>
+          </span>
+        </button>
+        <button class="tp-row" type="button" data-code="053800" data-name="안랩">
+          <span class="tp-num">2</span>
+          <span class="tp-body">
+            <span class="tp-name-line">
+              <span class="tp-name">안랩</span>
+              <span class="tp-code">053800</span>
+              <span class="pill purple tp-tag">보안</span>
+            </span>
+            <span class="tp-why" style="display:block">비차익 &amp; 동반 2등주 1위 — 모니터랩·파수AI·엑스게이트 동반 급등</span>
+          </span>
+          <span class="tp-quote">
+            <span class="tp-price" style="display:block">—</span>
+            <span class="tp-chg" style="display:block">시세 대기</span>
+          </span>
+        </button>
+        <button class="tp-row" type="button" data-code="277810" data-name="레인보우로보틱스">
+          <span class="tp-num">3</span>
+          <span class="tp-body">
+            <span class="tp-name-line">
+              <span class="tp-name">레인보우로보틱스</span>
+              <span class="tp-code">277810</span>
+              <span class="pill up tp-tag">로봇·피지컬AI</span>
+            </span>
+            <span class="tp-why" style="display:block">호가·탄력 1위 — 테마 대장주 · 1차 눌림 확인</span>
+          </span>
+          <span class="tp-quote">
+            <span class="tp-price" style="display:block">—</span>
+            <span class="tp-chg" style="display:block">시세 대기</span>
+          </span>
+        </button>
+        <button class="tp-row" type="button" data-code="067310" data-name="하나마이크론">
+          <span class="tp-num">4</span>
+          <span class="tp-body">
+            <span class="tp-name-line">
+              <span class="tp-name">하나마이크론</span>
+              <span class="tp-code">067310</span>
+              <span class="pill ok tp-tag">반도체 소부장</span>
+            </span>
+            <span class="tp-why" style="display:block">소부장 탄력 1위 — 섹터 내 상승 탄력 1위</span>
+          </span>
+          <span class="tp-quote">
+            <span class="tp-price" style="display:block">—</span>
+            <span class="tp-chg" style="display:block">시세 대기</span>
+          </span>
+        </button>
+        <button class="tp-row" type="button" data-code="083650" data-name="비에이치아이">
+          <span class="tp-num">5</span>
+          <span class="tp-body">
+            <span class="tp-name-line">
+              <span class="tp-name">비에이치아이</span>
+              <span class="tp-code">083650</span>
+              <span class="pill warn tp-tag">전력기기</span>
+            </span>
+            <span class="tp-why" style="display:block">원전·전력 1위 — 섹터 내 상승 탄력 1위</span>
+          </span>
+          <span class="tp-quote">
+            <span class="tp-price" style="display:block">—</span>
+            <span class="tp-chg" style="display:block">시세 대기</span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">영웅문 HTS 빠른 화면번호</h2>
+        <span class="caption">자주 쓰는 핵심 12개</span>
+      </div>
+      <div class="hts-grid">
+        <div class="hts-box"><div class="hts-num">[0150]</div><div class="hts-desc">조건검색식 (4대 존 입력)</div></div>
+        <div class="hts-box"><div class="hts-num">[0156]</div><div class="hts-desc">조건검색 실시간 포착</div></div>
+        <div class="hts-box"><div class="hts-num">[0186]</div><div class="hts-desc">시총 10조 미만 거래대금</div></div>
+        <div class="hts-box"><div class="hts-num">[0193]</div><div class="hts-desc">상승 VI 100억↑ 발동</div></div>
+        <div class="hts-box"><div class="hts-num">[0198]</div><div class="hts-desc">실시간 종목 조회순위</div></div>
+        <div class="hts-box"><div class="hts-num">[0659]</div><div class="hts-desc">특징주·인포스탁·테마록</div></div>
+        <div class="hts-box"><div class="hts-num">[0784]</div><div class="hts-desc">시장 전체 거래대금 체크</div></div>
+        <div class="hts-box"><div class="hts-num">[0600]</div><div class="hts-desc">강세패턴 (10만주·10%↑)</div></div>
+        <div class="hts-box"><div class="hts-num">[0398]</div><div class="hts-desc">주문설정 (현금 100%)</div></div>
+        <div class="hts-box"><div class="hts-num">[1413]</div><div class="hts-desc">순간체결량 포착</div></div>
+        <div class="hts-box"><div class="hts-num">[8282]</div><div class="hts-desc">호가잔량 그래프 주문</div></div>
+        <div class="hts-box"><div class="hts-num">[0110]</div><div class="hts-desc">1분 순매수 · 3천만↑ 색</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 4. 4대존 (F존 | SF존) ══════════ -->
+  <section id="panel-zone" class="panel">
+    <div class="zone-pick" aria-label="F존 SF존 선택">
+      <div class="zone-pick-col">
+        <span class="zone-pick-name">F존</span>
+        <div class="seg" role="tablist" aria-label="F존 보기">
+          <button class="seg-btn active" type="button" data-side="f" data-view="chart" role="tab">차트</button>
+          <button class="seg-btn" type="button" data-side="f" data-view="stock" role="tab">종목</button>
+        </div>
+      </div>
+      <div class="zone-pick-col">
+        <span class="zone-pick-name">SF존</span>
+        <div class="seg" role="tablist" aria-label="SF존 보기">
+          <button class="seg-btn active" type="button" data-side="sf" data-view="chart" role="tab">차트</button>
+          <button class="seg-btn" type="button" data-side="sf" data-view="stock" role="tab">종목</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="zone-board">
+      <div class="zone-pane" id="zonePaneF"></div>
+      <div class="zone-pane" id="zonePaneSF"></div>
+    </div>
+
+    <div class="card" id="zoneChartCard">
+      <div class="card-head">
+        <h2 class="card-title">종목별 4대존 차트</h2>
+        <span class="pill down" id="zcStamp">일봉 불러오는 중</span>
+      </div>
+      <div class="chips" id="zcChips"></div>
+      <div id="zcBody">
+        <div class="muted">차트 불러오는 중…</div>
+      </div>
+    </div>
+
+    <details class="card more" id="zoneExtraCard">
+      <summary>참고 기준 · 골드존 · 38스윙존 · 만쥬 1번 · TD 9</summary>
+      <div class="more-body">
+        <div class="chips" id="zonePills"></div>
+        <div id="zoneDetailCard"></div>
+      </div>
+    </details>
+
+    <details class="card more" id="tdCard">
+      <summary>TD 9 · 바닥 반등 후보 스캔</summary>
+      <div class="more-body">
+        <div class="card-head" style="margin-bottom:8px">
+          <span class="caption">종가가 4봉 전 종가보다 낮은 날 9연속(TD 9) · 0번 대비 −10% 이하일 때 유효</span>
+          <span class="pill warn" id="tdStamp">일봉 계산 중</span>
+        </div>
+        <div class="chips" id="tdFilterPills"></div>
+        <div class="tp-list" id="tdList"><div class="muted">일봉 60개로 TD 카운트 계산 중…</div></div>
+        <div class="caption" style="margin-top:9px">역추세 보조 지표입니다. 우량주·1등주 원칙과 겹칠 때만 참고하세요.</div>
+      </div>
+    </details>
+  </section>
+
+  <!-- ══════════ 5. 🎂 AI 5층 케이크 ══════════ -->
+  <section id="panel-cake" class="panel">
+    <div class="card cake-hero">
+      <div class="card-head">
+        <h2 class="card-title">🎂 젠슨 황의 5층 케이크 이론</h2>
+        <span class="pill purple">SBS Biz · 2026-12-28</span>
+      </div>
+      <p class="caption" style="margin:0">AI 산업은 <b>1층 에너지(전력)</b>가 토대이고 그 위로 <b>칩 → 인프라 → 모델 → 애플리케이션</b>이 쌓인 케이크 구조입니다. 아래층이 병목이면 위층 전체가 흔들리고, 위층 수요가 커지면 다시 아래층으로 돌아옵니다. <b>층을 누르면</b> 설명과 국내·미국 관련주가 펼쳐집니다.</p>
+    </div>
+
+    <div class="cake-stack" id="cakeStack" aria-label="AI 5층 케이크 5층→1층"></div>
+
+    <div class="card cake-foot">
+      <div class="caption" style="margin-bottom:9px">국내 종목은 누르면 뉴스로 이동해요. <b>보유</b>·<b>관심</b> 배지는 지금 계좌·감시 기준입니다.</div>
+      <a class="wide-btn" style="margin-top:0" href="prompt:AI 5층 케이크 이론(1층 에너지~5층 애플리케이션) 관련주 중 오늘 수급과 차트가 좋은 종목을 정리해 줘">케이크 관련주 수급·차트 피클에게 묻기</a>
+      <div class="cake-src" style="margin-top:10px">출처: SBS Biz 2026-12-28 「젠슨 황의 5층 케이크 이론」 (이효석 HS아카데미 대표) · 투자 참고용이며 매매 판단과 책임은 본인에게 있습니다.</div>
+    </div>
+  </section>
+
+  <!-- ══════════ 6. 전상·약상 ══════════ -->
+  <section id="panel-jeonsang" class="panel">
+    <div class="hook"><small>전상 · 약상</small>강한 대장주는 하루 만에 안 죽는다 — 단, 1,000억 미만·삼성증권 창구면 멈칫!</div>
+    <div class="regime" id="regimeJeonsang"><span>🛡️ 박영옥 공포장 ON</span><span>하락·조정장 모드 — 골드존 간격 -4% / -8% / -12% · 추격 매수 주의</span></div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">전상·약상 핵심 규칙</h2>
+        <span class="pill">서희파더 책 p.222~225</span>
+      </div>
+      <div class="pb-rules">
+        <div class="pb-rule"><span class="k">전상</span><span class="v">전일 상한가 종목이 <em>장중 급락</em>할 때, 동시호가(시초가) 대비 <em>-4%</em>에서 추가 매수 → 반등 매도</span></div>
+        <div class="pb-rule"><span class="k">약상</span><span class="v">전일 상한가 종목이 다음 날 <em>보합·갭하락(마이너스권) 출발</em>할 때 공략 — 대장주는 쉽게 죽지 않는다</span></div>
+        <div class="pb-rule"><span class="k">보합 출발</span><span class="v">시초가 1차 → 오르면 <em>+4% 익절</em> / 내리면 <em>-4~-6%</em> 2차</span></div>
+        <div class="pb-rule"><span class="k">하락장</span><span class="v">지금(공포장 ON)처럼 하락장에선 상따 자제, 다음 날 <em>전상매매</em>가 유리</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">전상 전 체크 3가지</h2>
+        <span class="pill" id="jsCheckCount">0 / 3</span>
+      </div>
+      <div id="jsChecks"></div>
+      <div class="caption" style="margin-top:8px">3개 다 체크되기 전엔 전상 진입 보류. 체크는 이 기기에 저장됩니다. (p.204~206)</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">증권사 창구 팁</h2>
+        <span class="pill">p.138~139</span>
+      </div>
+      <div class="pb-chips">
+        <div class="pb-chip good"><b>교보증권</b>강력한 상한가 · 다음 날 시세·전상 모두 좋음</div>
+        <div class="pb-chip good"><b>키움증권</b>세력·큰손 개입 가능성 → 갭상승보다 전상매매 관점 유리</div>
+        <div class="pb-chip"><b>NH·미래에셋·대신·신한</b>큰 영향력 없음(보통)</div>
+        <div class="pb-chip warn"><b>삼성증권 ⚠️</b>조금만 흔들려도 전량 매도 성향 — 같이 던질 준비</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">오늘 후보 — 12/28 상한가·급등 → 12/29 전상/약상</h2>
+        <span class="pill ok" id="jsStamp">조회 중</span>
+      </div>
+      <div class="caption" style="margin-bottom:9px">어제(12/28) 상한가 마감 6종목 + 거래대금 상위 급등주. 오늘 시초가 갭(시초가 vs 전일 종가)과 시초가 대비 저가로 전상/약상을 자동 판정합니다. 탭하면 뉴스.</div>
+      <div class="tp-list" id="jsList"><div class="empty">후보 불러오는 중…</div></div>
+      <div class="caption" style="margin-top:9px" id="jsFoot"></div>
+    </div>
+  </section>
+
+  <!-- ══════════ 7. 골드존·38스윙 ══════════ -->
+  <section id="panel-gold" class="panel">
+    <div class="hook"><small>골드존 · 38스윙</small>+3%에 절반 먼저! 한 종목 30% 넘기지 마세요.</div>
+    <div class="regime" id="regimeGold"><span>🛡️ 박영옥 공포장 ON</span><span>하락·조정장 모드 — 골드존 간격 -4% / -8% / -12% · 추격 매수 주의</span></div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">추세별 골드라인</h2>
+        <span class="pill warn">현재 적용: 하락장</span>
+      </div>
+      <table class="pb-table">
+        <thead><tr><th>추세</th><th>G1</th><th>G2</th><th>G3</th></tr></thead>
+        <tbody>
+          <tr><td>상승장</td><td>-3%</td><td>-5%</td><td>-7%</td></tr>
+          <tr><td>횡보장</td><td>-3%</td><td>-6%</td><td>-9%</td></tr>
+          <tr class="now"><td>하락장 (현재 적용)</td><td>-4%</td><td>-8%</td><td>-12%</td></tr>
+        </tbody>
+      </table>
+      <div class="caption" style="margin-top:8px">조건: 전고점 돌파 + 장대양봉 + 거래대금 + 대장주만 (2·3등주 X) · 진입 전에 눌림(골드존) vs 돌파 관점을 먼저 정하기 (p.246~257)</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">1:1:1 3분할 & 38스윙 규칙</h2>
+        <span class="pill">p.258~268</span>
+      </div>
+      <div class="pb-rules">
+        <div class="pb-rule"><span class="k">비중</span><span class="v">종목당 원금 <em>30% 이하</em> (1회 <em>10%씩 3분할</em>) · 최대 <em>3종목</em></span></div>
+        <div class="pb-rule"><span class="k">기간</span><span class="v">최대 <em>8일</em> 안에 승부 (3~8일 완료)</span></div>
+        <div class="pb-rule"><span class="k">익절</span><span class="v">평단 대비 <em>+3% 절반 익절</em> → <em>+8% 잔량 홀딩</em></span></div>
+        <div class="pb-rule"><span class="k">손절</span><span class="v"><em>3차 분할매수는 악재·대장주 교체 시 손절로 전환</em> (물타기 금지) · 기준봉 시초가 이탈 시 손절</span></div>
+        <div class="pb-rule"><span class="k">재매수</span><span class="v">투매 물량 나온 뒤 <em>종가 기준 회복</em>하면 재매수도 유효</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">골드존 계산기</h2>
+        <span class="pill ok" id="goldCalcModeLabel">하락장 -4/-8/-12</span>
+      </div>
+      <div class="pb-calc">
+        <input class="input" id="goldBaseInput" type="number" inputmode="numeric" placeholder="기준가 (장대양봉 고가·상한가)" aria-label="기준가 입력" />
+      </div>
+      <div class="pb-calc-modes" id="goldCalcModes"></div>
+      <div class="pb-calc-out" id="goldCalcOut"></div>
+      <div class="caption" style="margin-top:8px">+3% / +8%는 1차(G1) 진입 평단 기준입니다.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">오늘 후보 — 전고점 돌파·장대양봉 대장주</h2>
+        <span class="pill ok" id="goldStamp">조회 중</span>
+      </div>
+      <div class="caption" style="margin-bottom:9px">최근 전고점을 돌파했거나 장대양봉(+8%↑)이 나온 거래대금 큰 대장주(보안·로봇·반도체 등). 기준가에서 하락장 <b>G1(-4%) / G2(-8%) / G3(-12%)</b>를 계산해 표시합니다. 탭하면 뉴스.</div>
+      <div class="tp-list" id="goldList"><div class="empty">후보 불러오는 중…</div></div>
+      <details class="more" id="goldRefBox" style="margin-top:8px">
+        <summary style="padding:0 2px;min-height:44px">참고 — 돌파 아님 · 대금 상위 (삼성전자·SK하이닉스·로봇 등)</summary>
+        <div class="tp-list" id="goldRefList" style="margin-top:4px"></div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ══════════ 8. 상따·돌파·종베 ══════════ -->
+  <section id="panel-chase" class="panel">
+    <div class="hook"><small>상따 · 돌파 · 종베</small>2번째 상승 VI는 매도! 3번째 돌파는 물려도 주목, 2등주·홀짝 종베는 패스!</div>
+    <div class="regime" id="regimeChase"><span>🛡️ 박영옥 공포장 ON</span><span>하락·조정장 모드 — 골드존 간격 -4% / -8% / -12% · 추격 매수 주의</span></div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">상따 (상한가 따라잡기)</h2>
+        <span class="pill">p.140~150</span>
+      </div>
+      <div class="pb-rules">
+        <div class="pb-rule"><span class="k">좋은 유형</span><span class="v">오랜 <em>바닥 다진 끼</em> 있는 종목 상 트라이 / <em>단기 급락 후</em> 상 트라이 (거래대금 평소↑ · 2등주 동반 · 전고점 돌파)</span></div>
+        <div class="pb-rule"><span class="k">기대수익</span><span class="v">전고점 <em>+10% 이상</em></span></div>
+        <div class="pb-rule"><span class="k">비중</span><span class="v">초보 <em>10%</em> / 중수 <em>30%</em></span></div>
+        <div class="pb-rule"><span class="k">금지</span><span class="v"><em>호가 얇은 잡주</em> · 일회성 이슈 · 갑자기 튀어나온 듣보잡 테마</span></div>
+        <div class="pb-rule"><span class="k">종베 1픽</span><span class="v">최고의 종가베팅 = <em>상한가 간 대장주</em> (미 증시 영향↓ · 회복력↑)</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">돌파매매</h2>
+        <span class="pill">p.154~159</span>
+      </div>
+      <div class="pb-rules">
+        <div class="pb-rule"><span class="k">핵심</span><span class="v"><em>3번째 돌파 시도</em>는 물려도 참여 (전고점 뚫으려는 심리 집중)</span></div>
+        <div class="pb-rule"><span class="k">실패</span><span class="v">못 뚫으면 <em>쌍봉</em></span></div>
+        <div class="pb-rule"><span class="k">금지</span><span class="v"><em>저점 대비 이미 많이 오른</em> 상태에서의 돌파 금지</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">VI 대응표</h2>
+        <span class="pill warn">p.160~161</span>
+      </div>
+      <table class="pb-table">
+        <thead><tr><th>구분</th><th>1차</th><th>2차</th></tr></thead>
+        <tbody>
+          <tr><td>상승 VI</td><td>자율</td><td><b style="color:var(--up)">매도</b></td></tr>
+          <tr><td>하락 VI</td><td>손절 / 자율</td><td><b>앞두면 반등 분할매수</b><br><span class="caption">대형 악재 시 금지</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">종가베팅 금기 3가지</h2>
+        <span class="pill">14:00 이후 후보 탐색 · p.164~169</span>
+      </div>
+      <div class="pb-rules">
+        <div class="pb-rule"><span class="k">a</span><span class="v"><em>차트만 보고 베팅 금지</em> — 이슈가 먼저</span></div>
+        <div class="pb-rule"><span class="k">b</span><span class="v"><em>2등주 금지</em> — 1등주만</span></div>
+        <div class="pb-rule"><span class="k">c</span><span class="v"><em>홀짝(발표 대기) 금지</em> — 하노이 회담 아난티 · FDA HLB 하한가 사례</span></div>
+      </div>
+      <div class="caption" style="margin-top:8px">기준봉 = 상한가·대량 장대양봉. 종가베팅 후보는 오후 2시 이후에 찾습니다.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">오늘 후보 — 실시간 상승률 상위</h2>
+        <span class="pill ok" id="chaseStamp">조회 중</span>
+      </div>
+      <div class="caption" style="margin-bottom:9px">오늘(12/29) 장중 상승률 상위 (거래대금 50억↑) · 상한가·52주 신고가·관리/주의 배지. 탭하면 뉴스.</div>
+      <div class="tp-list" id="chaseGainers"><div class="empty">후보 불러오는 중…</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">오늘 후보 — 거래대금 상위</h2>
+        <span class="pill">돌파 · 종베 관찰</span>
+      </div>
+      <div class="tp-list" id="chaseValue"><div class="empty">불러오는 중…</div></div>
+    </div>
+  </section>
+
+  <!-- ══════════ 9. 핵심 원칙 (서희파더 책 1~7탄) ══════════ -->
+  <section id="panel-rules" class="panel">
+    <div class="hook"><small>서희파더 책 핵심 (1~7탄)</small>수익 인증 쏟아지고 확신 50% 넘으면 도망, 의심 50% 넘으면 기회!</div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">진짜 F존 정의</h2>
+        <span class="pill">서희파더 책 핵심 (1~7탄) · p.208~213</span>
+      </div>
+      <div class="pb-rules">
+        <div class="pb-rule"><span class="k">비중</span><span class="v"><em>1:1:1 균등 3분할</em> — 초보는 공격형 1:2:6 금지</span></div>
+        <div class="pb-rule"><span class="k">1차</span><span class="v">고점 대비 <em>-4~-6%</em> = 1차 매수</span></div>
+        <div class="pb-rule"><span class="k">진짜 F존</span><span class="v">거기서 다시 <em>-4~-6%</em> 더 내려 지지받는 2차 구간 = 반등 확률 높은 F존</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">실패 분차트 1형 · 2형</h2>
+        <span class="pill warn">p.172~175</span>
+      </div>
+      <div class="pb-rules">
+        <div class="pb-rule"><span class="k">1형</span><span class="v">매수호가에 많이 쌓였는데도 <em>계속 흘러내림</em> — 물량 잡아먹는 패턴 · <b style="color:var(--up)">오늘 LG씨엔에스 사례 주의</b></span></div>
+        <div class="pb-rule"><span class="k">2형</span><span class="v"><em>급등 → 급락 → 종일 횡보</em> — 세력 수익 실현 완료</span></div>
+        <div class="pb-rule"><span class="k">대처</span><span class="v">정해진 라인 <em>칼손절</em> (이슈 살아 있는 고점 대비 -30% 장대음봉은 종가베팅 역발상)</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">눌림 원칙</h2>
+        <span class="pill">p.131~133 · 176~197</span>
+      </div>
+      <div class="pb-rules">
+        <div class="pb-rule"><span class="k">횟수</span><span class="v">장중 눌림은 하루 <em>1~2회만</em> — 3회차부턴 오후장 하락 위험↑</span></div>
+        <div class="pb-rule"><span class="k">익절</span><span class="v">하루 최대 10% 폭 중 <em>3%+@만</em> 내 것 — 매수 체결되면 매도 주문 미리 걸어 두기</span></div>
+        <div class="pb-rule"><span class="k">손절</span><span class="v"><em>박스권 하단 이탈 시 칼손절</em> · 대장주 자리를 빼앗기면 즉시 정리</span></div>
+        <div class="pb-rule"><span class="k">공시</span><span class="v">거래소 <em>조회공시 요구</em> 시 답변 나오기 전 매도·종가베팅 금지</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">심리 · 5개년 계획</h2>
+        <span class="pill">p.87~95</span>
+      </div>
+      <div class="pb-rules">
+        <div class="pb-rule"><span class="k">FOMO</span><span class="v">남들 <em>수익 인증</em> 쏟아짐 + 확신 50% 이상 → <em>멀리하기</em></span></div>
+        <div class="pb-rule"><span class="k">기회</span><span class="v">"너무 많이 오른 거 아냐?" <em>의심·두려움 50% 이상</em> → 매수해도 되는 자리</span></div>
+        <div class="pb-rule"><span class="k">1년차</span><span class="v"><em>10만 원</em>으로 대장주 연습·복기</span></div>
+        <div class="pb-rule"><span class="k">2~3년차</span><span class="v"><em>100만 원</em>으로 비중 베팅·시나리오 완성</span></div>
+        <div class="pb-rule"><span class="k">4~5년차</span><span class="v"><em>오전장 + 대장주만</em>, 베팅 전 <em>최악의 손실 먼저 계산</em></span></div>
+      </div>
+      <div class="caption" style="margin-top:8px">"주식은 마라톤, 급하면 진다!" · 학벌·머리와 무관한 공정한 게임, 처음부터 큰돈 금지</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">원 사이클</h2>
+        <span class="pill">p.176~197</span>
+      </div>
+      <div class="pb-cycle"><span>① 상따 실패</span><span class="arr">→</span><span>② 다음 날 눌림</span><span class="arr">→</span><span>③ 종가베팅</span></div>
+      <div class="caption" style="margin-top:8px">상따를 못 했으면 다음 날 눌림 → 종가베팅으로 이어서 봅니다.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">티슈진 · 수급 핵심</h2>
+        <span class="pill">p.260 · 269~275</span>
+      </div>
+      <div class="pb-rules">
+        <div class="pb-rule"><span class="k">위치</span><span class="v">외인·기관이 팔아도 <em>고점 위치가 아니면</em> 무조건 악재 아님 — <em>위치 + 수급</em> 함께 보기 (티슈진: 공모가 2배 미만)</span></div>
+        <div class="pb-rule"><span class="k">변곡</span><span class="v"><em>프로그램 순매수 증감에 반대 방향 대량 물량</em> = 변곡 신호 (예: -49,332주)</span></div>
+        <div class="pb-rule"><span class="k">프로그램</span><span class="v">시총 큰 종목일수록 영향↑ · 프로그램이 파는데도 주가가 오르면 외인·기관 매수가 더 큰 것</span></div>
+      </div>
+    </div>
+
+    <details class="card more">
+      <summary>추가 치트키 (1~7탄 나머지)</summary>
+      <div class="more-body">
+        <div class="pb-sub">대장주 · 주도주 기준</div>
+        <div class="pb-rules">
+          <div class="pb-rule"><span class="k">기준</span><span class="v">실적보다 <em>지금 시장의 돈과 이슈가 계속 몰리느냐</em> (예: 대왕 고래 때 한국석유)</span></div>
+          <div class="pb-rule"><span class="k">주도주</span><span class="v">먼저 상한가 간 게 아니라 <em>시총 크고 + 거래대금 많고 + 등락 좋은</em> 종목 (p.117~124)</span></div>
+          <div class="pb-rule"><span class="k">2등주</span><span class="v">2등주로 밀려난 종목 매매 금지 — 단 4,000억+ 터진 <em>'1등 같은 2등'</em>만 예외</span></div>
+          <div class="pb-rule"><span class="k">모멘텀</span><span class="v">바닥에서 기는 종목 피하기 · <em>강력한 이슈로 상한가 간 종목</em>만 관심 (어정쩡한 장대양봉은 원위치)</span></div>
+          <div class="pb-rule"><span class="k">테마주</span><span class="v"><em>생성기·성장기</em>에 진입 (고점·소멸기 진입 금지)</span></div>
+        </div>
+        <div class="pb-sub">뉴스보다 호가창 · 박스권 지지</div>
+        <div class="pb-rules">
+          <div class="pb-rule"><span class="k">호가창</span><span class="v">속보가 떠도 <em>큰 매도 물량을 한 번에 먹어 버리는 공방</em>을 확인 (p.108~109)</span></div>
+          <div class="pb-rule"><span class="k">박스권</span><span class="v">장 초반 <em>박스권 하단 수차례 지지</em> → 하단 분할매수 → 당일 전 고점 매도 (p.128~129)</span></div>
+          <div class="pb-rule"><span class="k">갭상승</span><span class="v"><em>+5% 내외 갭상승 출발</em> → 잠깐 밀리면 시가 대비 <em>-4~5%</em> 또는 F존 공략 (p.220)</span></div>
+          <div class="pb-rule"><span class="k">시장</span><span class="v">내 생각보다 <em>시장의 방향이 정답</em> (임상 3상 실패로 원위치 전까지 20배, 신풍제약 p.102)</span></div>
+        </div>
+      </div>
+    </details>
+
+    <div class="card">
+      <a class="wide-btn" style="margin-top:0" href="prompt:서희파더 책 매매법(전상·약상 / 골드존·38스윙 / 상따·돌파·종베) 기준으로 오늘 4대존 스캐너 후보 종목을 다시 정리해 줘">피클에게 오늘 후보 다시 묻기</a>
+      <div class="caption" style="margin-top:8px">출처: 서희파더 책 핵심 (1~7탄) · 투자 참고용이며 매매 판단과 책임은 본인에게 있습니다.</div>
+    </div>
+  </section>
+</div>
+
+
+<script>
+window.__errs = [];
+window.addEventListener('error', function (e) { window.__errs.push('error: ' + (e.message || e.message)); });
+window.addEventListener('unhandledrejection', function (e) { window.__errs.push('rejection: ' + String(e.reason)); });
+window.initialData = { account: '5947-****', watch: [], pollSeconds: 30 };
+(function () {
+  var PB = {"as_of":"2026-12-29T11:48:34+09:00","cached":true,"chase":{"gainers":[{"accum_upper":1,"alert":false,"amt":4921.6,"chg":28.96,"code":"0158J0","high":38600,"manage":false,"market":"코스닥","mcap":5323.0,"name":"제논","new_high":true,"price":38300,"upper":false,"w52high":38600},{"accum_upper":1,"alert":false,"amt":1932.3,"chg":25.95,"code":"480200","high":15200,"manage":false,"market":"코스닥","mcap":2073.0,"name":"인터엑스","new_high":false,"price":14850,"upper":false,"w52high":23200},{"accum_upper":0,"alert":false,"amt":1255.1,"chg":24.77,"code":"178320","high":33900,"manage":false,"market":"코스닥","mcap":21507.0,"name":"서진시스템","new_high":false,"price":33750,"upper":false,"w52high":83300},{"accum_upper":1,"alert":true,"amt":147.9,"chg":20.43,"code":"086040","high":5480,"manage":true,"market":"코스닥","mcap":814.0,"name":"바이오톡스텍","new_high":true,"price":5100,"upper":false,"w52high":5480},{"accum_upper":0,"alert":false,"amt":193.8,"chg":19.29,"code":"493410","high":6520,"manage":false,"market":"코스닥","mcap":2920.0,"name":"넥스아이","new_high":false,"price":6370,"upper":false,"w52high":7900},{"accum_upper":2,"alert":false,"amt":183.3,"chg":18.18,"code":"354320","high":66900,"manage":false,"market":"코스닥","mcap":4237.0,"name":"알멕","new_high":false,"price":66300,"upper":false,"w52high":104000},{"accum_upper":4,"alert":false,"amt":639.3,"chg":18.16,"code":"347700","high":30350,"manage":false,"market":"코스닥","mcap":15594.0,"name":"스피어","new_high":false,"price":30250,"upper":false,"w52high":57300},{"accum_upper":2,"alert":false,"amt":425.3,"chg":17.24,"code":"486990","high":23900,"manage":false,"market":"코스닥","mcap":4910.0,"name":"노타","new_high":false,"price":22850,"upper":false,"w52high":59900},{"accum_upper":1,"alert":false,"amt":72.0,"chg":15.98,"code":"179880","high":10605,"manage":false,"market":"코스닥","mcap":1308.0,"name":"멜콘","new_high":false,"price":10380,"upper":false,"w52high":28800},{"accum_upper":0,"alert":false,"amt":167.9,"chg":14.67,"code":"295310","high":86000,"manage":false,"market":"코스닥","mcap":11105.0,"name":"에이치브이엠","new_high":false,"price":86000,"upper":false,"w52high":144000},{"accum_upper":4,"alert":false,"amt":191.9,"chg":14.19,"code":"322000","high":98700,"manage":false,"market":"코스피","mcap":10998.0,"name":"HD현대에너지솔루션","new_high":false,"price":98200,"upper":false,"w52high":256000},{"accum_upper":0,"alert":false,"amt":339.4,"chg":13.58,"code":"488280","high":19000,"manage":false,"market":"코스닥","mcap":1859.0,"name":"에스투더블유","new_high":false,"price":17150,"upper":false,"w52high":32050}],"value":[{"alert":false,"amt":13314.8,"chg":1.12,"code":"005930","high":181800,"manage":false,"market":"코스피","mcap":10564225.0,"name":"삼성전자","new_high":false,"price":180700,"upper":false,"w52high":374500},{"alert":false,"amt":13211.8,"chg":3.53,"code":"000660","high":1183000,"manage":false,"market":"코스피","mcap":8297821.0,"name":"SK하이닉스","new_high":false,"price":1174000,"upper":false,"w52high":2987000},{"alert":false,"amt":5487.6,"chg":6.08,"code":"0091L0","high":125600,"manage":false,"market":"코스닥","mcap":11828.0,"name":"엔키화이트햇","new_high":true,"price":111600,"upper":false,"w52high":125600},{"alert":false,"amt":4921.6,"chg":28.96,"code":"0158J0","high":38600,"manage":false,"market":"코스닥","mcap":5323.0,"name":"제논","new_high":true,"price":38300,"upper":false,"w52high":38600},{"alert":false,"amt":4599.4,"chg":-1.76,"code":"005935","high":152800,"manage":false,"market":"코스피","mcap":1206766.0,"name":"삼성전자우","new_high":false,"price":150400,"upper":false,"w52high":243500},{"alert":true,"amt":3261.6,"chg":-1.59,"code":"053800","high":443500,"manage":false,"market":"코스닥","mcap":44895.0,"name":"안랩","new_high":true,"price":403500,"upper":false,"w52high":443500},{"alert":false,"amt":2000.4,"chg":8.8,"code":"006400","high":458500,"manage":false,"market":"코스피","mcap":353438.0,"name":"삼성SDI","new_high":false,"price":457500,"upper":false,"w52high":723000},{"alert":false,"amt":1976.7,"chg":0.11,"code":"009150","high":939000,"manage":false,"market":"코스피","mcap":685688.0,"name":"삼성전기","new_high":false,"price":918000,"upper":false,"w52high":2417000},{"alert":false,"amt":1932.3,"chg":25.95,"code":"480200","high":15200,"manage":false,"market":"코스닥","mcap":2073.0,"name":"인터엑스","new_high":false,"price":14850,"upper":false,"w52high":23200},{"alert":false,"amt":1930.1,"chg":11.32,"code":"060720","high":21550,"manage":false,"market":"코스닥","mcap":4937.0,"name":"KH바텍","new_high":true,"price":20850,"upper":false,"w52high":21550}]},"gold":[{"amt":5488.5,"base":125600,"base_date":"20261229","base_kind":"전고점 돌파 고가","breakout":true,"chg":6.18,"code":"0091L0","g1":120500,"g2":115500,"g3":110500,"high":125600,"long_chg":13.2,"low":106100,"mcap":11838.0,"name":"엔키화이트햇","price":111700,"prior_high":111600,"qualify":true,"state":"G2~G3 · 2차 골드존","state_tone":"mid","t3":124000,"t8":130000,"theme":"보안"},{"amt":4933.9,"base":38600,"base_date":"20261229","base_kind":"장대양봉 고가","breakout":true,"chg":28.28,"code":"0158J0","g1":37050,"g2":35500,"g3":33950,"high":38600,"long_chg":28.3,"low":33400,"mcap":5295.0,"name":"제논","price":38100,"prior_high":29700,"qualify":true,"state":"G1 위 · 눌림 대기","state_tone":"mid","t3":38150,"t8":40000,"theme":"보안·양자"},{"amt":3263.1,"base":443500,"base_date":"20261229","base_kind":"전고점 돌파 고가","breakout":true,"chg":-1.71,"code":"053800","g1":426000,"g2":408000,"g3":390500,"high":443500,"long_chg":14.5,"low":395000,"mcap":44840.0,"name":"안랩","price":403000,"prior_high":415000,"qualify":true,"state":"G2~G3 · 2차 골드존","state_tone":"mid","t3":439000,"t8":460000,"theme":"보안"},{"amt":2000.9,"base":458500,"base_date":"20261229","base_kind":"장대양봉 고가","breakout":false,"chg":8.8,"code":"006400","g1":440000,"g2":422000,"g3":403500,"high":458500,"long_chg":8.8,"low":428000,"mcap":353438.0,"name":"삼성SDI","price":457500,"prior_high":600000,"qualify":true,"state":"G1 위 · 눌림 대기","state_tone":"mid","t3":453000,"t8":475000,"theme":"2차전지"},{"amt":1938.2,"base":15200,"base_date":"20261229","base_kind":"장대양봉 고가","breakout":false,"chg":25.78,"code":"480200","g1":14590,"g2":13980,"g3":13380,"high":15200,"long_chg":25.6,"low":11790,"mcap":2070.0,"name":"인터엑스","price":14830,"prior_high":23200,"qualify":true,"state":"G1 위 · 눌림 대기","state_tone":"mid","t3":15030,"t8":15760,"theme":"보안"},{"amt":1933.4,"base":21550,"base_date":"20261229","base_kind":"장대양봉 고가","breakout":true,"chg":10.78,"code":"060720","g1":20700,"g2":19830,"g3":18960,"high":21550,"long_chg":10.8,"low":18260,"mcap":4913.0,"name":"KH바텍","price":20750,"prior_high":19860,"qualify":true,"state":"G1 위 · 눌림 대기","state_tone":"mid","t3":21300,"t8":22350,"theme":"부품"},{"amt":1256.9,"base":33900,"base_date":"20261229","base_kind":"장대양봉 고가","breakout":false,"chg":24.77,"code":"178320","g1":32550,"g2":31200,"g3":29850,"high":33900,"long_chg":24.8,"low":28500,"mcap":21507.0,"name":"서진시스템","price":33750,"prior_high":43200,"qualify":true,"state":"G1 위 · 눌림 대기","state_tone":"mid","t3":33550,"t8":35150,"theme":"통신장비"},{"amt":674.6,"base":25450,"base_date":"20261229","base_kind":"장대양봉 고가","breakout":false,"chg":11.67,"code":"009830","g1":24450,"g2":23400,"g3":22400,"high":25450,"long_chg":11.6,"low":22600,"mcap":57010.0,"name":"한화솔루션","price":25350,"prior_high":37500,"qualify":true,"state":"G1 위 · 눌림 대기","state_tone":"mid","t3":25200,"t8":26400,"theme":"태양광"},{"amt":642.1,"base":30350,"base_date":"20261229","base_kind":"장대양봉 고가","breakout":true,"chg":18.16,"code":"347700","g1":29150,"g2":27900,"g3":26700,"high":30350,"long_chg":17.6,"low":25500,"mcap":15594.0,"name":"스피어","price":30250,"prior_high":28950,"qualify":true,"state":"G1 위 · 눌림 대기","state_tone":"mid","t3":30000,"t8":31500,"theme":"소재"},{"amt":470.6,"base":78400,"base_date":"20261229","base_kind":"장대양봉 고가","breakout":false,"chg":10.98,"code":"272210","g1":75300,"g2":72100,"g3":69000,"high":78400,"long_chg":11.0,"low":70200,"mcap":146979.0,"name":"한화시스템","price":77800,"prior_high":89600,"qualify":true,"state":"G1 위 · 눌림 대기","state_tone":"mid","t3":77600,"t8":81300,"theme":"방산"},{"amt":425.5,"base":23900,"base_date":"20261229","base_kind":"장대양봉 고가","breakout":true,"chg":17.24,"code":"486990","g1":22950,"g2":22000,"g3":21050,"high":23900,"long_chg":17.2,"low":20350,"mcap":4910.0,"name":"노타","price":22850,"prior_high":21350,"qualify":true,"state":"G1~G2 · 1차 골드존","state_tone":"mid","t3":23650,"t8":24800,"theme":"AI"},{"amt":13318.1,"base":181800,"base_date":"20261229","base_kind":"오늘 고가(돌파 아님)","breakout":false,"chg":1.12,"code":"005930","g1":174500,"g2":167500,"g3":160000,"high":181800,"long_chg":null,"low":178300,"mcap":10564225.0,"name":"삼성전자","price":180700,"prior_high":279500,"qualify":false,"state":"G1 위 · 눌림 대기","state_tone":"mid","t3":179500,"t8":188500,"theme":"반도체"},{"amt":13219.1,"base":1183000,"base_date":"20261229","base_kind":"오늘 고가(돌파 아님)","breakout":false,"chg":3.53,"code":"000660","g1":1136000,"g2":1088000,"g3":1041000,"high":1183000,"long_chg":null,"low":1154000,"mcap":8297821.0,"name":"SK하이닉스","price":1174000,"prior_high":1855000,"qualify":false,"state":"G1 위 · 눌림 대기","state_tone":"mid","t3":1170000,"t8":1227000,"theme":"반도체"},{"amt":236.2,"base":287000,"base_date":"20261229","base_kind":"오늘 고가(돌파 아님)","breakout":false,"chg":-0.35,"code":"108490","g1":275500,"g2":264000,"g3":252500,"high":287000,"long_chg":null,"low":278500,"mcap":41886.0,"name":"로보티즈","price":285500,"prior_high":324000,"qualify":false,"state":"G1 위 · 눌림 대기","state_tone":"mid","t3":284000,"t8":297500,"theme":"로봇"},{"amt":226.1,"base":550000,"base_date":"20261229","base_kind":"오늘 고가(돌파 아님)","breakout":false,"chg":-0.74,"code":"277810","g1":528000,"g2":506000,"g3":484000,"high":550000,"long_chg":null,"low":535000,"mcap":103789.0,"name":"레인보우로보틱스","price":535000,"prior_high":618000,"qualify":false,"state":"G1 위 · 눌림 대기","state_tone":"mid","t3":544000,"t8":570000,"theme":"로봇"}],"jeonsang":[{"amt":1501,"amt_ok":false,"amt_today":481.2,"chg":7.3,"code":"229640","gap":9.67,"high":61000,"low":56200,"low_drop":-6.49,"name":"LS에코에너지","note":"급등 +21.78% · 거래대금 상위","open":60100,"prev":54800,"prev_amt":1501,"prev_chg":21.78,"price":58800,"status":"전상 · 시초 대비 -4%↓ 터치","status_key":"jeonsang","status_tone":"up","theme":"희토류·전선"},{"amt":86,"amt_ok":false,"amt_today":147.9,"chg":19.95,"code":"086040","gap":2.48,"high":5480,"low":4070,"low_drop":-6.22,"name":"바이오톡스텍","note":"3분기 흑자전환·수주잔고","open":4340,"prev":4235,"prev_amt":86,"prev_chg":29.91,"price":5080,"status":"전상 · 시초 대비 -4%↓ 터치","status_key":"jeonsang","status_tone":"up","theme":"바이오 CRO"},{"amt":18,"amt_ok":false,"amt_today":119.5,"chg":13.73,"code":"047400","gap":18.92,"high":5780,"low":4880,"low_drop":-11.27,"name":"유니온머티리얼","note":"페라이트 마그네트","open":5500,"prev":4625,"prev_amt":18,"prev_chg":29.92,"price":5260,"status":"전상 · 시초 대비 -4%↓ 터치","status_key":"jeonsang","status_tone":"up","theme":"희토류 대체"},{"amt":5020,"amt_ok":true,"amt_today":3263.1,"chg":-1.71,"code":"053800","gap":-0.49,"high":443500,"low":395000,"low_drop":-3.19,"name":"안랩","note":"급등 +14.53% · 52주 신고가","open":408000,"prev":410000,"prev_amt":5020,"prev_chg":14.53,"price":403000,"status":"약상 · 보합/갭하락 출발","status_key":"yaksang","status_tone":"down","theme":"보안"},{"amt":16,"amt_ok":false,"amt_today":16.3,"chg":-9.31,"code":"223310","gap":-4.38,"high":2905,"low":2370,"low_drop":-9.54,"name":"한국첨단솔루션","note":"양자내성 암호 메일 ZZMail","open":2620,"prev":2740,"prev_amt":16,"prev_chg":29.86,"price":2485,"status":"약상 · 보합/갭하락 출발","status_key":"yaksang","status_tone":"down","theme":"양자암호"},{"amt":2365,"amt_ok":true,"amt_today":4933.8,"chg":28.28,"code":"0158J0","gap":15.15,"high":38600,"low":33400,"low_drop":-2.34,"name":"제논","note":"키페어 AI 보안 MOU · 상장 초기","open":34200,"prev":29700,"prev_amt":2365,"prev_chg":29.98,"price":38100,"status":"갭상 출발 · 전상 대기","status_key":"wait","status_tone":"mid","theme":"보안·양자암호"},{"amt":119,"amt_ok":false,"amt_today":197.4,"chg":29.83,"code":"950200","gap":8.99,"high":6790,"low":5480,"low_drop":-3.86,"name":"소마젠","note":"모더나 맞춤형 암백신 기대","open":5700,"prev":5230,"prev_amt":119,"prev_chg":29.78,"price":6790,"status":"갭상 출발 · 전상 대기","status_key":"wait","status_tone":"mid","theme":"유전체"},{"amt":4,"amt_ok":false,"amt_today":31.8,"chg":29.84,"code":"290560","gap":15.81,"high":2915,"low":2530,"low_drop":-2.69,"name":"파라택시스이더리움","note":"실적 개선 전망","open":2600,"prev":2245,"prev_amt":4,"prev_chg":29.92,"price":2915,"status":"갭상 출발 · 전상 대기","status_key":"wait","status_tone":"mid","theme":"보안 SW"}],"market":"open","ok":true,"prev_day":"2026-12-28","regime":{"desc":"하락·조정장 모드 — 골드존 간격 -4% / -8% / -12% · 추격 매수 주의","label":"박영옥 공포장 ON","mode":"fear"},"source":"네이버 금융 공개 시세(주식) · 다음 금융 일봉"};
+  var realFetch = window.fetch ? window.fetch.bind(window) : null;
+  window.fetch = function (url, opts) {
+    var u = String(url);
+    if (u.indexOf('api/playbook') >= 0) {
+      return Promise.resolve(new Response(JSON.stringify(PB), { status: 200, headers: { 'Content-Type': 'application/json' } }));
+    }
+    if (u.indexOf('api/') >= 0) {
+      return Promise.resolve(new Response(JSON.stringify({ ok: false, reason: 'offline' }), { status: 200, headers: { 'Content-Type': 'application/json' } }));
+    }
+    return realFetch ? realFetch(url, opts) : Promise.reject(new Error('offline'));
+  };
+})();
+</script>
+<script>
+(function () {
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, s => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[s]));
+  }
+  function el(id) { return document.getElementById(id); }
+  function num0(v) { return (v === null || v === undefined || isNaN(v)) ? '—' : Math.round(v).toLocaleString('ko-KR'); }
+  function won0(v) { return (v === null || v === undefined || isNaN(v)) ? '—' : Math.round(v).toLocaleString('ko-KR') + '원'; }
+  function pct0(v) { return (v === null || v === undefined || isNaN(v)) ? '—' : ((v > 0 ? '+' : '') + Number(v).toFixed(2) + '%'); }
+  function toneOf(v) { return v > 0 ? 'chg-up' : (v < 0 ? 'chg-dn' : ''); }
+  function hhmm(iso) {
+    if (!iso) return '';
+    const s = String(iso).replace('T', ' ');
+    const m = s.match(/^(\d{4})-(\d{2})-(\d{2}) (\d{2}:\d{2})/);
+    return m ? m[2] + '-' + m[3] + ' ' + m[4] : s.slice(0, 16);
+  }
+  function hhmmss(t) {
+    const s = String(t || '');
+    return s.length >= 4 ? s.slice(0, 2) + ':' + s.slice(2, 4) : s;
+  }
+  function agoText(iso) {
+    if (!iso) return '';
+    const t = Date.parse(iso);
+    if (!t) return '';
+    const mins = Math.max(0, Date.now() - t) / 60000;
+    if (mins < 60) return Math.max(1, Math.round(mins)) + '분 전';
+    if (mins < 1440) return Math.round(mins / 60) + '시간 전';
+    return Math.round(mins / 1440) + '일 전';
+  }
+
+  // ── 1. 탭 전환 (내계좌 · 테마 · 수급 · 4대존) ──
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const panels = document.querySelectorAll('.panel');
+  const TAB_MAP = { acct: 'acct', order: 'acct', theme: 'theme', themes: 'theme', supply: 'supply', zone: 'zone', zones: 'zone', td: 'zone', cake: 'cake', cakes: 'cake', ai: 'cake', jeonsang: 'jeonsang', js: 'jeonsang', gold: 'gold', goldzone: 'gold', chase: 'chase', chaseup: 'chase', rules: 'rules', rule: 'rules', principles: 'rules' };
+
+  function activateTab(id, initial) {
+    tabBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === id));
+    panels.forEach(p => p.classList.toggle('active', p.id === 'panel-' + id));
+    try { sessionStorage.setItem('fz_active_tab', id); } catch (e) {}
+    if (!initial) {
+      const act = Array.prototype.find.call(tabBtns, b => b.dataset.tab === id);
+      if (act && act.scrollIntoView) { try { act.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (e) {} }
+    }
+    if (initial) return;
+    if (id === 'acct') refreshAccount(true);
+    if (id === 'theme') { renderThemeRanks(); renderLimitUps(); refreshAccount(true); }
+    if (id === 'supply') { renderTopPicks(); refreshAccount(true); refreshSupply(false); }
+    if (id === 'zone') { refreshAccount(true); refreshZoneScan(false); maybeRefreshChart(); }
+    if (id === 'cake') { refreshAccount(true); renderCakeQuotes(); }
+    if (id === 'jeonsang' || id === 'gold' || id === 'chase') refreshPlaybook(false);
+  }
+  tabBtns.forEach(b => b.addEventListener('click', () => activateTab(b.dataset.tab)));
+
+  // ── 1-1. 내 계좌 실시간(키움 REST) + 종목 뉴스 ──
+  const ACCT = {
+    account: (window.initialData && window.initialData.account) || '5947-****',
+    watch: (window.initialData && window.initialData.watch) || [],
+    pollSeconds: (window.initialData && window.initialData.pollSeconds) || 25
+  };
+  const QUOTES = {};
+  let acctBusy = false;
+  let acctTimer = null;
+  let acctOk = false;
+  let newsSeq = 0;
+  let newsCode = null;
+  let newsName = null;
+  let LAST_PORT = null;
+
+  function setChip(kind, market) {
+    const chip = el('liveChip');
+    if (!chip) return;
+    if (kind === 'ok') {
+      chip.className = 'live-chip' + (market === 'open' ? '' : ' closed');
+      chip.innerHTML = '<span class="dot"></span>' + (market === 'open' ? '실시간 장중' : '장 마감 · 최종가');
+    } else if (kind === 'err') {
+      chip.className = 'live-chip err';
+      chip.innerHTML = '<span class="dot"></span>연결 안 됨';
+    } else {
+      chip.className = 'live-chip closed';
+      chip.innerHTML = '<span class="dot"></span>불러오는 중';
+    }
+  }
+
+  const PROBLEM = {
+    no_secret: '키움 API 키가 미니앱 백엔드에 전달되지 않았어요. 키 값은 파일에 저장하지 않았습니다.',
+    token: '키움 접근토큰 발급이 거절됐어요. 앱키 승인 상태와 공인 IP 등록을 확인해야 합니다.',
+    network: '키움 서버와 통신이 안 됐어요. 잠시 뒤 다시 시도합니다.',
+    offline: '백엔드에 연결하지 못했어요. 앱을 다시 열어 주세요.',
+    api: '키움 조회가 거절됐어요.'
+  };
+  function problemText(d) {
+    const base = PROBLEM[(d && d.reason) || 'api'] || PROBLEM.api;
+    return base + (d && d.message ? ' (' + d.message + ')' : '');
+  }
+
+  // ── 보유종목 티켓: -2% 손절 / 평단 / +3% · +6% · +9% 사다리 ──
+  const RULE_STOP = -2;
+  const RULE_TARGETS = [3, 6, 9];
+  function tickSize(price) {
+    const p = Math.abs(Math.round(price || 0));
+    if (p < 2000) return 1;
+    if (p < 5000) return 5;
+    if (p < 20000) return 10;
+    if (p < 50000) return 50;
+    if (p < 100000) return 100;
+    if (p < 500000) return 500;
+    return 1000;
+  }
+  function levelPrice(avg, pct) {
+    const a = Number(avg) || 0;
+    if (!a) return null;
+    const raw = a * (1 + pct / 100);
+    const step = tickSize(raw);
+    return Math.round(Math.round(raw / step) * step);
+  }
+  function holdLevels(h) {
+    const given = h.levels || {};
+    if (given.stop && given.t3) return { stop: given.stop, t1: given.t1, t2: given.t2, t3: given.t3 };
+    return {
+      stop: levelPrice(h.avg, RULE_STOP),
+      t1: levelPrice(h.avg, RULE_TARGETS[0]),
+      t2: levelPrice(h.avg, RULE_TARGETS[1]),
+      t3: levelPrice(h.avg, RULE_TARGETS[2])
+    };
+  }
+  function holdStage(h, L) {
+    if (typeof h.stage === 'number' && !isNaN(h.stage)) return h.stage;
+    const p = Number(h.price) || 0;
+    if (!p || !L || !L.stop) return 0;
+    if (L.t3 && p >= L.t3) return 3;
+    if (p <= L.stop) return -1;
+    if (L.t2 && p >= L.t2) return 2;
+    if (L.t1 && p >= L.t1) return 1;
+    return 0;
+  }
+  function gapPct(level, price) {
+    const p = Number(price) || 0;
+    if (!p || !level) return null;
+    return (level - p) / p * 100;
+  }
+  function ladderHtml(h, L) {
+    if (!L || !L.stop || !L.t3) return '';
+    let pos = 50;
+    if (h.price && L.t3 > L.stop) pos = (h.price - L.stop) / (L.t3 - L.stop) * 100;
+    pos = Math.max(2, Math.min(98, pos));
+    function cell(cls, price, label) {
+      return '<div class="' + cls + '"><b>' + num0(price) + '</b><span>' + label + '</span></div>';
+    }
+    return '<div class="lad">' +
+      '<div class="lad-track">' +
+        '<i class="lad-t" style="left:25%"></i>' +
+        '<i class="lad-t" style="left:50%"></i>' +
+        '<i class="lad-t" style="left:75%"></i>' +
+        '<i class="lad-dot" style="left:' + pos.toFixed(1) + '%"></i>' +
+      '</div>' +
+      '<div class="lad-lbls">' +
+        cell('lv-stop', L.stop, '-2% 손절') +
+        cell('lv-avg', h.avg, '평단') +
+        cell('lv-t', L.t1, '+3%') +
+        cell('lv-t', L.t2, '+6%') +
+        cell('lv-t', L.t3, '+9% VI직전') +
+      '</div></div>';
+  }
+  function holdStatus(h, L, stage) {
+    if (stage === -1) return { t: '손절선 이탈 — 정리 자리', c: 'chg-dn' };
+    if (stage === 3) return { t: '+9% 도달 — VI 직전 마지막 분할', c: 'chg-up' };
+    if (stage === 2) return { t: '+6% 도달 — 2차 분할 자리', c: 'chg-up' };
+    if (stage === 1) return { t: '+3% 도달 — 1차 분할 자리', c: 'chg-up' };
+    const parts = [];
+    const gStop = gapPct(L && L.stop, h.price);
+    const gT1 = gapPct(L && L.t1, h.price);
+    if (gStop !== null) parts.push('손절선 ' + pct0(gStop));
+    if (gT1 !== null) parts.push('1차 ' + pct0(gT1));
+    return { t: parts.join(' · '), c: '' };
+  }
+  function ticketHtml(h) {
+    const L = holdLevels(h);
+    const stage = holdStage(h, L);
+    const st = holdStatus(h, L, stage);
+    const day = (h.chg === null || h.chg === undefined) ? '' : ' · <span class="day">당일 ' + pct0(h.chg) + '</span>';
+    const plSign = (Number(h.pl) || 0) > 0 ? '+' : '';
+    return `<div class="ticket" data-code="${escapeHtml(h.code)}" data-name="${escapeHtml(h.name)}">
+      <div class="tk-top">
+        <div>
+          <div class="tk-name">${escapeHtml(h.name)}<span class="tk-code">${escapeHtml(h.code)}</span>${tdBadge(TD[h.code])}</div>
+          <div class="tk-sub">${num0(h.qty)}주 · 평단 ${num0(h.avg)}원${day}</div>
+        </div>
+        <div class="tk-right">
+          <span class="tk-cur">현재</span>
+          <div class="tk-price">${num0(h.price)}</div>
+          <div class="tk-pl ${toneOf(h.rt)}">${plSign}${num0(h.pl)}원 · ${pct0(h.rt)}</div>
+        </div>
+      </div>
+      ${ladderHtml(h, L)}
+      <div class="tk-status"><span class="${st.c}">${escapeHtml(st.t)}</span><span class="tk-news">뉴스 →</span></div>
+    </div>`;
+  }
+
+  // ── 💹 5대 체크 통과 · 테마별 1위 종목: QUOTES 실시간 반영 ──
+  function renderTopPicks() {
+    const rows = document.querySelectorAll('#topPickList .tp-row');
+    rows.forEach(row => {
+      const q = QUOTES[row.dataset.code];
+      const priceEl = row.querySelector('.tp-price');
+      const chgEl = row.querySelector('.tp-chg');
+      if (!priceEl || !chgEl) return;
+      if (q && q.price) {
+        priceEl.textContent = num0(q.price) + '원';
+        chgEl.textContent = pct0(q.chg);
+        chgEl.className = 'tp-chg ' + toneOf(q.chg);
+        row.classList.remove('q-up', 'q-dn');
+        row.classList.add(q.chg >= 0 ? 'q-up' : 'q-dn');
+      } else {
+        priceEl.textContent = '—';
+        chgEl.textContent = '시세 대기';
+        chgEl.className = 'tp-chg';
+      }
+    });
+    const stamp = el('tpStamp');
+    if (stamp) stamp.textContent = Object.keys(QUOTES).length ? '가격 실시간' : '시세 불러오는 중';
+  }
+  renderTopPicks();
+  document.querySelectorAll('#topPickList .tp-row').forEach(row => {
+    row.addEventListener('click', () => openNews(row.dataset.code, row.dataset.name));
+  });
+
+  // ── 🩸 톰 디마크 TD 9 ──
+  const TD = {};
+  let tdItems = [];
+  let tdFilter = 'all';
+  let tdBusy = false;
+  let tdAt = 0;
+
+  const TD_FILTERS = [
+    { id: 'all', label: '전체 (카운트 순)' },
+    { id: 'done', label: 'TD 9 완성' },
+    { id: 'near', label: '7~8 근접' },
+    { id: 'run', label: '1~6 진행' }
+  ];
+  function tdPct(v) { return (v === null || v === undefined || isNaN(v)) ? '' : ((v > 0 ? '+' : '') + Number(v).toFixed(1) + '%'); }
+  function tdBadge(td) {
+    if (!td || !td.count) return '';
+    if (td.completed) {
+      const d = tdPct(td.drop_pct) ? ' ' + tdPct(td.drop_pct) : '';
+      return '<span class="td-badge ' + (td.valid ? 'done' : 'mid') + '">TD 9' + (td.valid ? ' 유효' : '') + d + '</span>';
+    }
+    return '<span class="td-badge ' + (td.count >= 7 ? 'near' : 'run') + '">TD ' + td.count + '/9</span>';
+  }
+  function tdLine(td) {
+    if (!td || !td.count) return '카운트 없음 — 종가가 4봉 전 종가보다 높거나 같아 리셋 상태';
+    const parts = [];
+    if (td.drop_pct !== null && td.drop_pct !== undefined) parts.push('0번 대비 ' + pct0(td.drop_pct));
+    if (td.entry && td.completed) parts.push('진입(9번 종가) ' + num0(td.entry) + '원');
+    if (td.risk) parts.push('위험선 ' + num0(td.risk) + '원(' + pct0(td.risk_pct) + ')');
+    if (td.ma10) parts.push('10일선 ' + num0(td.ma10) + '원 ' + (td.above_ma10 ? '위 → 청산 신호' : '아래'));
+    return parts.join(' · ');
+  }
+  function renderTD() {
+    const pills = el('tdFilterPills');
+    if (pills) {
+      pills.innerHTML = TD_FILTERS.map(f => '<button type="button" class="chip' + (tdFilter === f.id ? ' active' : '') +
+        '" data-tdf="' + f.id + '">' + f.label + '</button>').join('');
+      pills.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => {
+        tdFilter = b.dataset.tdf;
+        renderTD();
+      }));
+    }
+    const box = el('tdList');
+    if (!box) return;
+    if (!tdItems.length) {
+      box.innerHTML = '<div class="empty">TD 카운트를 계산하지 못했어요. 잠시 뒤 다시 열어 주세요.</div>';
+      return;
+    }
+    const rows = tdItems.filter(it => {
+      const t = it.td || {};
+      if (tdFilter === 'done') return !!t.completed;
+      if (tdFilter === 'near') return t.count >= 7 && t.count <= 8;
+      if (tdFilter === 'run') return t.count >= 1 && t.count <= 6;
+      return true;
+    });
+    if (!rows.length) {
+      box.innerHTML = '<div class="empty">이 조건에 맞는 종목이 지금은 없어요. 억지로 만들지 말고 관망하세요.</div>';
+      return;
+    }
+    box.innerHTML = rows.map(it => {
+      const t = it.td || {};
+      const q = QUOTES[it.code] || { price: it.price, chg: it.chg };
+      const tone = (Number(q.chg) || 0) >= 0 ? 'chg-up' : 'chg-dn';
+      return '<button type="button" class="tp-row td-row" data-code="' + escapeHtml(it.code) + '" data-name="' + escapeHtml(it.name) + '">' +
+        '<div class="tp-body">' +
+          '<div class="tp-name-line">' +
+            '<span class="tp-name">' + escapeHtml(it.name) + '</span>' +
+            '<span class="tp-code">' + escapeHtml(it.code) + '</span>' +
+            tdBadge(t) +
+            (t.valid ? '<span class="pill up tp-tag">유효 TD 9</span>' : (t.completed ? '<span class="pill warn tp-tag">완성</span>' : '')) +
+          '</div>' +
+          '<div class="tp-why">' + escapeHtml(tdLine(t)) + '</div>' +
+        '</div>' +
+        '<div class="tp-quote">' +
+          '<div class="tp-price">' + (q.price ? num0(q.price) : '—') + '</div>' +
+          '<div class="tp-chg ' + tone + '">' + (q.chg === null || q.chg === undefined ? '—' : pct0(q.chg)) + '</div>' +
+        '</div>' +
+      '</button>';
+    }).join('');
+    box.querySelectorAll('.td-row').forEach(row => {
+      row.addEventListener('click', () => openNews(row.dataset.code, row.dataset.name));
+    });
+  }
+  async function refreshTD(quiet) {
+    if (tdBusy) return;
+    if (quiet && Date.now() - tdAt < 120000) return;
+    tdBusy = true;
+    const stamp = el('tdStamp');
+    if (!quiet && stamp) stamp.textContent = '일봉 계산 중…';
+    try {
+      const res = await fetch('api/td', { cache: 'no-store' });
+      const d = await res.json();
+      if (d && d.ok) {
+        tdAt = Date.now();
+        tdItems = d.items || [];
+        Object.keys(TD).forEach(k => { delete TD[k]; });
+        tdItems.forEach(it => { TD[it.code] = it.td; });
+        if (stamp) stamp.textContent = 'TD ' + tdItems.length + '종목 · ' + hhmm(d.as_of) + ' 일봉';
+        renderTD();
+        if (LAST_PORT) renderPortfolio(LAST_PORT);
+        else renderThemeRanks();
+        if (ZSCAN) renderZonePanes();
+      } else if (stamp) {
+        stamp.textContent = 'TD 계산 실패';
+      }
+    } catch (e) {
+      if (stamp) stamp.textContent = 'TD 계산 실패';
+    } finally {
+      tdBusy = false;
+    }
+  }
+
+  function renderPortfolio(d) {
+    acctOk = true;
+    LAST_PORT = d;
+    const s = d.summary || {};
+    el('acctWarn').innerHTML = '';
+
+    if (!d.has_balance) {
+      el('acctTotal').textContent = '—';
+      el('acctPl').className = 'hero-sub';
+      el('acctPl').textContent = '잔고 스냅샷이 아직 없어요. 아래 새로고침을 요청해 주세요.';
+      el('acctBuy').textContent = '—';
+      el('acctAsset').textContent = '—';
+      el('acctCash').textContent = '—';
+      el('acctOrderable').textContent = '—';
+    } else {
+      el('acctTotal').textContent = won0(s.total_eval);
+      el('acctPl').className = 'hero-sub ' + toneOf(s.pl);
+      el('acctPl').textContent = '평가손익 ' + won0(s.pl) + ' (' + pct0(s.pl_rt) + ')';
+      el('acctBuy').textContent = won0(s.total_pur);
+      el('acctAsset').textContent = won0(s.est_asset);
+      el('acctCash').textContent = won0(s.cash);
+      el('acctOrderable').textContent = won0(s.orderable);
+    }
+    const parts = [];
+    if (d.as_of) parts.push('시세 ' + hhmm(d.as_of));
+    parts.push(d.balance_at ? '잔고 ' + hhmm(d.balance_at) + ' 확인분' : '잔고 미연결');
+    el('acctStamp').textContent = parts.join(' · ');
+
+    Object.keys(QUOTES).forEach(k => { delete QUOTES[k]; });
+    Object.assign(QUOTES, d.quotes || {});
+    renderTopPicks();
+    renderLimitUps();
+    renderCakeQuotes();
+
+    const sig = JSON.stringify((d.holdings || []).map(h => [h.code, h.name]));
+    if (sig !== chipSig) {
+      chipSig = sig;
+      renderChips();
+    }
+
+    const holds = d.holdings || [];
+    const holdBox = el('holdList');
+    if (!holds.length) {
+      holdBox.innerHTML = '<div class="empty">보유 잔고가 아직 없어요. 위의 <b>키움 잔고 새로고침 요청</b>을 누르면 피클이 금고 키로 키움 잔고를 불러와 채워 드립니다.</div>';
+    } else {
+      holdBox.innerHTML = holds.map(h => ticketHtml(h)).join('');
+      holdBox.querySelectorAll('.ticket').forEach(row => {
+        row.addEventListener('click', () => openNews(row.dataset.code, row.dataset.name));
+      });
+    }
+
+    const watchBox = el('watchList');
+    watchBox.innerHTML = ACCT.watch.map(w => {
+      const q = QUOTES[w.code];
+      return `<button type="button" class="watch-cell" data-code="${escapeHtml(w.code)}" data-name="${escapeHtml((q && q.name) || w.name)}">
+        <div class="watch-nm">${escapeHtml(w.name)}</div>
+        <div class="watch-line">
+          <span class="watch-pr">${q ? num0(q.price) : '—'}</span>
+          <span class="watch-chg ${q ? toneOf(q.chg) : ''}">${q ? pct0(q.chg) : '—'}</span>
+        </div>
+        ${TD[w.code] ? '<div class="watch-td">' + tdBadge(TD[w.code]) + '</div>' : ''}
+      </button>`;
+    }).join('') || '<div class="empty">관심 종목이 없습니다.</div>';
+    watchBox.querySelectorAll('.watch-cell').forEach(cell => {
+      cell.addEventListener('click', () => openNews(cell.dataset.code, cell.dataset.name));
+    });
+
+    if (typeof renderThemeRanks === 'function') renderThemeRanks();
+  }
+
+  function renderProblem(d) {
+    const msg = problemText(d);
+    setChip('err');
+    if (acctOk) return;
+    el('acctTotal').textContent = '—';
+    el('acctPl').className = 'hero-sub';
+    el('acctPl').textContent = '키움 계좌를 불러오지 못했어요.';
+    el('acctWarn').innerHTML = '<div class="acct-warn">' + escapeHtml(msg) +
+      '<br><a href="prompt:4대존 스캐너 미니앱 키움 계좌 연동이 안 되는데 원인 확인해서 고쳐줘">피클에게 확인 요청 →</a></div>';
+    el('holdList').innerHTML = '<div class="empty">' + escapeHtml(msg) + '</div>';
+    el('watchList').innerHTML = '<div class="empty">현재가를 받지 못했어요.</div>';
+  }
+
+  async function refreshAccount(quiet) {
+    if (acctBusy) return;
+    acctBusy = true;
+    if (!quiet) setChip('loading');
+    try {
+      const res = await fetch('api/portfolio', { cache: 'no-store' });
+      const d = await res.json();
+      if (d && d.ok) { setChip('ok', d.market); renderPortfolio(d); }
+      else { renderProblem(d || {}); }
+    } catch (e) {
+      renderProblem({ reason: 'offline' });
+    } finally {
+      acctBusy = false;
+    }
+  }
+
+  async function openNews(code, name) {
+    const seq = ++newsSeq;
+    newsCode = code || null;
+    newsName = name || null;
+    el('newsFor').textContent = name || code || '종목';
+    const cb = el('newsChartBtn');
+    if (cb) cb.style.display = code ? '' : 'none';
+    if (code) loadChart(code, name);
+    if (!el('panel-acct').classList.contains('active')) activateTab('acct');
+    el('newsList').innerHTML = '<div class="muted">뉴스 불러오는 중…</div>';
+    requestAnimationFrame(() => {
+      const card = el('newsCard');
+      if (card && card.scrollIntoView) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    try {
+      const res = await fetch('api/news?code=' + encodeURIComponent(code || '') + '&name=' + encodeURIComponent(name || ''), { cache: 'no-store' });
+      const d = await res.json();
+      if (seq !== newsSeq) return;
+      const items = (d && d.items) || [];
+      if (!items.length) {
+        el('newsList').innerHTML = '<div class="empty">최근 뉴스를 찾지 못했어요.</div>';
+      } else {
+        el('newsList').innerHTML = items.map(n => `<a class="news-item" href="${escapeHtml(n.link)}" target="_blank" rel="noopener">
+          <div class="news-title">${escapeHtml(n.title)}</div>
+          <div class="news-meta">${escapeHtml(n.source || '뉴스')} · ${escapeHtml(agoText(n.at))}</div>
+        </a>`).join('');
+      }
+    } catch (e) {
+      if (seq === newsSeq) el('newsList').innerHTML = '<div class="empty">뉴스를 불러오지 못했어요.</div>';
+    }
+  }
+  el('newsChartBtn').addEventListener('click', () => {
+    if (!newsCode) return;
+    activateTab('zone');
+    loadChart(newsCode, newsName);
+    const card = el('zoneChartCard');
+    if (card && card.scrollIntoView) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  // ── 📈 종목별 4대존 차트 (일봉 + 1차·2차 F존·SF존·38스윙존 + 현재가 + 내 평단) ──
+  const ZC_FALLBACK_HOLD = [
+    { code: '028050', name: '삼성E&A', short: '삼성E&A' },
+    { code: '058610', name: '에스피지', short: '에스피지' },
+    { code: '064400', name: 'LG씨엔에스', short: 'LG씨엔에스' }
+  ];
+  const ZC_SCAN = [
+    { code: '277810', name: '레인보우로보틱스', short: '레인보우' },
+    { code: '000660', name: 'SK하이닉스', short: 'SK하이닉스' },
+    { code: '108490', name: '로보티즈', short: '로보티즈' },
+    { code: '053800', name: '안랩', short: '안랩' }
+  ];
+  const ZC_META = [
+    { key: 'f1', label: '1차 F존', tag: '1차F', ratio: '단기 38.2%', color: 'var(--up)' },
+    { key: 'f2', label: '2차 F존', tag: '2차F', ratio: '단기 50.0%', color: 'var(--warn)' },
+    { key: 'sf', label: 'SF존', tag: 'SF', ratio: '단기 61.8%', color: 'var(--ok)' },
+    { key: 'swing38', label: '중기 38스윙존', tag: '38스윙', ratio: '중기 38.2%', color: 'var(--purple)' }
+  ];
+  const ZC_TTL = 60000;
+  const ZC_CACHE = {};
+  let zcCode = null;
+  let zcName = null;
+  let zcAt = 0;
+  let zcSeq = 0;
+  let chipSig = null;
+
+  function zcHoldList() {
+    const hs = (LAST_PORT && LAST_PORT.holdings) || [];
+    if (hs.length) return hs.map(h => ({ code: h.code, name: h.name, short: h.name }));
+    return ZC_FALLBACK_HOLD;
+  }
+  function zcAll() {
+    const all = zcHoldList().concat(ZC_SCAN);
+    if (zcCode && !all.some(s => s.code === zcCode)) all.push({ code: zcCode, name: zcName || zcCode, short: zcName || zcCode });
+    return all;
+  }
+  function numS(v) {
+    if (v === null || v === undefined || v === '' || isNaN(v)) return '—';
+    return Math.round(Number(v)).toLocaleString('ko-KR');
+  }
+  function fmtDay(d) {
+    const s = String(d || '');
+    return s.length >= 8 ? s.slice(4, 6) + '/' + s.slice(6, 8) : s;
+  }
+  function zcChipHtml(s) {
+    return '<button type="button" class="chip' + (s.code === zcCode ? ' active' : '') + '" data-code="' + escapeHtml(s.code) + '" data-name="' + escapeHtml(s.name) + '">' +
+      escapeHtml(s.short || s.name) + '</button>';
+  }
+  function renderChips() {
+    const box = el('zcChips');
+    if (!box) return;
+    box.innerHTML = '<span class="chip-label">보유</span>' + zcHoldList().map(zcChipHtml).join('') +
+      '<span class="chip-label">스캔</span>' + ZC_SCAN.map(zcChipHtml).join('') +
+      (zcCode && !zcHoldList().concat(ZC_SCAN).some(s => s.code === zcCode) ? '<span class="chip-label">선택</span>' + zcChipHtml({ code: zcCode, name: zcName || zcCode, short: zcName || zcCode }) : '');
+    box.querySelectorAll('.chip').forEach(b => {
+      b.addEventListener('click', () => loadChart(b.dataset.code, b.dataset.name));
+    });
+  }
+  function markChip(code) {
+    renderChips();
+  }
+
+  function shownZones(z, price) {
+    const out = [];
+    const tol = Math.max(1, (Number(price) || 0) * 0.003);
+    ZC_META.forEach(m => {
+      const v = Number(z[m.key]);
+      if (!v) return;
+      if (out.some(o => Math.abs(o.value - v) < tol)) return;
+      out.push({ meta: m, value: v });
+    });
+    return out;
+  }
+
+  function zcSvg(d) {
+    const cs = d.candles || [];
+    if (cs.length < 5) return '';
+    const z = d.zones || {};
+    const price = Number(d.price) || null;
+    const avg = Number(d.avg) || null;
+    const W = 360, H = 266;
+    const x0 = 6, x1 = 250, pTop = 12, pBot = 188, vTop = 198, vBot = 230;
+    const n = cs.length;
+    const step = (x1 - x0) / n;
+    const bw = Math.max(1.1, step * 0.62);
+    const vals = [];
+    cs.forEach(c => { vals.push(Number(c.l), Number(c.h)); });
+    const zl = shownZones(z, price);
+    zl.forEach(o => vals.push(o.value));
+    if (avg) vals.push(avg);
+    if (price) vals.push(price);
+    const tdS = d.td || {};
+    if (tdS.risk) vals.push(Number(tdS.risk));
+    if (tdS.ma10) vals.push(Number(tdS.ma10));
+    let lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
+    if (!isFinite(lo) || !isFinite(hi) || hi <= lo) { lo = 0; hi = 1; }
+    const pad = (hi - lo) * 0.05;
+    lo -= pad; hi += pad;
+    const X = i => x0 + step * (i + 0.5);
+    const Y = v => pBot - (v - lo) / (hi - lo) * (pBot - pTop);
+    let vmax = 0;
+    cs.forEach(c => { vmax = Math.max(vmax, Number(c.v) || 0); });
+    if (!vmax) vmax = 1;
+    const VY = v => vBot - (Number(v) || 0) / vmax * (vBot - vTop);
+
+    let s = '<svg class="zc-svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="일봉 4대존 차트">';
+    s += '<line x1="' + x0 + '" y1="' + pBot + '" x2="' + x1 + '" y2="' + pBot + '" stroke="var(--line)"/>';
+    s += '<line x1="' + x0 + '" y1="' + pTop + '" x2="' + x0 + '" y2="' + pBot + '" stroke="var(--line)"/>';
+    s += '<line x1="' + x0 + '" y1="' + vBot + '" x2="' + x1 + '" y2="' + vBot + '" stroke="var(--line)"/>';
+
+    cs.forEach((c, i) => {
+      const up = Number(c.c) >= Number(c.o);
+      const col = up ? 'var(--up)' : 'var(--down)';
+      const cx2 = X(i).toFixed(2);
+      s += '<line x1="' + cx2 + '" y1="' + Y(c.h).toFixed(2) + '" x2="' + cx2 + '" y2="' + Y(c.l).toFixed(2) + '" stroke="' + col + '" stroke-width="0.7" opacity="0.85"/>';
+      const yt = Y(Math.max(Number(c.o), Number(c.c))), yb = Y(Math.min(Number(c.o), Number(c.c)));
+      s += '<rect x="' + (X(i) - bw / 2).toFixed(2) + '" y="' + yt.toFixed(2) + '" width="' + bw.toFixed(2) + '" height="' + Math.max(0.8, yb - yt).toFixed(2) + '" fill="' + col + '"/>';
+      const vt = VY(c.v).toFixed(2);
+      s += '<rect x="' + (X(i) - bw / 2).toFixed(2) + '" y="' + vt + '" width="' + bw.toFixed(2) + '" height="' + Math.max(0.6, vBot - Number(vt)).toFixed(2) + '" fill="' + col + '" opacity="0.34"/>';
+    });
+
+    const labels = [];
+    zl.forEach(o => {
+      const m = o.meta, v = o.value;
+      const yy = Y(v);
+      s += '<line x1="' + x0 + '" y1="' + yy.toFixed(2) + '" x2="' + x1 + '" y2="' + yy.toFixed(2) + '" stroke="' + m.color + '" stroke-width="1" stroke-dasharray="4 3" opacity="0.9"/>';
+      labels.push({ y: yy, color: m.color, text: m.tag, value: numS(v), weight: 600 });
+    });
+    if (tdS.risk) {
+      const yy = Y(tdS.risk);
+      s += '<line x1="' + x0 + '" y1="' + yy.toFixed(2) + '" x2="' + x1 + '" y2="' + yy.toFixed(2) + '" stroke="var(--up)" stroke-width="1" stroke-dasharray="2 2" opacity="0.95"/>';
+      labels.push({ y: yy, color: 'var(--up)', text: '위험선', value: numS(tdS.risk), weight: 700 });
+    }
+    if (tdS.ma10) {
+      const yy = Y(tdS.ma10);
+      s += '<line x1="' + x0 + '" y1="' + yy.toFixed(2) + '" x2="' + x1 + '" y2="' + yy.toFixed(2) + '" stroke="var(--down)" stroke-width="1" stroke-dasharray="6 3" opacity="0.85"/>';
+      labels.push({ y: yy, color: 'var(--down)', text: '10일선', value: numS(tdS.ma10), weight: 700 });
+    }
+    if (avg) {
+      const yy = Y(avg);
+      s += '<line x1="' + x0 + '" y1="' + yy.toFixed(2) + '" x2="' + x1 + '" y2="' + yy.toFixed(2) + '" stroke="var(--quiet)" stroke-width="1" stroke-dasharray="2 2"/>';
+      labels.push({ y: yy, color: 'var(--quiet)', text: '평단', value: numS(avg), weight: 700 });
+    }
+    if (price) {
+      const yy = Y(price);
+      s += '<line x1="' + x0 + '" y1="' + yy.toFixed(2) + '" x2="' + x1 + '" y2="' + yy.toFixed(2) + '" stroke="var(--text)" stroke-width="1.2"/>';
+      s += '<circle cx="' + X(n - 1).toFixed(2) + '" cy="' + yy.toFixed(2) + '" r="3.1" fill="var(--text)" stroke="var(--card)" stroke-width="1.3"/>';
+    }
+    labels.sort((a, b) => a.y - b.y);
+    const GAP = 9.4;
+    const ys = labels.map(L => L.y);
+    for (let i = 1; i < ys.length; i++) ys[i] = Math.max(ys[i], ys[i - 1] + GAP);
+    if (ys.length) {
+      const over = ys[ys.length - 1] - (pBot - 2);
+      if (over > 0) { for (let i = 0; i < ys.length; i++) ys[i] -= over; }
+      const under = (pTop + 5) - ys[0];
+      if (under > 0) { for (let i = 0; i < ys.length; i++) ys[i] += under; }
+    }
+    labels.forEach((L, i) => {
+      const yy = ys[i];
+      if (Math.abs(yy - L.y) > 0.8) {
+        s += '<line x1="' + x1 + '" y1="' + L.y.toFixed(2) + '" x2="' + (x1 + 4) + '" y2="' + yy.toFixed(2) + '" stroke="' + L.color + '" stroke-width="0.6" opacity="0.55"/>';
+      }
+      s += '<text x="' + (x1 + 6) + '" y="' + (yy + 2.8).toFixed(2) + '" font-size="8" font-weight="' + L.weight + '" fill="' + L.color + '">' + L.text + ' ' + L.value + '</text>';
+    });
+    [0, Math.floor((n - 1) / 2), n - 1].forEach((i, k) => {
+      const c = cs[i];
+      if (!c) return;
+      const anchor = k === 0 ? 'start' : (k === 2 ? 'end' : 'middle');
+      const xx = k === 0 ? x0 : (k === 2 ? x1 : X(i));
+      s += '<text x="' + xx.toFixed(2) + '" y="' + (H - 6) + '" font-size="7.5" fill="var(--faint)" text-anchor="' + anchor + '">' + fmtDay(c.d) + '</text>';
+    });
+    s += '</svg>';
+    return s;
+  }
+
+  function renderChart(d) {
+    const body = el('zcBody');
+    if (!body) return;
+    const z = d.zones || {};
+    const tone = d.status_tone || 'mid';
+    const chipCls = v => (v > 0 ? 'chg-up' : (v < 0 ? 'chg-dn' : ''));
+    const zl = shownZones(z, d.price);
+    const kv = zl.map(o => {
+      const m = o.meta, v = o.value;
+      const gap = d.price ? (v - d.price) / d.price * 100 : null;
+      return '<div><b style="color:' + m.color + '">' + numS(v) + '</b><span>' + m.label + ' · ' + m.ratio +
+        (gap === null ? '' : ' · 현재가 대비 ' + pct0(gap)) + '</span></div>';
+    }).join('');
+    const tS = d.td || {};
+    const legend = '<div class="zc-legend">' +
+      zl.map(o => '<span style="color:' + o.meta.color + '"><i></i>' + o.meta.label + '</span>').join('') +
+      (d.avg ? '<span style="color:var(--quiet)"><i></i>내 평단</span>' : '') +
+      (tS.risk ? '<span style="color:var(--up)"><i></i>TD 위험선</span>' : '') +
+      (tS.ma10 ? '<span style="color:var(--down)"><i></i>10일선</span>' : '') +
+      '<span style="color:var(--text)"><i class="solid"></i>현재가</span>' +
+      '</div>';
+    let tdBlock = '';
+    if (tS.count) {
+      tdBlock = '<div class="zc-kv" style="margin-top:6px">' +
+        '<div><b>' + (tS.completed ? (tS.valid ? 'TD 9 유효' : 'TD 9 완성') : 'TD ' + tS.count + '/9') + '</b><span>셋업 카운트 · 0번 대비 ' + pct0(tS.drop_pct) + '</span></div>' +
+        (tS.risk ? '<div><b>' + numS(tS.risk) + '</b><span>위험선(손절) · 현재가 ' + pct0(tS.risk_pct) + '</span></div>' : '') +
+        (tS.ma10 ? '<div><b>' + numS(tS.ma10) + '</b><span>10일선(청산) · ' + (tS.above_ma10 ? '종가 위 → 청산 신호' : '종가 아래') + '</span></div>' : '') +
+        (tS.entry && tS.completed ? '<div><b>' + numS(tS.entry) + '</b><span>진입(9번 종가)</span></div>' : '') +
+        '</div>';
+    }
+    let note = '';
+    if (z.high && z.low) {
+      note = '단기 파동 ' + fmtDay(z.low_date) + ' 저점 ' + numS(z.low) + ' → ' + fmtDay(z.high_date) + ' 고점 ' + numS(z.high) +
+        ' (' + z.range_pct + '%) · 일봉 ' + (d.days || (d.candles || []).length) + '거래일 기준';
+      if (z.mid_high && z.mid_low && (z.mid_low !== z.low || z.mid_high !== z.high)) {
+        note += ' · 중기 파동 ' + fmtDay(z.mid_low_date) + ' ' + numS(z.mid_low) + ' → ' + fmtDay(z.mid_high_date) + ' ' + numS(z.mid_high);
+      }
+      if (zl.length < ZC_META.filter(m => z[m.key]).length) {
+        note += ' · 38스윙존이 단기 F존과 같은 파동이라 하나로 표시';
+      }
+    }
+    body.innerHTML =
+      '<div class="zc-quote">' +
+        '<span class="zc-name">' + escapeHtml(d.name || d.code) + '</span>' +
+        '<span class="zc-code">' + escapeHtml(d.code) + '</span>' +
+        '<span class="zc-price ' + chipCls(d.chg) + '">' + numS(d.price) + '원</span>' +
+        '<span class="zc-chg ' + chipCls(d.chg) + '">' + pct0(d.chg) + '</span>' +
+        '<span class="zc-status ' + tone + '">' + escapeHtml(d.status_text || '') + '</span>' +
+        tdBadge(tS) +
+      '</div>' +
+      zcSvg(d) + legend + (kv ? '<div class="zc-kv">' + kv + '</div>' : '') + tdBlock +
+      (note ? '<div class="zc-note">' + escapeHtml(note) + '</div>' : '');
+    const stamp = el('zcStamp');
+    if (stamp) stamp.textContent = '일봉 ' + (d.days || (d.candles || []).length) + '거래일';
+    body.querySelectorAll('a').forEach(a => { a.setAttribute('target', '_blank'); });
+  }
+
+  function renderChartError(d) {
+    const body = el('zcBody');
+    if (!body) return;
+    const why = (d && d.reason) === 'bad_request' ? '종목 코드를 확인하지 못했어요.'
+      : (d && d.reason) === 'chart_fail' ? '네이버 일봉을 불러오지 못했어요. 잠시 뒤 다시 눌러 주세요.'
+      : '차트를 불러오지 못했어요.';
+    body.innerHTML = '<div class="empty">' + escapeHtml(why) + '</div>';
+    const stamp = el('zcStamp');
+    if (stamp) stamp.textContent = '일봉 못 받음';
+  }
+
+  async function loadChart(code, name) {
+    if (!code) return;
+    const seq = ++zcSeq;
+    zcCode = code;
+    zcName = name || code;
+    markChip(code);
+    try { sessionStorage.setItem('fz_chart_code', code); } catch (e) {}
+    const hit = ZC_CACHE[code];
+    if (hit && Date.now() - hit.t < ZC_TTL) { renderChart(hit.d); zcAt = hit.t; return; }
+    const body = el('zcBody');
+    if (body) body.innerHTML = '<div class="muted">' + escapeHtml(name || code) + ' 차트 불러오는 중…</div>';
+    try {
+      const res = await fetch('api/chart?code=' + encodeURIComponent(code), { cache: 'no-store' });
+      const d = await res.json();
+      if (seq !== zcSeq) return;
+      if (d && d.ok) {
+        ZC_CACHE[code] = { t: Date.now(), d };
+        zcAt = Date.now();
+        renderChart(d);
+      } else {
+        renderChartError(d || {});
+      }
+    } catch (e) {
+      if (seq === zcSeq) renderChartError({ reason: 'offline' });
+    }
+  }
+  function maybeRefreshChart() {
+    if (!zcCode) return;
+    if (Date.now() - zcAt < ZC_TTL) return;
+    loadChart(zcCode, zcName);
+  }
+  function startChart() {
+    let pick = zcHoldList()[0].code;
+    try {
+      const saved = sessionStorage.getItem('fz_chart_code');
+      const known = ZC_SCAN.concat(zcHoldList(), ACCT.watch || []);
+      if (saved && known.some(s => s.code === saved)) pick = saved;
+    } catch (e) {}
+    const meta = zcAll().find(s => s.code === pick) || zcHoldList()[0];
+    loadChart(pick, meta.name);
+  }
+
+  // ── 2. 매매 순서 5단계 ──
+  const STEPS = [
+    {
+      id: 'fz_step_1', num: 'STEP 1', time: '08:30 ~ 09:05',
+      title: '시황 온도 · 야간선물 · 지수 이평선 체크',
+      desc: '장 시작 전 시장이 공격할 날인지, 현금 쥐고 쉴 날인지 먼저 결정합니다.',
+      bullets: [
+        '코스피 야간선물 · 나스닥 선물 방향 확인',
+        '코스피 20일·60일선 위인지 아래인지 체크 (아래면 비중 축소)',
+        '영웅문 [0784] 전체 거래대금 감소일 · -2% 급락 출발 시 관망',
+        '급락장이면 TD 9(0번 대비 -10%↑ 완성·7~8 근접)를 바닥 반등 후보로 함께 체크'
+      ]
+    },
+    {
+      id: 'fz_step_2', num: 'STEP 2', time: '09:05 ~ 09:30',
+      title: '대장 테마 & 우량주 中 1등주만 압축',
+      desc: '09:00~09:05 설거지 추격 금지! 09:20~09:30 진짜 돈 몰리는 1등주만 고릅니다.',
+      bullets: [
+        '우량주 + 실적 + 그 테마의 1등 대장주만 (2·3등주·동전주 제외)',
+        '거래대금 1,000억↑ · 시총 1,000억↑ · 특징주 [0659] 재료 확인',
+        '같은 테마 2·3등주가 바짝 따라붙는지 커플링 확인'
+      ]
+    },
+    {
+      id: 'fz_step_3', num: 'STEP 3', time: '09:30 ~ 14:30',
+      title: '4대 존(F·SF·골드·38) + 수급 위치 검증',
+      desc: '만쥬 1번(횡보 후 신고가 첫 돌파)과 서희파더 F존(기준봉 눌림)이 기본 뼈대입니다.',
+      bullets: [
+        '기준봉 날짜·거래대금 + 일봉·주봉·월봉 위치(주봉 일목 26선 위) 확인',
+        '프로그램 비차익·외인/기관(09:50/11:00/13:17/14:19) 순매수 확인',
+        '5일선 이격 +14%↑ 과열, 4파동↑ 고점, 라운드피겨 직전은 패스'
+      ]
+    },
+    {
+      id: 'fz_step_4', num: 'STEP 4', time: '타점 도달 시',
+      title: '분할 진입 & 호가잔량 확인',
+      desc: '일주일에 딱 2번 익절 목표! 확신 있는 S급 자리에서만 100만~300만 원 분할 진입합니다.',
+      bullets: [
+        '매도잔량 > 매수잔량 · 체결강도 100↑ · 3천만↑ 체결 속도 확인',
+        '스윙/눌림은 장세별 3분할 (상승 -3/-5/-7% · 횡보 -3/-6/-9%)',
+        '진입 후 5~10분(VI는 1~3분) 무탄력 시 -1~-2% 즉시 컷'
+      ]
+    },
+    {
+      id: 'fz_step_5', num: 'STEP 5', time: '익절 · 손절 · 종배',
+      title: '기계적 익절(+2.5% / +3.5~5%) & 칼손절(-2%)',
+      desc: '수익은 줄 때 챙기고, 틀리면 내 매입가를 잊고 즉시 자릅니다.',
+      bullets: [
+        '+2.5% 구간 절반 1차 익절 → 나머지 +3.5~5%(순수익 10만) 목표',
+        '-2% 이탈 시 예외 없이 칼손절 (물타기·강제 장투 금지)',
+        '종가베팅 시 KRX 50% + NXT 19:50 50%, 익일 08:01~09:05 정리'
+      ]
+    }
+  ];
+  const stepsContainer = document.getElementById('stepsContainer');
+  const stepProgress = document.getElementById('stepProgress');
+  const stepCount = document.getElementById('stepCount');
+  function getStepVal(id) { try { return localStorage.getItem(id) === '1'; } catch (e) { return false; } }
+  function setStepVal(id, val) { try { localStorage.setItem(id, val ? '1' : '0'); } catch (e) {} }
+  function renderSteps() {
+    let done = 0;
+    stepsContainer.innerHTML = '';
+    STEPS.forEach((s, idx) => {
+      const checked = getStepVal(s.id);
+      if (checked) done++;
+      const item = document.createElement('div');
+      item.className = 'step-item' + (checked ? ' checked' : '');
+      item.innerHTML = `
+        <div class="step-top">
+          <div class="step-check">${checked ? '✓' : ''}</div>
+          <div style="flex:1;min-width:0">
+            <div class="step-meta">
+              <span class="step-num">${s.num}</span>
+              <span class="step-time">${s.time}</span>
+            </div>
+            <div class="step-name">${s.title}</div>
+            <p class="step-desc">${s.desc}</p>
+          </div>
+        </div>
+        <div class="step-bullets">${s.bullets.map(b => `<div>· ${b}</div>`).join('')}</div>
+      `;
+      item.querySelector('.step-top').addEventListener('click', () => {
+        setStepVal(s.id, !checked);
+        renderSteps();
+      });
+      stepsContainer.appendChild(item);
+    });
+    stepProgress.style.width = Math.round((done / STEPS.length) * 100) + '%';
+    stepCount.textContent = `${done} / ${STEPS.length}`;
+  }
+  document.getElementById('resetStepsBtn').addEventListener('click', () => {
+    STEPS.forEach(s => setStepVal(s.id, false));
+    renderSteps();
+  });
+  renderSteps();
+
+  // ── 3. 4대존 기준(패턴·조건) ──
+  const ZONES = [
+    {
+      id: 'fzone', label: 'F존', badge: '단타 핵심 · 당일/익일',
+      summary: '살아 있는 이슈 + 거래대금 200%↑ 터진 기준봉 이후 첫 눌림·재돌파 자리',
+      formula: '현재가 > 20일선 AND 거래량 >= 전일거래량*2.0\nAND (5일 신고가 OR 20일 고가 대비 -5% 이내)\nAND 시가대비 등락률 >= +3%',
+      supply: '외인·기관 프로그램 순매수 유입 + 체결강도 100↑ + 동종 테마 2등주 동반 상승',
+      entry: '첫 F존 아래꼬리 확인 후 3분봉 재돌파 (오후장 2·3번째 F존은 선보다 아래서 보수적)',
+      exit: '+2.5% 절반 익절 → +3.5~5% 청산 / -2% 칼손절',
+      caution: '이슈 죽은 소외주·동전주 제외. F존 위 성급 진입 시 본절~+3% 짧게 덜기.',
+      svg: `<svg class="zone-diagram" viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg"><path d="M15,120 Q90,115 150,95 T345,55" fill="none" stroke="var(--faint)" stroke-width="1.5" stroke-dasharray="4 3"/><text x="275" y="48" font-size="10" fill="var(--faint)">20일선</text><rect x="65" y="96" width="12" height="22" fill="var(--up)" rx="2"/><rect x="90" y="60" width="14" height="50" fill="var(--up)" rx="2"/><text x="80" y="52" font-size="10" fill="var(--up)" font-weight="bold">기준봉(대금200%↑)</text><rect x="125" y="70" width="12" height="18" fill="var(--down)" rx="2"/><rect x="155" y="82" width="12" height="16" fill="var(--down)" rx="2"/><line x1="161" y1="98" x2="161" y2="112" stroke="var(--down)" stroke-width="2"/><rect x="145" y="88" width="90" height="24" fill="var(--up-soft)" stroke="var(--up)" stroke-dasharray="3 2" rx="4"/><text x="190" y="104" font-size="10" fill="var(--up)" text-anchor="middle" font-weight="bold">F존 타점</text><rect x="200" y="64" width="14" height="32" fill="var(--up)" rx="2"/><circle cx="207" cy="96" r="4" fill="var(--ok)"/><text x="220" y="70" font-size="10" fill="var(--ok)" font-weight="bold">재돌파 진입</text></svg>`
+    },
+    {
+      id: 'sfzone', label: 'SF존', badge: '초강세 · 상한가급',
+      summary: '+20%↑ 상한가·준상한가 대장주 익일 시초 5~10분 눌림 또는 하락 3파 저점',
+      formula: '당일 등락률 >= +20% AND 거래량 >= 전일*3.0\nAND 현재가 > 5일선 AND 상한가 근접(1% 이내)\n→ 익일 09:05~09:20 눌림·하락 3파동 저점 분할',
+      supply: '상한가 잔량 두텁고 2·3등주가 목 아래까지 바짝 따라붙는 진짜 1등주',
+      entry: '1파 하락 패스 → 하락 3파동 저점 지지 확인 분할 (14:00~14:30 상한가 정석)',
+      exit: '슈퍼존 반등 +3~5% 분할 익절 / 시가 이탈 -2% 즉시 컷',
+      caution: '전일 상한가가 익일 갭상승 후 힘 빠지거나 선도주 20%↑ 후 흘러내리면 즉시 패스.',
+      svg: `<svg class="zone-diagram" viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg"><rect x="55" y="38" width="16" height="82" fill="var(--up)" rx="2"/><text x="35" y="30" font-size="10" fill="var(--up)" font-weight="bold">상한가(+20%↑)</text><path d="M85,42 L120,76 L140,62 L175,98 L195,84 L225,112" fill="none" stroke="var(--down)" stroke-width="2.2"/><text x="115" y="55" font-size="9.5" fill="var(--down)">1파</text><text x="165" y="78" font-size="9.5" fill="var(--down)">2파</text><text x="208" y="102" font-size="9.5" fill="var(--down)">3파</text><circle cx="225" cy="112" r="5" fill="var(--ok)"/><path d="M225,112 L275,65" fill="none" stroke="var(--up)" stroke-width="2.5"/><text x="235" y="126" font-size="10" fill="var(--ok)" font-weight="bold">3파 저점 SF존 반등</text></svg>`
+    },
+    {
+      id: 'goldzone', label: '골드존', badge: '단기 스윙 · 3~5일',
+      summary: '60일선 위에서 5일 내 +20%↑ 기준봉 후 3일↑ 거래량 줄며 조정 → 재발사',
+      formula: '현재가 > 60일선 AND 5일내 등락률 >= +20%\nAND 20봉 신고가 · 대금 500억↑ 롱바디 양봉\nAND 3일↑ 거래량 감소 조정 → 거래량 150%↑ 양봉',
+      supply: '외인·기관 연속 순매수 + F·K존 겹침 자리 (미너비니 VCP·제프 쿠퍼 1-2-3 일치)',
+      entry: '장세별 3분할 (상승 -3/-5/-7%, 횡보 -3/-6/-9%, 하락 -4/-8/-12%)',
+      exit: '평단 +3% 절반 익절 · 직전 고점 분할 / 기준봉 시가 이탈 시 손절',
+      caution: '5일선 이격 +14%↑ 과열·머리 위 두꺼운 매물대(POC) 바로 아래는 제외.',
+      svg: `<svg class="zone-diagram" viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg"><path d="M15,125 L345,95" fill="none" stroke="var(--warn)" stroke-width="1.5" stroke-dasharray="4 3"/><text x="285" y="110" font-size="10" fill="var(--warn)">60일선</text><rect x="60" y="45" width="15" height="72" fill="var(--up)" rx="2"/><text x="45" y="37" font-size="10" fill="var(--up)" font-weight="bold">20봉 신고가 롱바디</text><rect x="95" y="55" width="10" height="14" fill="var(--down)" rx="2"/><rect x="120" y="65" width="10" height="14" fill="var(--down)" rx="2"/><rect x="145" y="75" width="10" height="14" fill="var(--down)" rx="2"/><text x="102" y="102" font-size="9.5" fill="var(--quiet)">3일↑ 거래량 감소 조정</text><rect x="180" y="52" width="15" height="38" fill="var(--up)" rx="2"/><circle cx="187" cy="88" r="4.5" fill="var(--ok)"/><text x="202" y="65" font-size="10" fill="var(--ok)" font-weight="bold">거래량 150%↑ 골드존</text></svg>`
+    },
+    {
+      id: 'swing38', label: '38스윙존', badge: '대형 우량주 · 기관수급',
+      summary: '120일선 위 정배열 대형주에 외인·기관 2일↑ 연속 순매수 붙는 20일선 반등',
+      formula: '현재가 > 120일선 AND 20>50>200 정배열\nAND 20일 평균대비 거래량 >= 200%\nAND 최근 3일내 외인·기관 2일↑ 순매수 + 20일선 위 반등',
+      supply: '연기금·국민연금 5% 지분 · 38.2% 되돌림 지지 · VWAP 60/120 골든크로스',
+      entry: '20일선 눌림 후 양봉 전환 또는 120일 최대 매물대(POC) 돌파 시 분할 진입',
+      exit: '익일 매도 허용(스윙 겸용) · +3~5% 분할 / 20일·50일선 이탈 시 청산',
+      caution: '당일 안 가도 추세 살아있으면 익일 보유 가능. 단 -2~-3% 손절선 엄수.',
+      svg: `<svg class="zone-diagram" viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg"><path d="M15,130 Q160,118 345,88" fill="none" stroke="var(--purple)" stroke-width="1.6"/><text x="285" y="104" font-size="10" fill="var(--purple)">120일선</text><path d="M15,105 Q160,88 345,50" fill="none" stroke="var(--ok)" stroke-width="1.6"/><text x="285" y="45" font-size="10" fill="var(--ok)">20일선</text><path d="M40,90 L110,60 L150,76 L210,48 L245,63" fill="none" stroke="var(--text)" stroke-width="2"/><circle cx="245" cy="63" r="5" fill="var(--up)"/><path d="M245,63 L300,32" fill="none" stroke="var(--up)" stroke-width="2.5"/><text x="210" y="120" font-size="10" fill="var(--up)" font-weight="bold">외인·기관 2일↑ + 20일선 반등</text></svg>`
+    },
+    {
+      id: 'manju1', label: '만쥬 1번', badge: '기본축 · 신고가 첫돌파',
+      summary: '거시·나스닥 시황 받쳐줄 때 오래 횡보하던 대형 주도주가 신고가 뚫는 첫날',
+      formula: '장기 박스권 횡보(거래량 건조) + 시황 호재\n→ 거래대금 1,000억↑ 실어 52주/전고점 첫 돌파\n(알고리즘 초단타 제외 · 종배/스윙 최우선)',
+      supply: '외국인·기관·프로그램 동반 유입 + 섹터 1등 대장주',
+      entry: '돌파 확인 후 지지 전환(SR 플립) 리테스트 또는 15:00~15:20 종배',
+      exit: '매수가(돌파선) 이탈 즉시 손절 · 익일 08:01~09:05 또는 목표가 분할 익절',
+      caution: '확신 S급만 비중! 횡보 중 변동성 없는 구간엔 들어가지 말 것.',
+      svg: `<svg class="zone-diagram" viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg"><rect x="30" y="75" width="165" height="35" fill="rgba(107,114,128,0.16)" stroke="var(--faint)" stroke-dasharray="3 2"/><text x="112" y="96" font-size="10" fill="var(--quiet)" text-anchor="middle">긴 횡보 박스권(거래량 건조)</text><line x1="20" y1="75" x2="340" y2="75" stroke="var(--warn)" stroke-width="1.5" stroke-dasharray="4 3"/><text x="275" y="70" font-size="10" fill="var(--warn)">신고가 저항선</text><rect x="205" y="38" width="16" height="55" fill="var(--up)" rx="2"/><circle cx="213" cy="75" r="4.5" fill="var(--ok)"/><text x="228" y="48" font-size="10" fill="var(--up)" font-weight="bold">첫 돌파 + 대금 폭발</text></svg>`
+    },
+    {
+      id: 'td9', label: 'TD 9', badge: '보조 · 급락 뒤 바닥 반등',
+      summary: '종가가 4봉 전 종가보다 낮은 날이 9번 연속이면 TD 9 완성. 0번 봉 대비 -10% 이상 빠졌을 때만 유효 후보로 봅니다.',
+      formula: '종가 < 4봉 전 종가 → 카운트 +1 (아니면 0 리셋)\n9연속 = TD 9 완성\n(9번 종가 − 0번 종가) / 0번 종가 <= -10% → 유효\n위험선 = 셋업 9봉 중 최저가 − 그 봉 변동폭(고가 − 저가)',
+      supply: '역추세 보조 지표 — 우량주·정배열·수급 1등주 원칙과 겹칠 때만 참고 (대체 아님)',
+      entry: '9번 봉 종가 매수 (7~8 카운트는 예의주시만, 미리 사지 않기)',
+      exit: '종가가 10일선 위로 마감하면 청산 · 9번 뒤 10봉 경과 시 종가 정리 · 종가 < 위험선이면 손절',
+      caution: '하락 추세 초입의 카운트는 위험. 적자 잡주·2·3등주·동전주는 제외하고 소액만.',
+      svg: `<svg class="zone-diagram" viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg"><line x1="15" y1="128" x2="345" y2="128" stroke="var(--up)" stroke-width="1.6" stroke-dasharray="4 3"/><text x="200" y="143" font-size="10" fill="var(--up)" font-weight="bold">위험선 = 최저가 − 변동폭 (종가 이탈 시 손절)</text><line x1="15" y1="58" x2="345" y2="58" stroke="var(--down)" stroke-width="1.2" stroke-dasharray="6 3"/><text x="250" y="52" font-size="10" fill="var(--down)">10일선 (종가 위면 청산)</text><rect x="34" y="28" width="12" height="20" fill="var(--down)" rx="2"/><rect x="54" y="35" width="12" height="22" fill="var(--down)" rx="2"/><rect x="74" y="43" width="12" height="18" fill="var(--down)" rx="2"/><rect x="94" y="50" width="12" height="24" fill="var(--down)" rx="2"/><rect x="114" y="57" width="12" height="20" fill="var(--down)" rx="2"/><rect x="134" y="64" width="12" height="22" fill="var(--down)" rx="2"/><rect x="154" y="70" width="12" height="20" fill="var(--down)" rx="2"/><rect x="174" y="78" width="12" height="22" fill="var(--down)" rx="2"/><rect x="194" y="84" width="12" height="26" fill="var(--up)" rx="2"/><text x="210" y="100" font-size="10" fill="var(--up)" font-weight="bold">9 = TD 9 완성</text><text x="30" y="20" font-size="9.5" fill="var(--quiet)">0번 봉 종가</text><circle cx="200" cy="128" r="4" fill="var(--ok)"/><text x="208" y="124" font-size="9.5" fill="var(--ok)" font-weight="bold">9번 종가 진입</text></svg>`
+    }
+  ];
+
+  // ── 4대존 (F존 | SF존) 패널 ──
+  const zoneView = { f: 'chart', sf: 'chart' };
+  try {
+    const saved = JSON.parse(sessionStorage.getItem('fz_zone_view') || 'null');
+    if (saved && (saved.f === 'chart' || saved.f === 'stock')) zoneView.f = saved.f;
+    if (saved && (saved.sf === 'chart' || saved.sf === 'stock')) zoneView.sf = saved.sf;
+  } catch (e) {}
+
+  let ZSCAN = null;
+  let zscanBusy = false;
+  let zscanAt = 0;
+
+  function zoneCriteriaHtml(z) {
+    return `<div class="muted">${escapeHtml(z.summary)}</div>
+      ${z.svg}
+      <div class="code-box">${escapeHtml(z.formula)}</div>
+      <div class="kv-list">
+        <div class="kv-row"><span class="kv-k">수급 조건</span><span class="kv-v">${escapeHtml(z.supply)}</span></div>
+        <div class="kv-row"><span class="kv-k">진입 타점</span><span class="kv-v">${escapeHtml(z.entry)}</span></div>
+        <div class="kv-row"><span class="kv-k">익절 · 손절</span><span class="kv-v">${escapeHtml(z.exit)}</span></div>
+        <div class="kv-row"><span class="kv-k">제외 · 주의</span><span class="kv-v">${escapeHtml(z.caution)}</span></div>
+      </div>`;
+  }
+
+  function zoneLevelsText(item, side) {
+    const z = item.zones || {};
+    if (side === 'f') {
+      return '1차 F존 ' + num0(z.f1) + ' · 2차 F존 ' + num0(z.f2) + ' · SF존 ' + num0(z.sf);
+    }
+    return 'SF존 ' + num0(z.sf) + ' · 2차 F존 ' + num0(z.f2) + ' · 고점 ' + num0(z.high);
+  }
+
+  function zoneStockHtml(side) {
+    const name = side === 'f' ? 'F존' : 'SF존';
+    const items = (ZSCAN && ZSCAN[side]) || [];
+    const desc = side === 'f'
+      ? '현재가가 1차~2차 F존 되돌림 구간에 들어온 종목 · 탭하면 아래 차트로 이동'
+      : '현재가가 2차 F존 아래(SF존 지지·하단)로 내려온 종목 · 탭하면 아래 차트로 이동';
+    let body = '';
+    if (!ZSCAN) {
+      body = '<div class="empty">종목 스캔 중…</div>';
+    } else if (!items.length) {
+      body = '<div class="empty">지금 ' + name + ' 구간에 들어온 관심·보유 종목이 없어요.</div>';
+    } else {
+      body = items.map(it => {
+        const tone = (Number(it.chg) || 0) >= 0 ? 'chg-up' : 'chg-dn';
+        return '<button type="button" class="zrow" data-code="' + escapeHtml(it.code) + '" data-name="' + escapeHtml(it.name) + '">' +
+          '<div class="zrow-main">' +
+            '<div class="zrow-name">' + escapeHtml(it.name) + '<span class="zrow-code">' + escapeHtml(it.code) + '</span>' + tdBadge(TD[it.code]) + '</div>' +
+            '<div class="zrow-sub">' + escapeHtml(zoneLevelsText(it, side)) + '</div>' +
+          '</div>' +
+          '<div class="zrow-right">' +
+            '<div class="zrow-price">' + num0(it.price) + '원</div>' +
+            '<div class="zrow-chg ' + tone + '">' + pct0(it.chg) + '</div>' +
+            '<span class="status-tag ' + escapeHtml(it.status_tone || '') + '">' + escapeHtml(it.status_text || '') + '</span>' +
+          '</div>' +
+        '</button>';
+      }).join('');
+    }
+    const foot = ZSCAN
+      ? '고가권·돌파 ' + (ZSCAN.high_count || 0) + '종목 제외 · ' + (ZSCAN.count || 0) + '종목 스캔 · 일봉 ' + hhmm(ZSCAN.as_of)
+      : '';
+    return '<div class="zone-pane-head"><h2 class="zone-pane-title">' + name + ' 종목</h2><span class="pill">' + (ZSCAN ? items.length + '종목' : '스캔 중') + '</span></div>' +
+      '<div class="caption" style="margin-bottom:9px">' + desc + '</div>' +
+      '<div class="zone-stock-list">' + body + '</div>' +
+      (foot ? '<div class="caption" style="margin-top:8px">' + escapeHtml(foot) + '</div>' : '');
+  }
+
+  function zonePaneHtml(side) {
+    const name = side === 'f' ? 'F존' : 'SF존';
+    const view = zoneView[side];
+    if (view === 'stock') return zoneStockHtml(side);
+    const z = ZONES.find(x => x.id === (side === 'f' ? 'fzone' : 'sfzone'));
+    const pill = side === 'f' ? 'up' : 'ok';
+    return '<div class="zone-pane-head"><h2 class="zone-pane-title">' + name + ' 차트</h2><span class="pill ' + pill + '">' + escapeHtml(z.badge) + '</span></div>' +
+      zoneCriteriaHtml(z) +
+      '<div class="caption" style="margin-top:8px">실제 종목의 캔들·존선은 아래 <b>종목별 4대존 차트</b>에서 확인할 수 있어요.</div>';
+  }
+
+  function renderZonePanes() {
+    const f = el('zonePaneF'), sf = el('zonePaneSF');
+    if (!f || !sf) return;
+    f.innerHTML = zonePaneHtml('f');
+    sf.innerHTML = zonePaneHtml('sf');
+    document.querySelectorAll('.seg-btn').forEach(b => {
+      b.classList.toggle('active', zoneView[b.dataset.side] === b.dataset.view);
+      b.setAttribute('aria-selected', zoneView[b.dataset.side] === b.dataset.view ? 'true' : 'false');
+    });
+  }
+  document.querySelectorAll('.seg-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      zoneView[b.dataset.side] = b.dataset.view;
+      try { sessionStorage.setItem('fz_zone_view', JSON.stringify(zoneView)); } catch (e) {}
+      renderZonePanes();
+    });
+  });
+
+  async function refreshZoneScan(quiet) {
+    if (zscanBusy) return;
+    if (quiet && Date.now() - zscanAt < 60000) return;
+    zscanBusy = true;
+    try {
+      const res = await fetch('api/zone_scan', { cache: 'no-store' });
+      const d = await res.json();
+      if (d && d.ok) {
+        zscanAt = Date.now();
+        ZSCAN = d;
+      } else if (!ZSCAN) {
+        ZSCAN = { f: [], sf: [], high_count: 0, count: 0, as_of: '' };
+      }
+      renderZonePanes();
+    } catch (e) {
+      if (!ZSCAN) ZSCAN = { f: [], sf: [], high_count: 0, count: 0, as_of: '' };
+      renderZonePanes();
+    } finally {
+      zscanBusy = false;
+    }
+  }
+
+  // 참고 기준(골드존·38스윙존·만쥬 1번·TD 9)
+  const EXTRA_ZONES = ZONES.filter(z => z.id !== 'fzone' && z.id !== 'sfzone');
+  const zonePills = document.getElementById('zonePills');
+  const zoneDetailCard = document.getElementById('zoneDetailCard');
+  let activeZone = 'goldzone';
+  try {
+    const savedZ = sessionStorage.getItem('fz_active_zone');
+    if (savedZ && EXTRA_ZONES.some(z => z.id === savedZ)) activeZone = savedZ;
+  } catch (e) {}
+  function renderZone() {
+    zonePills.innerHTML = '';
+    EXTRA_ZONES.forEach(z => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'chip' + (z.id === activeZone ? ' active' : '');
+      btn.textContent = z.label;
+      btn.addEventListener('click', () => {
+        activeZone = z.id;
+        try { sessionStorage.setItem('fz_active_zone', activeZone); } catch (e) {}
+        renderZone();
+      });
+      zonePills.appendChild(btn);
+    });
+    const z = EXTRA_ZONES.find(x => x.id === activeZone) || EXTRA_ZONES[0];
+    zoneDetailCard.innerHTML =
+      '<div class="card-head" style="margin-bottom:6px"><h3 class="zone-pane-title" style="font-size:15px">' + escapeHtml(z.label) + '</h3><span class="pill">' + escapeHtml(z.badge) + '</span></div>' +
+      zoneCriteriaHtml(z);
+  }
+  renderZone();
+
+  // ── 4. 테마별 가장 센 순서 · 1등주/2등주/3등주 구별 ──
+  const BASE_THEMES = [
+    {
+      id: 'robot', order: 1, name: '로봇 · 피지컬AI', badge: '1순위 주도섹터 · 평균 +8.51%', pillClass: 'up',
+      stocks: [
+        { rank: 1, name: '로보티즈', code: '108490', chg: '+2.66%', up: true, zone: 'F존·38스윙', supply: '기관 순매수 +338억 (코스닥 기관 TOP)', note: '하락장에서도 빨간불 지킨 진짜 1등주' },
+        { rank: 2, name: '레인보우로보틱스', code: '277810', chg: '상승', up: true, zone: '38스윙존', supply: '기관 순매수 상위권 동반 유입', note: '2등주 커플링 확인용' },
+        { rank: 3, name: '삼현 / 한라캐스트', code: '437730', chg: '조정', up: false, zone: 'F존 감시', supply: '외인 순매도 출회 (-96억 / -83억)', note: '수급 이탈 시 눌림 확인 후 접근' }
+      ]
+    },
+    {
+      id: 'defense', order: 2, name: '방산 · 우주', badge: '2순위 외인 1위 수급', pillClass: 'up',
+      stocks: [
+        { rank: 1, name: '한화에어로스페이스', code: '012450', chg: '-3.05%', up: false, zone: '38스윙존·보유감시', supply: '외국인 순매수 전체 1위 (+298억 · 6일 연속)', note: '지수 -5.3% 급락 속에서도 외인 6일 연속 매집 1등' },
+        { rank: 2, name: 'LIG넥스원', code: '079550', chg: '-2.70%', up: false, zone: '38스윙존', supply: '기관 순매수 전환 (+51억)', note: '2등주 기관 수급 동반 확인' }
+      ]
+    },
+    {
+      id: 'power', order: 3, name: '전력기기 · 원전', badge: '3순위 기관 1위 수급', pillClass: 'warn',
+      stocks: [
+        { rank: 1, name: 'HD현대일렉트릭', code: '267260', chg: '-4.13%', up: false, zone: '38스윙존', supply: '기관 순매수 전체 1위 (+940억 · 3일 연속)', note: '기관 1등 픽 (단 외인 -746억 엇갈림 체크)' },
+        { rank: 2, name: '효성중공업', code: '298040', chg: '-6.26%', up: false, zone: '골드존', supply: '외국인 순매수 전체 2위 (+268억)', note: '외인 수급 강한 2등주' },
+        { rank: 3, name: '비에이치아이 / LS', code: '083650', chg: '-1.73%', up: false, zone: '38스윙존', supply: '기관 +237억 / 외인 +205억', note: '원전·전선 동반 수급' }
+      ]
+    },
+    {
+      id: 'semi', order: 4, name: '반도체 소부장', badge: '4순위 대형↓·소부장 외인↑', pillClass: 'ok',
+      stocks: [
+        { rank: 1, name: '하나마이크론', code: '067310', chg: '-8.74%', up: false, zone: 'F존 눌림', supply: '외인 코스닥 1위 (+244억 · 2일 연속)', note: '대형주 투매 속 외인이 먼저 담은 소부장 1등' },
+        { rank: 2, name: '유진테크 / 대덕전자', code: '084370', chg: '-6.61%', up: false, zone: '38스윙존', supply: '유진 외인 3일연속 +207억 · 대덕 기관 10일연속 +291억', note: '연속 수급 우량 소부장' },
+        { rank: 3, name: 'SK하이닉스 / 삼성전자', code: '000660', chg: '-8.12%', up: false, zone: '관망', supply: '외인·기관 대규모 순매도 (-9,378억 / -9,032억)', note: '외인 매도 멈추기 전까지 관망' }
+      ]
+    },
+    {
+      id: 'auto', order: 5, name: '자동차 · 물류', badge: '5순위 지수 방어 수급', pillClass: 'down',
+      stocks: [
+        { rank: 1, name: '현대차', code: '005380', chg: '-2.34%', up: false, zone: '38스윙존', supply: '기관 순매수 전체 2위 (+609억 · 매수 전환)', note: '급락장 방어 + 기관 매수 전환' },
+        { rank: 2, name: '현대글로비스', code: '086280', chg: '-3.62%', up: false, zone: '38스윙존', supply: '외국인 8일 연속 순매수 (+211억)', note: '연속 외인 수급 최장' }
+      ]
+    },
+    {
+      id: 'aisw', order: 6, name: 'AI·SW·보안 (내종목)', badge: '보유·감시 관리', pillClass: 'purple',
+      stocks: [
+        { rank: 1, name: 'LG씨엔에스', code: '064400', chg: '보유감시', up: true, zone: 'AI·SI 대장주', supply: 'AI·SI 대장주 (신규 우량주 감시)', note: '-2% 손절/익절 기준 준수' },
+        { rank: 2, name: 'NAVER', code: '035420', chg: '-3.34%', up: false, zone: '38스윙존', supply: '기관 순매수 +225억', note: '국내 대표 AI·플랫폼 우량주' },
+        { rank: 3, name: '드림시큐리티 / 파수AI', code: '203650', chg: '보유감시', up: false, zone: '정리·감시', supply: '보안·AI (엔키화이트햇 1.2조 대금 유입)', note: '드림 100주·파수 70주 손절/반등 정리 관리' }
+      ]
+    }
+  ];
+  const themeFilterPills = document.getElementById('themeFilterPills');
+  const themeRankContainer = document.getElementById('themeRankContainer');
+  let activeThemeFilter = 'all';
+  try {
+    const savedTF = sessionStorage.getItem('fz_theme_filter');
+    if (savedTF) activeThemeFilter = savedTF;
+  } catch (e) {}
+
+  function getCustomStocks() {
+    const list = [];
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith('fz_custom_stock_')) {
+          const v = JSON.parse(localStorage.getItem(k));
+          if (v && v.name) list.push({ key: k, ...v });
+        }
+      }
+    } catch (e) {}
+    return list;
+  }
+
+  function renderThemeRanks() {
+    if (!themeFilterPills || !themeRankContainer) return;
+    themeFilterPills.innerHTML = '';
+    const filters = [{ id: 'all', label: '전체 (센 순서)' }].concat(BASE_THEMES.map(t => ({ id: t.id, label: t.name })));
+    filters.forEach(f => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'chip' + (activeThemeFilter === f.id ? ' active' : '');
+      btn.textContent = f.label;
+      btn.addEventListener('click', () => {
+        activeThemeFilter = f.id;
+        try { sessionStorage.setItem('fz_theme_filter', activeThemeFilter); } catch (e) {}
+        renderThemeRanks();
+      });
+      themeFilterPills.appendChild(btn);
+    });
+
+    const customs = getCustomStocks();
+    const visibleThemes = BASE_THEMES
+      .filter(t => activeThemeFilter === 'all' || t.id === activeThemeFilter)
+      .sort((a, b) => a.order - b.order);
+
+    themeRankContainer.innerHTML = '';
+    visibleThemes.forEach(t => {
+      const block = document.createElement('div');
+      block.className = 'theme-block';
+
+      const customForTheme = customs.filter(c => c.themeId === t.id);
+      const merged = t.stocks.map(s => ({ ...s, isCustom: false })).concat(customForTheme.map(c => ({ ...c, isCustom: true })));
+      merged.sort((a, b) => a.rank - b.rank);
+
+      block.innerHTML = `
+        <div class="theme-header">
+          <div class="theme-title"><span class="theme-rank-num">${t.order}</span>${escapeHtml(t.name)}</div>
+          <span class="pill ${t.pillClass}">${escapeHtml(t.badge)}</span>
+        </div>
+        <div class="theme-stocks"></div>
+      `;
+
+      const listEl = block.querySelector('.theme-stocks');
+      merged.forEach(s => {
+        const rCls = s.rank === 1 ? 'r1' : (s.rank === 2 ? 'r2' : 'r3');
+        const rLabel = s.rank === 1 ? '1등 대장' : (s.rank === 2 ? '2등 주' : '3등 참고');
+        const row = document.createElement('div');
+        row.className = 'stock-row' + (s.rank === 1 ? ' rank-1' : '');
+        const q = s.code ? QUOTES[s.code] : null;
+        const chgTxt = q ? pct0(q.chg) : (s.chg || '추가');
+        const upNow = q ? q.chg >= 0 : s.up;
+        row.innerHTML = `
+          <div class="stock-left">
+            <span class="rank-badge ${rCls}">${rLabel}</span>
+            <div style="min-width:0">
+              <div class="stock-name-line">
+                <span class="stock-name">${escapeHtml(s.name)}</span>
+                ${s.code ? `<span class="stock-code">${escapeHtml(s.code)}</span>` : ''}
+                ${s.code && TD[s.code] ? tdBadge(TD[s.code]) : ''}
+                ${s.zone ? `<span class="pill">${escapeHtml(s.zone)}</span>` : ''}
+              </div>
+              <div class="stock-supply">${escapeHtml(s.supply || '')}</div>
+              ${s.note ? `<div class="stock-note">${escapeHtml(s.note)}</div>` : ''}
+            </div>
+          </div>
+          <div class="stock-right">
+            ${q ? `<div class="stock-price mono">${num0(q.price)}원</div>` : ''}
+            <div class="stock-chg ${upNow ? 'chg-up' : 'chg-dn'}">${escapeHtml(chgTxt)}</div>
+            ${s.isCustom ? `<div class="stock-actions"><button type="button" class="mini-btn del-custom">삭제</button></div>` : ''}
+          </div>
+        `;
+        if (s.code) {
+          row.addEventListener('click', () => openNews(s.code, String(s.name).split(' / ')[0]));
+        }
+        if (s.isCustom) {
+          row.querySelector('.del-custom').addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            try { localStorage.removeItem(s.key); } catch (e) {}
+            renderThemeRanks();
+          });
+        }
+        listEl.appendChild(row);
+      });
+
+      themeRankContainer.appendChild(block);
+    });
+  }
+
+  document.getElementById('addThemeStockBtn').addEventListener('click', () => {
+    const name = document.getElementById('addStockName').value.trim();
+    if (!name) return;
+    const obj = {
+      themeId: document.getElementById('addThemeSelect').value,
+      rank: Number(document.getElementById('addRankSelect').value) || 1,
+      name,
+      supply: document.getElementById('addStockSupply').value.trim() || '장중 수급 확인',
+      chg: '직접추가',
+      up: true,
+      zone: '관심'
+    };
+    try { localStorage.setItem('fz_custom_stock_' + Date.now(), JSON.stringify(obj)); } catch (e) {}
+    document.getElementById('addStockName').value = '';
+    document.getElementById('addStockSupply').value = '';
+    renderThemeRanks();
+  });
+
+  // ── 상한가 · 급등 흐름 ──
+  function renderLimitUps() {
+    const box = el('limitUpList');
+    if (!box) return;
+    const arr = Object.keys(QUOTES).map(code => ({ code, ...QUOTES[code] })).filter(q => q && q.price && q.chg !== null && q.chg !== undefined && !isNaN(q.chg));
+    arr.sort((a, b) => b.chg - a.chg);
+    const hot = arr.filter(q => q.chg >= 15);
+    const show = hot.length ? hot.slice(0, 6) : arr.slice(0, 3);
+    const stamp = el('limitUpStamp');
+    if (stamp) stamp.textContent = hot.length ? '급등 ' + hot.length + '종목' : '상승률 상위';
+    if (!show.length) {
+      box.innerHTML = '<div class="empty">시세를 불러오는 중…</div>';
+      return;
+    }
+    box.innerHTML = show.map(q => {
+      const tag = q.chg >= 29.5 ? '<span class="pill up">상한가</span>' : (q.chg >= 15 ? '<span class="pill up">급등</span>' : '');
+      return '<button type="button" class="tp-row" data-code="' + escapeHtml(q.code) + '" data-name="' + escapeHtml(q.name) + '">' +
+        '<div class="tp-body">' +
+          '<div class="tp-name-line"><span class="tp-name">' + escapeHtml(q.name) + '</span><span class="tp-code">' + escapeHtml(q.code) + '</span>' + tag + '</div>' +
+          '<div class="tp-why">' + (hot.length ? '지금 +15% 이상 오른 종목' : '관심 종목 상승률 상위') + '</div>' +
+        '</div>' +
+        '<div class="tp-quote"><div class="tp-price">' + num0(q.price) + '원</div><div class="tp-chg ' + toneOf(q.chg) + '">' + pct0(q.chg) + '</div></div>' +
+      '</button>';
+    }).join('');
+    box.querySelectorAll('.tp-row').forEach(row => {
+      row.addEventListener('click', () => openNews(row.dataset.code, row.dataset.name));
+    });
+  }
+
+  // ── 5. 수급 (코스피·코스닥 외인·기관·프로그램·선물) ──
+  let SUPPLY = null;
+  let supplyBusy = false;
+  let supplyAt = 0;
+  function eok(v) {
+    if (v === null || v === undefined || isNaN(v)) return '—';
+    const n = Math.abs(v) >= 10 ? Math.round(v) : Math.round(v * 10) / 10;
+    return (v > 0 ? '+' : '') + n.toLocaleString('ko-KR') + '억';
+  }
+  function idxNum(v) {
+    if (v === null || v === undefined || isNaN(v)) return '—';
+    return Number(v).toLocaleString('ko-KR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function decNum(v) {
+    if (v === null || v === undefined || isNaN(v)) return '—';
+    return Number(v).toLocaleString('ko-KR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function renderSupply(d) {
+    const body = el('supplyBody');
+    if (!body) return;
+    if (!d || !d.ok) {
+      body.innerHTML = '<div class="empty">시장 수급을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</div>';
+      const bad = el('supplyStamp');
+      if (bad) bad.textContent = '수급 불러오기 실패';
+      return;
+    }
+    const stamp = el('supplyStamp');
+    if (stamp) stamp.textContent = d.source + ' · ' + hhmm(d.as_of);
+    let h = '';
+    (d.markets || []).forEach(m => {
+      const inv = m.investors || {};
+      const prog = m.program || {};
+      const hasProg = prog.total !== null && prog.total !== undefined;
+      const bd = inv.bizdate ? inv.bizdate.slice(0, 4) + '.' + inv.bizdate.slice(4, 6) + '.' + inv.bizdate.slice(6, 8) : '';
+      h += '<div class="mkt">' +
+        '<div class="mkt-head">' +
+          '<span class="mkt-name">' + escapeHtml(m.name) + '</span>' +
+          '<span class="mkt-idx">' + idxNum(m.index) + '</span>' +
+          '<span class="mkt-chg ' + toneOf(m.chg) + '">' + ((Number(m.chg_amt) > 0 ? '+' : '') + decNum(m.chg_amt)) + ' (' + pct0(m.chg) + ')</span>' +
+        '</div>' +
+        '<div class="mkt-grid">' +
+          '<div class="stat"><span class="stat-k">개인</span><b class="stat-v ' + toneOf(inv.indiv) + '">' + eok(inv.indiv) + '</b></div>' +
+          '<div class="stat"><span class="stat-k">외국인</span><b class="stat-v ' + toneOf(inv.foreign) + '">' + eok(inv.foreign) + '</b></div>' +
+          '<div class="stat"><span class="stat-k">기관</span><b class="stat-v ' + toneOf(inv.inst) + '">' + eok(inv.inst) + '</b></div>' +
+        '</div>' +
+        (hasProg
+          ? '<div class="mkt-prog"><span>프로그램</span><span>차익 <b class="' + toneOf(prog.arb) + '">' + eok(prog.arb) + '</b></span><span>비차익 <b class="' + toneOf(prog.non_arb) + '">' + eok(prog.non_arb) + '</b></span><span>전체 <b class="' + toneOf(prog.total) + '">' + eok(prog.total) + '</b></span>' + (prog.time ? '<span class="flow-note" style="margin:0">' + hhmmss(prog.time) + ' 기준</span>' : '') + '</div>'
+          : '') +
+        (bd ? '<div class="flow-note">' + bd + ' 장중 누적 기준</div>' : '') +
+      '</div>';
+    });
+    const f = d.futures;
+    if (f) {
+      h += '<div class="mkt">' +
+        '<div class="mkt-head">' +
+          '<span class="mkt-name">' + escapeHtml(f.name || '코스피 200 선물') + '</span>' +
+          '<span class="mkt-idx">' + idxNum(f.price) + '</span>' +
+          '<span class="mkt-chg ' + toneOf(f.chg) + '">' + ((Number(f.chg_amt) > 0 ? '+' : '') + decNum(f.chg_amt)) + ' (' + pct0(f.chg) + ')</span>' +
+        '</div>' +
+        '<div class="mkt-prog"><span>전일 <b>' + decNum(f.prev) + '</b></span><span>시가 <b>' + decNum(f.open) + '</b></span><span>고가 <b>' + decNum(f.high) + '</b></span><span>저가 <b>' + decNum(f.low) + '</b></span></div>' +
+      '</div>';
+    }
+    body.innerHTML = h;
+  }
+  async function refreshSupply(quiet) {
+    if (supplyBusy) return;
+    if (quiet && Date.now() - supplyAt < 30000) return;
+    supplyBusy = true;
+    const stamp = el('supplyStamp');
+    if (!quiet && stamp) stamp.textContent = '불러오는 중…';
+    try {
+      const res = await fetch('api/supply', { cache: 'no-store' });
+      const d = await res.json();
+      SUPPLY = d;
+      supplyAt = Date.now();
+      renderSupply(d);
+    } catch (e) {
+      renderSupply(null);
+    } finally {
+      supplyBusy = false;
+    }
+  }
+
+  // ── 이벤트 위임: F존·SF존 종목 → 차트로 이동 ──
+  document.addEventListener('click', (ev) => {
+    const row = ev.target.closest ? ev.target.closest('.zone-stock-list .zrow') : null;
+    if (!row) return;
+    const code = row.dataset.code;
+    const name = row.dataset.name;
+    if (!code) return;
+    loadChart(code, name);
+    const card = el('zoneChartCard');
+    if (card && card.scrollIntoView) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  const tdCardEl = el('tdCard');
+  if (tdCardEl) tdCardEl.addEventListener('toggle', () => { if (tdCardEl.open) refreshTD(false); });
+
+  // ── 🎂 젠슨 황의 5층 케이크 이론 (SBS Biz 2026-12-28 · 이효석 HS아카데미 대표) ──
+  const CAKE_LAYERS = [
+    {
+      tier: 5, name: '애플리케이션', en: 'Applications', color: 'var(--cake5)', soft: 'var(--cake5-soft)', w: '82%',
+      sub: 'AI 에이전트 · 로봇 · 자율주행 · 의료',
+      desc: 'AI가 실제로 돈을 버는 마지막 층. AI 에이전트·개인 비서·제조 로봇·자율주행·의료 진단이 산업 현장에 퍼지면 1~4층 수요를 다시 끌어올립니다.',
+      kw: ['AI 에이전트', '피지컬 AI·로봇', '자율주행', '의료 진단', '개인 비서'],
+      kr: [
+        { name: '현대모비스', code: '012330', role: '자율주행·전동화 부품', mark: 'watch' },
+        { name: '에스피지', code: '058610', role: '로봇 감속기·액추에이터', mark: 'hold' },
+        { name: '로보티즈', code: '108490', role: '서비스·물류 자율주행 로봇' },
+        { name: '레인보우로보틱스', code: '277810', role: '휴머노이드·협동로봇' },
+        { name: '루닛', code: '328130', role: 'AI 의료 영상 진단' },
+        { name: '더존비즈온', code: '012510', role: 'AI ERP·기업 에이전트' }
+      ],
+      us: [
+        { name: 'Tesla', code: 'TSLA', role: '로보택시·옵티머스' },
+        { name: 'Intuitive Surgical', code: 'ISRG', role: '수술 로봇 다빈치' },
+        { name: 'Salesforce', code: 'CRM', role: 'AI 에이전트(Agentforce)' },
+        { name: 'ServiceNow', code: 'NOW', role: '기업 AI 워크플로' },
+        { name: 'Symbotic', code: 'SYM', role: '물류·창고 로봇' }
+      ]
+    },
+    {
+      tier: 4, name: '모델', en: 'Models', color: 'var(--cake4)', soft: 'var(--cake4-soft)', w: '87%',
+      sub: '초거대 LLM · 신경망 · AlphaFold',
+      desc: 'GPT-4·Llama 3·AlphaFold 같은 초거대 AI 모델과 신경망·지식그래프. 막대한 컴퓨팅을 흠수해 지능으로 바꾸는 플랫폼 층입니다.',
+      kw: ['초거대 LLM', '신경망', '지식그래프', 'AlphaFold', 'AI 플랫폼'],
+      kr: [
+        { name: 'NAVER', code: '035420', role: '하이퍼클로바X·AI 검색' },
+        { name: '카카오', code: '035720', role: '카나나·AI 서비스' },
+        { name: 'KT', code: '030200', role: '독자 LLM·AI 클라우드' }
+      ],
+      us: [
+        { name: 'Microsoft', code: 'MSFT', role: 'OpenAI·Azure' },
+        { name: 'Alphabet', code: 'GOOGL', role: 'Gemini·DeepMind' },
+        { name: 'Meta', code: 'META', role: 'Llama 오픈모델' },
+        { name: 'Amazon', code: 'AMZN', role: 'AWS·Nova' },
+        { name: 'Palantir', code: 'PLTR', role: 'AIP·데이터 분석' }
+      ]
+    },
+    {
+      tier: 3, name: '인프라', en: 'Infrastructure', color: 'var(--cake3)', soft: 'var(--cake3-soft)', w: '92%',
+      sub: 'AI 팩토리 · 액침냉각 · 데이터센터',
+      desc: '칩을 모아 돌리는 AI 팩토리와 데이터센터. 전력과 발열을 견디는 액침냉각(Liquid Cooling)과 이를 설계·구축하는 SI·EPC가 핵심입니다.',
+      kw: ['AI 데이터센터', '액침냉각', 'AI 팩토리', 'SI·EPC', '전력 인프라'],
+      kr: [
+        { name: '삼성SDS', code: '018260', role: '클라우드·AI 데이터센터 SI', mark: 'watch' },
+        { name: 'LG씨엔에스', code: '064400', role: 'AI·SI 대장주·데이터센터', mark: 'hold' },
+        { name: '삼성E&A', code: '028050', role: '데이터센터·반도체 EPC', mark: 'hold' },
+        { name: 'LS에코에너지', code: '229640', role: '전력선·데이터센터 케이블' },
+        { name: 'GST', code: '083450', role: '가스 정화·칠러 등 열관리 장비' }
+      ],
+      us: [
+        { name: 'Vertiv', code: 'VRT', role: '데이터센터 냉각·전력' },
+        { name: 'Super Micro', code: 'SMCI', role: 'AI 서버' },
+        { name: 'Dell', code: 'DELL', role: 'AI 서버·스토리지' },
+        { name: 'Arista Networks', code: 'ANET', role: 'AI 데이터센터 네트워크' },
+        { name: 'Equinix', code: 'EQIX', role: '데이터센터 REIT' }
+      ]
+    },
+    {
+      tier: 2, name: '칩', en: 'Chips', color: 'var(--cake2)', soft: 'var(--cake2-soft)', w: '96%',
+      sub: 'HBM · GPU · 파운드리 · 소부장',
+      desc: 'AI 연산의 심장. HBM과 GPU(NVIDIA H200·B200), 프로세서가 케이크 2층을 받칩니다. 국내는 HBM·파운드리·소부장이 세계 AI 칩 공급망에 직결됩니다.',
+      kw: ['HBM', 'GPU', '파운드리', 'TC본더', 'AI 가속기 PCB'],
+      kr: [
+        { name: 'SK하이닉스', code: '000660', role: 'HBM 1위·AI 메모리' },
+        { name: '삼성전자', code: '005930', role: 'HBM·파운드리·메모리' },
+        { name: '한미반도체', code: '042700', role: 'HBM TC본더' },
+        { name: '이수페타시스', code: '007660', role: 'AI 가속기 고다층 PCB' }
+      ],
+      us: [
+        { name: 'NVIDIA', code: 'NVDA', role: 'Blackwell GPU·AI 가속기' },
+        { name: 'Broadcom', code: 'AVGO', role: 'AI ASIC·네트워킹' },
+        { name: 'TSMC', code: 'TSM', role: '세계 1위 파운드리' },
+        { name: 'AMD', code: 'AMD', role: 'AI GPU·CPU' },
+        { name: 'Micron', code: 'MU', role: 'HBM·메모리' }
+      ]
+    },
+    {
+      tier: 1, name: '에너지', en: 'Energy', color: 'var(--cake1)', soft: 'var(--cake1-soft)', w: '100%',
+      sub: '전력망 · 변압기 · 원전 · 발전',
+      desc: 'AI를 돌리는 건 결국 전기입니다. AI 데이터센터 전력이 물리적 한계(Physical Constraint)에 부딪히며 전력망·변압기·원전·발전이 국가 기반 인프라(AI as National Infrastructure)로 재평가됩니다.',
+      kw: ['전력망', '변압기', '원전·SMR', '가스터빈', '전력 슈퍼사이클'],
+      kr: [
+        { name: '두산에너빌리티', code: '034020', role: '원전 주기기·SMR·가스터빈' },
+        { name: 'HD현대일렉트릭', code: '267260', role: '변압기·중전기 (미국 직수출)' },
+        { name: '효성중공업', code: '298040', role: '변압기·전력기기·STATCOM' },
+        { name: '일진전기', code: '103590', role: '전선·변압기' },
+        { name: 'LS일렉트릭', code: '010120', role: '전력기기·배전·자동화' }
+      ],
+      us: [
+        { name: 'Constellation Energy', code: 'CEG', role: '미국 최대 원전 발전사' },
+        { name: 'Vistra', code: 'VST', role: '발전·AI 전력 공급계약' },
+        { name: 'GE Vernova', code: 'GEV', role: '가스터빈·전력망' },
+        { name: 'Eaton', code: 'ETN', role: '데이터센터 전력관리' }
+      ]
+    }
+  ];
+  let cakeOpen = null;
+  try {
+    const savedCake = sessionStorage.getItem('fz_cake_open');
+    if (savedCake && CAKE_LAYERS.some(l => String(l.tier) === savedCake)) cakeOpen = savedCake;
+  } catch (e) {}
+
+  function cakeMineHtml(layer) {
+    const all = layer.kr.concat(layer.us);
+    const hold = all.filter(s => s.mark === 'hold').map(s => s.name);
+    const watch = all.filter(s => s.mark === 'watch').map(s => s.name);
+    let out = '';
+    if (hold.length) out += '<span class="cake-mine-item"><em class="hold">보유</em><b>' + escapeHtml(hold.join(', ')) + '</b></span>';
+    if (watch.length) out += '<span class="cake-mine-item"><em class="watch">관심</em><b>' + escapeHtml(watch.join(', ')) + '</b></span>';
+    return out ? '<span class="cake-mine">' + out + '</span>' : '';
+  }
+  function cakeRowHtml(s, isKr) {
+    const mark = s.mark === 'hold' ? '<span class="cake-badge hold">보유</span>'
+      : (s.mark === 'watch' ? '<span class="cake-badge watch">관심</span>' : '');
+    const q = isKr ? '<span class="cake-q" data-cake-code="' + escapeHtml(s.code) + '"></span>' : '';
+    const tag = isKr ? 'button' : 'div';
+    const attrs = isKr ? ' type="button" data-code="' + escapeHtml(s.code) + '" data-name="' + escapeHtml(s.name) + '"' : '';
+    return '<' + tag + ' class="cake-row"' + attrs + '>' +
+      '<div class="cake-row-top">' +
+        '<span class="cake-stk">' + escapeHtml(s.name) + '</span>' +
+        '<span class="cake-code">' + escapeHtml(s.code) + '</span>' +
+        mark + q +
+      '</div>' +
+      '<div class="cake-role">' + escapeHtml(s.role) + '</div>' +
+      '</' + tag + '>';
+  }
+  function renderCake() {
+    const box = el('cakeStack');
+    if (!box) return;
+    box.innerHTML = CAKE_LAYERS.map(l => {
+      const open = cakeOpen === String(l.tier);
+      const krRows = l.kr.map(s => cakeRowHtml(s, true)).join('');
+      const usRows = l.us.map(s => cakeRowHtml(s, false)).join('');
+      return '<article class="cake-layer' + (open ? ' open' : '') + '" data-tier="' + l.tier + '" style="--w:' + l.w + ';--cake:' + l.color + ';--cake-soft:' + l.soft + '">' +
+        '<button class="cake-head" type="button" aria-expanded="' + (open ? 'true' : 'false') + '">' +
+          '<span class="cake-head-row">' +
+            '<span class="cake-tier">' + l.tier + '층</span>' +
+            '<span class="cake-title-wrap">' +
+              '<span class="cake-name">' + escapeHtml(l.name) + '<span class="cake-en">' + escapeHtml(l.en) + '</span></span>' +
+              '<span class="cake-sub">' + escapeHtml(l.sub) + '</span>' +
+            '</span>' +
+            '<span class="cake-chev" aria-hidden="true">' + (open ? '−' : '+') + '</span>' +
+          '</span>' +
+          cakeMineHtml(l) +
+        '</button>' +
+        '<div class="cake-body">' +
+          '<p class="cake-desc">' + escapeHtml(l.desc) + '</p>' +
+          '<div class="cake-kw">' + l.kw.map(k => '<span>' + escapeHtml(k) + '</span>').join('') + '</div>' +
+          '<div class="cake-cols">' +
+            '<div><h4 class="cake-col-title">국내 관련주<span class="cnt">' + l.kr.length + '</span></h4><div class="cake-rows">' + krRows + '</div></div>' +
+            '<div><h4 class="cake-col-title">미국 관련주<span class="cnt">' + l.us.length + '</span></h4><div class="cake-rows">' + usRows + '</div></div>' +
+          '</div>' +
+        '</div>' +
+      '</article>';
+    }).join('');
+    box.querySelectorAll('.cake-head').forEach(h => h.addEventListener('click', () => {
+      const layerEl = h.closest('.cake-layer');
+      if (!layerEl) return;
+      const tier = layerEl.dataset.tier;
+      const willOpen = !layerEl.classList.contains('open');
+      box.querySelectorAll('.cake-layer').forEach(x => {
+        x.classList.toggle('open', willOpen && x === layerEl);
+        const hb = x.querySelector('.cake-head');
+        if (hb) hb.setAttribute('aria-expanded', x.classList.contains('open') ? 'true' : 'false');
+        const ch = x.querySelector('.cake-chev');
+        if (ch) ch.textContent = x.classList.contains('open') ? '−' : '+';
+      });
+      cakeOpen = willOpen ? tier : null;
+      try {
+        if (cakeOpen) sessionStorage.setItem('fz_cake_open', cakeOpen);
+        else sessionStorage.removeItem('fz_cake_open');
+      } catch (e) {}
+    }));
+    box.querySelectorAll('button.cake-row').forEach(r => r.addEventListener('click', () => openNews(r.dataset.code, r.dataset.name)));
+    renderCakeQuotes();
+  }
+  function renderCakeQuotes() {
+    document.querySelectorAll('#panel-cake .cake-q').forEach(node => {
+      const q = QUOTES[node.dataset.cakeCode];
+      if (q && q.price) {
+        node.innerHTML = '<b>' + num0(q.price) + '원</b><span class="' + toneOf(q.chg) + '">' + pct0(q.chg) + '</span>';
+      } else {
+        node.innerHTML = '';
+      }
+    });
+  }
+
+  // ── 6. 매매법 플레이북 (서희파더 책 핵심 1~7탄) ──
+  const PB_FALLBACK = /*PB_FALLBACK_START*/{"as_of":"2026-12-29T11:48:34+09:00","cached":true,"chase":{"gainers":[{"accum_upper":1,"alert":false,"amt":4921.6,"chg":28.96,"code":"0158J0","high":38600,"manage":false,"market":"코스닥","mcap":5323.0,"name":"제논","new_high":true,"price":38300,"upper":false,"w52high":38600},{"accum_upper":1,"alert":false,"amt":1932.3,"chg":25.95,"code":"480200","high":15200,"manage":false,"market":"코스닥","mcap":2073.0,"name":"인터엑스","new_high":false,"price":14850,"upper":false,"w52high":23200},{"accum_upper":0,"alert":false,"amt":1255.1,"chg":24.77,"code":"178320","high":33900,"manage":false,"market":"코스닥","mcap":21507.0,"name":"서진시스템","new_high":false,"price":33750,"upper":false,"w52high":83300},{"accum_upper":1,"alert":true,"amt":147.9,"chg":20.43,"code":"086040","high":5480,"manage":true,"market":"코스닥","mcap":814.0,"name":"바이오톡스텍","new_high":true,"price":5100,"upper":false,"w52high":5480},{"accum_upper":0,"alert":false,"amt":193.8,"chg":19.29,"code":"493410","high":6520,"manage":false,"market":"코스닥","mcap":2920.0,"name":"넥스아이","new_high":false,"price":6370,"upper":false,"w52high":7900},{"accum_upper":2,"alert":false,"amt":183.3,"chg":18.18,"code":"354320","high":66900,"manage":false,"market":"코스닥","mcap":4237.0,"name":"알멕","new_high":false,"price":66300,"upper":false,"w52high":104000},{"accum_upper":4,"alert":false,"amt":639.3,"chg":18.16,"code":"347700","high":30350,"manage":false,"market":"코스닥","mcap":15594.0,"name":"스피어","new_high":false,"price":30250,"upper":false,"w52high":57300},{"accum_upper":2,"alert":false,"amt":425.3,"chg":17.24,"code":"486990","high":23900,"manage":false,"market":"코스닥","mcap":4910.0,"name":"노타","new_high":false,"price":22850,"upper":false,"w52high":59900},{"accum_upper":1,"alert":false,"amt":72.0,"chg":15.98,"code":"179880","high":10605,"manage":false,"market":"코스닥","mcap":1308.0,"name":"멜콘","new_high":false,"price":10380,"upper":false,"w52high":28800},{"accum_upper":0,"alert":false,"amt":167.9,"chg":14.67,"code":"295310","high":86000,"manage":false,"market":"코스닥","mcap":11105.0,"name":"에이치브이엠","new_high":false,"price":86000,"upper":false,"w52high":144000},{"accum_upper":4,"alert":false,"amt":191.9,"chg":14.19,"code":"322000","high":98700,"manage":false,"market":"코스피","mcap":10998.0,"name":"HD현대에너지솔루션","new_high":false,"price":98200,"upper":false,"w52high":256000},{"accum_upper":0,"alert":false,"amt":339.4,"chg":13.58,"code":"488280","high":19000,"manage":false,"market":"코스닥","mcap":1859.0,"name":"에스투더블유","new_high":false,"price":17150,"upper":false,"w52high":32050}],"value":[{"alert":false,"amt":13314.8,"chg":1.12,"code":"005930","high":181800,"manage":false,"market":"코스피","mcap":10564225.0,"name":"삼성전자","new_high":false,"price":180700,"upper":false,"w52high":374500},{"alert":false,"amt":13211.8,"chg":3.53,"code":"000660","high":1183000,"manage":false,"market":"코스피","mcap":8297821.0,"name":"SK하이닉스","new_high":false,"price":1174000,"upper":false,"w52high":2987000},{"alert":false,"amt":5487.6,"chg":6.08,"code":"0091L0","high":125600,"manage":false,"market":"코스닥","mcap":11828.0,"name":"엔키화이트햇","new_high":true,"price":111600,"upper":false,"w52high":125600},{"alert":false,"amt":4921.6,"chg":28.96,"code":"0158J0","high":38600,"manage":false,"market":"코스닥","mcap":5323.0,"name":"제논","new_high":true,"price":38300,"upper":false,"w52high":38600},{"alert":false,"amt":4599.4,"chg":-1.76,"code":"005935","high":152800,"manage":false,"market":"코스피","mcap":1206766.0,"name":"삼성전자우","new_high":false,"price":150400,"upper":false,"w52high":243500},{"alert":true,"amt":3261.6,"chg":-1.59,"code":"053800","high":443500,"manage":false,"market":"코스닥","mcap":44895.0,"name":"안랩","new_high":true,"price":403500,"upper":false,"w52high":443500},{"alert":false,"amt":2000.4,"chg":8.8,"code":"006400","high":458500,"manage":false,"market":"코스피","mcap":353438.0,"name":"삼성SDI","new_high":false,"price":457500,"upper":false,"w52high":723000},{"alert":false,"amt":1976.7,"chg":0.11,"code":"009150","high":939000,"manage":false,"market":"코스피","mcap":685688.0,"name":"삼성전기","new_high":false,"price":918000,"upper":false,"w52high":2417000},{"alert":false,"amt":1932.3,"chg":25.95,"code":"480200","high":15200,"manage":false,"market":"코스닥","mcap":2073.0,"name":"인터엑스","new_high":false,"price":14850,"upper":false,"w52high":23200},{"alert":false,"amt":1930.1,"chg":11.32,"code":"060720","high":21550,"manage":false,"market":"코스닥","mcap":4937.0,"name":"KH바텍","new_high":true,"price":20850,"upper":false,"w52high":21550}]},"gold":[{"amt":5488.5,"base":125600,"base_date":"20261229","base_kind":"전고점 돌파 고가","breakout":true,"chg":6.18,"code":"0091L0","g1":120500,"g2":115500,"g3":110500,"high":125600,"long_chg":13.2,"low":106100,"mcap":11838.0,"name":"엔키화이트햇","price":111700,"prior_high":111600,"qualify":true,"state":"G2~G3 · 2차 골드존","state_tone":"mid","t3":124000,"t8":130000,"theme":"보안"},{"amt":4933.9,"base":38600,"base_date":"20261229","base_kind":"장대양봉 고가","breakout":true,"chg":28.28,"code":"0158J0","g1":37050,"g2":35500,"g3":33950,"high":38600,"long_chg":28.3,"low":33400,"mcap":5295.0,"name":"제논","price":38100,"prior_high":29700,"qualify":true,"state":"G1 위 · 눌림 대기","state_tone":"mid","t3":38150,"t8":40000,"theme":"보안·양자"},{"amt":3263.1,"base":443500,"base_date":"20261229","base_kind":"전고점 돌파 고가","breakout":true,"chg":-1.71,"code":"053800","g1":426000,"g2":408000,"g3":390500,"high":443500,"long_chg":14.5,"low":395000,"mcap":44840.0,"name":"안랩","price":403000,"prior_high":415000,"qualify":true,"state":"G2~G3 · 2차 골드존","state_tone":"mid","t3":439000,"t8":460000,"theme":"보안"},{"amt":2000.9,"base":458500,"base_date":"20261229","base_kind":"장대양봉 고가","breakout":false,"chg":8.8,"code":"006400","g1":440000,"g2":422000,"g3":403500,"high":458500,"long_chg":8.8,"low":428000,"mcap":353438.0,"name":"삼성SDI","price":457500,"prior_high":600000,"qualify":true,"state":"G1 위 · 눌림 대기","state_tone":"mid","t3":453000,"t8":475000,"theme":"2차전지"},{"amt":1938.2,"base":15200,"base_date":"20261229","base_kind":"장대양봉 고가","breakout":false,"chg":25.78,"code":"480200","g1":14590,"g2":13980,"g3":13380,"high":15200,"long_chg":25.6,"low":11790,"mcap":2070.0,"name":"인터엑스","price":14830,"prior_high":23200,"qualify":true,"state":"G1 위 · 눌림 대기","state_tone":"mid","t3":15030,"t8":15760,"theme":"보안"},{"amt":1933.4,"base":21550,"base_date":"20261229","base_kind":"장대양봉 고가","breakout":true,"chg":10.78,"code":"060720","g1":20700,"g2":19830,"g3":18960,"high":21550,"long_chg":10.8,"low":18260,"mcap":4913.0,"name":"KH바텍","price":20750,"prior_high":19860,"qualify":true,"state":"G1 위 · 눌림 대기","state_tone":"mid","t3":21300,"t8":22350,"theme":"부품"},{"amt":1256.9,"base":33900,"base_date":"20261229","base_kind":"장대양봉 고가","breakout":false,"chg":24.77,"code":"178320","g1":32550,"g2":31200,"g3":29850,"high":33900,"long_chg":24.8,"low":28500,"mcap":21507.0,"name":"서진시스템","price":33750,"prior_high":43200,"qualify":true,"state":"G1 위 · 눌림 대기","state_tone":"mid","t3":33550,"t8":35150,"theme":"통신장비"},{"amt":674.6,"base":25450,"base_date":"20261229","base_kind":"장대양봉 고가","breakout":false,"chg":11.67,"code":"009830","g1":24450,"g2":23400,"g3":22400,"high":25450,"long_chg":11.6,"low":22600,"mcap":57010.0,"name":"한화솔루션","price":25350,"prior_high":37500,"qualify":true,"state":"G1 위 · 눌림 대기","state_tone":"mid","t3":25200,"t8":26400,"theme":"태양광"},{"amt":642.1,"base":30350,"base_date":"20261229","base_kind":"장대양봉 고가","breakout":true,"chg":18.16,"code":"347700","g1":29150,"g2":27900,"g3":26700,"high":30350,"long_chg":17.6,"low":25500,"mcap":15594.0,"name":"스피어","price":30250,"prior_high":28950,"qualify":true,"state":"G1 위 · 눌림 대기","state_tone":"mid","t3":30000,"t8":31500,"theme":"소재"},{"amt":470.6,"base":78400,"base_date":"20261229","base_kind":"장대양봉 고가","breakout":false,"chg":10.98,"code":"272210","g1":75300,"g2":72100,"g3":69000,"high":78400,"long_chg":11.0,"low":70200,"mcap":146979.0,"name":"한화시스템","price":77800,"prior_high":89600,"qualify":true,"state":"G1 위 · 눌림 대기","state_tone":"mid","t3":77600,"t8":81300,"theme":"방산"},{"amt":425.5,"base":23900,"base_date":"20261229","base_kind":"장대양봉 고가","breakout":true,"chg":17.24,"code":"486990","g1":22950,"g2":22000,"g3":21050,"high":23900,"long_chg":17.2,"low":20350,"mcap":4910.0,"name":"노타","price":22850,"prior_high":21350,"qualify":true,"state":"G1~G2 · 1차 골드존","state_tone":"mid","t3":23650,"t8":24800,"theme":"AI"},{"amt":13318.1,"base":181800,"base_date":"20261229","base_kind":"오늘 고가(돌파 아님)","breakout":false,"chg":1.12,"code":"005930","g1":174500,"g2":167500,"g3":160000,"high":181800,"long_chg":null,"low":178300,"mcap":10564225.0,"name":"삼성전자","price":180700,"prior_high":279500,"qualify":false,"state":"G1 위 · 눌림 대기","state_tone":"mid","t3":179500,"t8":188500,"theme":"반도체"},{"amt":13219.1,"base":1183000,"base_date":"20261229","base_kind":"오늘 고가(돌파 아님)","breakout":false,"chg":3.53,"code":"000660","g1":1136000,"g2":1088000,"g3":1041000,"high":1183000,"long_chg":null,"low":1154000,"mcap":8297821.0,"name":"SK하이닉스","price":1174000,"prior_high":1855000,"qualify":false,"state":"G1 위 · 눌림 대기","state_tone":"mid","t3":1170000,"t8":1227000,"theme":"반도체"},{"amt":236.2,"base":287000,"base_date":"20261229","base_kind":"오늘 고가(돌파 아님)","breakout":false,"chg":-0.35,"code":"108490","g1":275500,"g2":264000,"g3":252500,"high":287000,"long_chg":null,"low":278500,"mcap":41886.0,"name":"로보티즈","price":285500,"prior_high":324000,"qualify":false,"state":"G1 위 · 눌림 대기","state_tone":"mid","t3":284000,"t8":297500,"theme":"로봇"},{"amt":226.1,"base":550000,"base_date":"20261229","base_kind":"오늘 고가(돌파 아님)","breakout":false,"chg":-0.74,"code":"277810","g1":528000,"g2":506000,"g3":484000,"high":550000,"long_chg":null,"low":535000,"mcap":103789.0,"name":"레인보우로보틱스","price":535000,"prior_high":618000,"qualify":false,"state":"G1 위 · 눌림 대기","state_tone":"mid","t3":544000,"t8":570000,"theme":"로봇"}],"jeonsang":[{"amt":1501,"amt_ok":false,"amt_today":481.2,"chg":7.3,"code":"229640","gap":9.67,"high":61000,"low":56200,"low_drop":-6.49,"name":"LS에코에너지","note":"급등 +21.78% · 거래대금 상위","open":60100,"prev":54800,"prev_amt":1501,"prev_chg":21.78,"price":58800,"status":"전상 · 시초 대비 -4%↓ 터치","status_key":"jeonsang","status_tone":"up","theme":"희토류·전선"},{"amt":86,"amt_ok":false,"amt_today":147.9,"chg":19.95,"code":"086040","gap":2.48,"high":5480,"low":4070,"low_drop":-6.22,"name":"바이오톡스텍","note":"3분기 흑자전환·수주잔고","open":4340,"prev":4235,"prev_amt":86,"prev_chg":29.91,"price":5080,"status":"전상 · 시초 대비 -4%↓ 터치","status_key":"jeonsang","status_tone":"up","theme":"바이오 CRO"},{"amt":18,"amt_ok":false,"amt_today":119.5,"chg":13.73,"code":"047400","gap":18.92,"high":5780,"low":4880,"low_drop":-11.27,"name":"유니온머티리얼","note":"페라이트 마그네트","open":5500,"prev":4625,"prev_amt":18,"prev_chg":29.92,"price":5260,"status":"전상 · 시초 대비 -4%↓ 터치","status_key":"jeonsang","status_tone":"up","theme":"희토류 대체"},{"amt":5020,"amt_ok":true,"amt_today":3263.1,"chg":-1.71,"code":"053800","gap":-0.49,"high":443500,"low":395000,"low_drop":-3.19,"name":"안랩","note":"급등 +14.53% · 52주 신고가","open":408000,"prev":410000,"prev_amt":5020,"prev_chg":14.53,"price":403000,"status":"약상 · 보합/갭하락 출발","status_key":"yaksang","status_tone":"down","theme":"보안"},{"amt":16,"amt_ok":false,"amt_today":16.3,"chg":-9.31,"code":"223310","gap":-4.38,"high":2905,"low":2370,"low_drop":-9.54,"name":"한국첨단솔루션","note":"양자내성 암호 메일 ZZMail","open":2620,"prev":2740,"prev_amt":16,"prev_chg":29.86,"price":2485,"status":"약상 · 보합/갭하락 출발","status_key":"yaksang","status_tone":"down","theme":"양자암호"},{"amt":2365,"amt_ok":true,"amt_today":4933.8,"chg":28.28,"code":"0158J0","gap":15.15,"high":38600,"low":33400,"low_drop":-2.34,"name":"제논","note":"키페어 AI 보안 MOU · 상장 초기","open":34200,"prev":29700,"prev_amt":2365,"prev_chg":29.98,"price":38100,"status":"갭상 출발 · 전상 대기","status_key":"wait","status_tone":"mid","theme":"보안·양자암호"},{"amt":119,"amt_ok":false,"amt_today":197.4,"chg":29.83,"code":"950200","gap":8.99,"high":6790,"low":5480,"low_drop":-3.86,"name":"소마젠","note":"모더나 맞춤형 암백신 기대","open":5700,"prev":5230,"prev_amt":119,"prev_chg":29.78,"price":6790,"status":"갭상 출발 · 전상 대기","status_key":"wait","status_tone":"mid","theme":"유전체"},{"amt":4,"amt_ok":false,"amt_today":31.8,"chg":29.84,"code":"290560","gap":15.81,"high":2915,"low":2530,"low_drop":-2.69,"name":"파라택시스이더리움","note":"실적 개선 전망","open":2600,"prev":2245,"prev_amt":4,"prev_chg":29.92,"price":2915,"status":"갭상 출발 · 전상 대기","status_key":"wait","status_tone":"mid","theme":"보안 SW"}],"market":"open","ok":true,"prev_day":"2026-12-28","regime":{"desc":"하락·조정장 모드 — 골드존 간격 -4% / -8% / -12% · 추격 매수 주의","label":"박영옥 공포장 ON","mode":"fear"},"source":"네이버 금융 공개 시세(주식) · 다음 금융 일봉"}/*PB_FALLBACK_END*/;
+  let PB = null;
+  let pbAt = 0;
+  let pbBusy = false;
+  let pbSnapshot = false;
+
+  function pbNum(v) { return (v === null || v === undefined || isNaN(v)) ? '—' : Math.round(Number(v)).toLocaleString('ko-KR'); }
+  function pbSigned(v, digits) {
+    if (v === null || v === undefined || isNaN(v)) return '—';
+    return (Number(v) > 0 ? '+' : '') + Number(v).toFixed(digits === undefined ? 2 : digits) + '%';
+  }
+
+  const JS_CHECKS = [
+    { id: 'fz_js_check_1', t: '① 대장주 & 거래대금 1,000억+', s: '상승장이면 2~3,000억 이상 · 2·3등주 제외' },
+    { id: 'fz_js_check_2', t: '② 장 마감 후 본질적 악재 없음', s: '공시·조회공시·악재 뉴스 확인' },
+    { id: 'fz_js_check_3', t: '③ 2등주 흐름 · 수급 창구', s: '2등주 동반 상승 + 창구(교보·키움 유리 / 삼성증권 주의)' }
+  ];
+  function renderJsChecks() {
+    const box = el('jsChecks');
+    if (!box) return;
+    let done = 0;
+    box.innerHTML = JS_CHECKS.map(c => {
+      const on = getStepVal(c.id);
+      if (on) done++;
+      return '<div class="pb-check' + (on ? ' on' : '') + '" data-key="' + c.id + '" role="checkbox" aria-checked="' + (on ? 'true' : 'false') + '" tabindex="0">' +
+        '<span class="box">' + (on ? '✓' : '') + '</span>' +
+        '<span class="t">' + c.t + '<small>' + c.s + '</small></span></div>';
+    }).join('');
+    box.querySelectorAll('.pb-check').forEach(n => {
+      const toggle = () => { setStepVal(n.dataset.key, !getStepVal(n.dataset.key)); renderJsChecks(); };
+      n.addEventListener('click', toggle);
+      n.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); toggle(); } });
+    });
+    const cnt = el('jsCheckCount');
+    if (cnt) cnt.textContent = done + ' / ' + JS_CHECKS.length;
+  }
+
+  const GOLD_MODES = [
+    { id: 'fear', label: '하락장 -4/-8/-12', lines: [4, 8, 12] },
+    { id: 'side', label: '횡보장 -3/-6/-9', lines: [3, 6, 9] },
+    { id: 'up', label: '상승장 -3/-5/-7', lines: [3, 5, 7] }
+  ];
+  let goldMode = 'fear';
+  try { const gm = sessionStorage.getItem('fz_gold_mode'); if (gm && GOLD_MODES.some(x => x.id === gm)) goldMode = gm; } catch (e) {}
+  function tickRound(v) { const step = tickSize(v); return Math.round(Math.round(v / step) * step); }
+  function renderGoldCalc() {
+    const modesBox = el('goldCalcModes');
+    const mode = GOLD_MODES.find(m => m.id === goldMode) || GOLD_MODES[0];
+    if (modesBox) {
+      modesBox.innerHTML = GOLD_MODES.map(m => '<button type="button" class="seg-btn' + (m.id === mode.id ? ' active' : '') + '" data-gm="' + m.id + '">' + m.label + '</button>').join('');
+      modesBox.querySelectorAll('.seg-btn').forEach(b => b.addEventListener('click', () => {
+        goldMode = b.dataset.gm;
+        try { sessionStorage.setItem('fz_gold_mode', goldMode); } catch (e) {}
+        renderGoldCalc();
+      }));
+    }
+    const lbl = el('goldCalcModeLabel');
+    if (lbl) lbl.textContent = mode.label;
+    const out = el('goldCalcOut');
+    if (!out) return;
+    const inp = el('goldBaseInput');
+    const base = Number(inp && inp.value);
+    if (!base || base <= 0) {
+      out.innerHTML = '<div style="grid-column:1/-1"><span>기준가(장대양봉 고가·상한가)를 입력하면 G1·G2·G3와 +3%·+8%가 바로 계산됩니다</span></div>';
+      return;
+    }
+    const g = mode.lines.map(p => tickRound(base * (1 - p / 100)));
+    const t3 = tickRound(g[0] * 1.03);
+    const t8 = tickRound(g[0] * 1.08);
+    out.innerHTML =
+      '<div><span>G1 -' + mode.lines[0] + '%</span><b>' + g[0].toLocaleString('ko-KR') + '</b></div>' +
+      '<div><span>G2 -' + mode.lines[1] + '%</span><b>' + g[1].toLocaleString('ko-KR') + '</b></div>' +
+      '<div><span>G3 -' + mode.lines[2] + '%</span><b>' + g[2].toLocaleString('ko-KR') + '</b></div>' +
+      '<div class="t"><span>+3% 익절 (G1 기준)</span><b>' + t3.toLocaleString('ko-KR') + '</b></div>' +
+      '<div class="t"><span>+8% 홀딩 (G1 기준)</span><b>' + t8.toLocaleString('ko-KR') + '</b></div>';
+  }
+
+  function renderRegime() {
+    const r = (PB && PB.regime) || { label: '박영옥 공포장 ON', desc: '하락·조정장 모드 — 골드존 간격 -4% / -8% / -12% · 추격 매수 주의' };
+    ['regimeJeonsang', 'regimeGold', 'regimeChase'].forEach(id => {
+      const n = el(id);
+      if (!n) return;
+      n.innerHTML = '<span>🛡️ ' + escapeHtml(r.label) + '</span><span>' + escapeHtml(r.desc) + '</span>';
+    });
+  }
+
+  function renderJeonsang() {
+    const box = el('jsList');
+    if (!box) return;
+    const stamp = el('jsStamp');
+    if (!PB || !PB.jeonsang) {
+      box.innerHTML = '<div class="empty">후보를 불러오지 못했어요.</div>';
+      if (stamp) stamp.textContent = '불러오기 실패';
+      return;
+    }
+    if (stamp) stamp.textContent = (pbSnapshot ? '스냅샷 ' : '실시간 ') + hhmm(PB.as_of).slice(6);
+    const items = PB.jeonsang || [];
+    if (!items.length) { box.innerHTML = '<div class="empty">12/28 상한가 후보가 없어요.</div>'; return; }
+    box.innerHTML = items.map(it => {
+      const tone = (Number(it.chg) || 0) >= 0 ? 'chg-up' : 'chg-dn';
+      return '<button type="button" class="pb-stock" data-code="' + escapeHtml(it.code) + '" data-name="' + escapeHtml(it.name) + '">' +
+        '<div class="pb-stock-top">' +
+          '<div class="pb-stock-name">' + escapeHtml(it.name) + '<span class="code">' + escapeHtml(it.code) + '</span>' + (it.theme ? '<span class="pill">' + escapeHtml(it.theme) + '</span>' : '') + '</div>' +
+          '<div class="pb-stock-quote"><b>' + pbNum(it.price) + '원</b><span class="' + tone + '">' + pct0(it.chg) + '</span></div>' +
+        '</div>' +
+        '<div class="pb-stock-meta">전일 <b>' + pbSigned(it.prev_chg) + '</b> · 전일 대금 <b>' + pbNum(it.prev_amt) + '억</b> · 오늘 대금 <b>' + pbNum(it.amt_today) + '억</b> ' + (it.amt_ok ? '<span class="pill ok">1,000억↑</span>' : '<span class="pill">대금 1,000억 미달</span>') + '</div>' +
+        '<div class="pb-stock-meta">시초가 갭 <b>' + pbSigned(it.gap) + '</b> · 시초→저가 <b>' + pbSigned(it.low_drop) + '</b>' + (it.note ? ' · ' + escapeHtml(it.note) : '') + '</div>' +
+        '<div class="pb-stock-foot"><span class="status-tag ' + (it.status_tone || 'mid') + '">' + escapeHtml(it.status || '') + '</span></div>' +
+      '</button>';
+    }).join('');
+    box.querySelectorAll('.pb-stock').forEach(r => r.addEventListener('click', () => openNews(r.dataset.code, r.dataset.name)));
+    const foot = el('jsFoot');
+    if (foot) foot.textContent = '기준 시각 ' + hhmm(PB.as_of) + ' · ' + (PB.source || '') + (pbSnapshot ? ' · 저장 스냅샷' : '');
+  }
+
+  function goldRowHtml(it) {
+    const tone = (Number(it.chg) || 0) >= 0 ? 'chg-up' : 'chg-dn';
+    const tags = (it.breakout ? '<span class="pill up">전고점 돌파</span>' : (it.qualify ? '<span class="pill warn">장대양봉</span>' : '<span class="pill">돌파 아님</span>'));
+    const baseLabel = escapeHtml((it.base_kind || '') + (it.base_date ? ' ' + fmtDay(it.base_date) : ''));
+    return '<button type="button" class="pb-stock" data-code="' + escapeHtml(it.code) + '" data-name="' + escapeHtml(it.name) + '">' +
+      '<div class="pb-stock-top">' +
+        '<div class="pb-stock-name">' + escapeHtml(it.name) + '<span class="code">' + escapeHtml(it.code) + '</span>' + (it.theme ? '<span class="pill">' + escapeHtml(it.theme) + '</span>' : '') + tags + '</div>' +
+        '<div class="pb-stock-quote"><b>' + pbNum(it.price) + '원</b><span class="' + tone + '">' + pct0(it.chg) + '</span></div>' +
+      '</div>' +
+      '<div class="pb-stock-meta">기준가 <b>' + pbNum(it.base) + '</b> (' + baseLabel + ') · 대금 <b>' + pbNum(it.amt) + '억</b></div>' +
+      '<div class="pb-gold-lines">' +
+        '<div><span>G1 -4%</span><b>' + pbNum(it.g1) + '</b></div>' +
+        '<div><span>G2 -8%</span><b>' + pbNum(it.g2) + '</b></div>' +
+        '<div><span>G3 -12%</span><b>' + pbNum(it.g3) + '</b></div>' +
+      '</div>' +
+      '<div class="pb-stock-foot"><span class="status-tag ' + (it.state_tone || 'mid') + '">' + escapeHtml(it.state || '') + '</span>' +
+        '<span class="pill">G1 기준 +3% ' + pbNum(it.t3) + ' · +8% ' + pbNum(it.t8) + '</span></div>' +
+    '</button>';
+  }
+  function renderGold() {
+    const box = el('goldList');
+    const refBox = el('goldRefList');
+    if (!box) return;
+    const stamp = el('goldStamp');
+    if (!PB || !PB.gold) {
+      box.innerHTML = '<div class="empty">후보를 불러오지 못했어요.</div>';
+      if (stamp) stamp.textContent = '불러오기 실패';
+      return;
+    }
+    if (stamp) stamp.textContent = (pbSnapshot ? '스냅샷 ' : '실시간 ') + hhmm(PB.as_of).slice(6);
+    const items = PB.gold || [];
+    const qual = items.filter(it => it.qualify);
+    const ref = items.filter(it => !it.qualify);
+    box.innerHTML = qual.length ? qual.map(goldRowHtml).join('') : '<div class="empty">지금 조건에 맞는 돌파·장대양봉 대장주가 없어요.</div>';
+    if (refBox) refBox.innerHTML = ref.map(goldRowHtml).join('');
+    [box, refBox].forEach(b => {
+      if (b) b.querySelectorAll('.pb-stock').forEach(r => r.addEventListener('click', () => openNews(r.dataset.code, r.dataset.name)));
+    });
+  }
+
+  function chaseBadges(it) {
+    let h = '';
+    if (it.upper) h += '<span class="pill up">상한가</span>';
+    else if ((it.chg || 0) >= 10) h += '<span class="pill up">급등</span>';
+    if (it.new_high) h += '<span class="pill ok">52주 신고가</span>';
+    if (it.accum_upper >= 2) h += '<span class="pill warn">연속상한 ' + it.accum_upper + '일</span>';
+    if (it.manage) h += '<span class="pill">관리·주의</span>';
+    else if (it.alert) h += '<span class="pill">투자주의</span>';
+    return h;
+  }
+  function chaseRowHtml(it) {
+    const tone = (Number(it.chg) || 0) >= 0 ? 'chg-up' : 'chg-dn';
+    return '<button type="button" class="pb-stock" data-code="' + escapeHtml(it.code) + '" data-name="' + escapeHtml(it.name) + '">' +
+      '<div class="pb-stock-top">' +
+        '<div class="pb-stock-name">' + escapeHtml(it.name) + '<span class="code">' + escapeHtml(it.code) + '</span>' + (it.market ? '<span class="pill">' + escapeHtml(it.market) + '</span>' : '') + chaseBadges(it) + '</div>' +
+        '<div class="pb-stock-quote"><b>' + pbNum(it.price) + '원</b><span class="' + tone + '">' + pct0(it.chg) + '</span></div>' +
+      '</div>' +
+      '<div class="pb-stock-meta">거래대금 <b>' + pbNum(it.amt) + '억</b> · 시총 ' + pbNum(it.mcap) + '억</div>' +
+    '</button>';
+  }
+  function renderChase() {
+    const gBox = el('chaseGainers');
+    const vBox = el('chaseValue');
+    const stamp = el('chaseStamp');
+    if (!PB || !PB.chase) {
+      if (gBox) gBox.innerHTML = '<div class="empty">후보를 불러오지 못했어요.</div>';
+      if (vBox) vBox.innerHTML = '<div class="empty">불러오기 실패</div>';
+      if (stamp) stamp.textContent = '불러오기 실패';
+      return;
+    }
+    if (stamp) stamp.textContent = (pbSnapshot ? '스냅샷 ' : '실시간 ') + hhmm(PB.as_of).slice(6);
+    const g = PB.chase.gainers || [];
+    const v = PB.chase.value || [];
+    if (gBox) gBox.innerHTML = g.length ? g.map(chaseRowHtml).join('') : '<div class="empty">상승률 상위 후보가 없어요.</div>';
+    if (vBox) vBox.innerHTML = v.length ? v.map(chaseRowHtml).join('') : '<div class="empty">거래대금 상위 후보가 없어요.</div>';
+    [gBox, vBox].forEach(b => {
+      if (b) b.querySelectorAll('.pb-stock').forEach(r => r.addEventListener('click', () => openNews(r.dataset.code, r.dataset.name)));
+    });
+  }
+
+  function renderPlaybook() {
+    renderRegime();
+    renderJeonsang();
+    renderGold();
+    renderChase();
+  }
+
+  async function refreshPlaybook(force) {
+    if (pbBusy) return;
+    if (!force && PB && Date.now() - pbAt < 40000) return;
+    pbBusy = true;
+    try {
+      const res = await fetch('api/playbook', { cache: 'no-store' });
+      const d = await res.json();
+      if (d && d.ok) {
+        PB = d;
+        pbAt = Date.now();
+        pbSnapshot = false;
+        renderPlaybook();
+      } else if (!PB && PB_FALLBACK) {
+        PB = PB_FALLBACK;
+        pbSnapshot = true;
+        renderPlaybook();
+      }
+    } catch (e) {
+      if (!PB && PB_FALLBACK) {
+        PB = PB_FALLBACK;
+        pbSnapshot = true;
+        renderPlaybook();
+      }
+    } finally {
+      pbBusy = false;
+    }
+  }
+
+  const goldBaseInputEl = el('goldBaseInput');
+  if (goldBaseInputEl) {
+    try { goldBaseInputEl.value = sessionStorage.getItem('fz_gold_base') || ''; } catch (e) {}
+    goldBaseInputEl.addEventListener('input', () => {
+      try { sessionStorage.setItem('fz_gold_base', goldBaseInputEl.value); } catch (e) {}
+      renderGoldCalc();
+    });
+  }
+
+  // ── 시작 ──
+  let initialTab = 'acct';
+  try {
+    const savedTab = sessionStorage.getItem('fz_active_tab');
+    if (savedTab && TAB_MAP[savedTab]) initialTab = TAB_MAP[savedTab];
+  } catch (e) {}
+  renderZonePanes();
+  renderChips();
+  renderThemeRanks();
+  renderLimitUps();
+  renderCake();
+  renderJsChecks();
+  renderGoldCalc();
+  renderRegime();
+  activateTab(initialTab, true);
+  setChip('loading');
+  refreshAccount(false);
+  startChart();
+  if (initialTab === 'supply') refreshSupply(false);
+  if (initialTab === 'zone') refreshZoneScan(false);
+  if (initialTab === 'jeonsang' || initialTab === 'gold' || initialTab === 'chase') refreshPlaybook(false);
+  setTimeout(() => refreshTD(true), 1200);
+  setTimeout(() => refreshZoneScan(true), 700);
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') {
+      refreshAccount(true);
+      maybeRefreshChart();
+      const active = document.querySelector('.tab-btn.active');
+      if (active && active.dataset.tab === 'supply') refreshSupply(true);
+      if (active && active.dataset.tab === 'zone') refreshZoneScan(true);
+      if (active && (active.dataset.tab === 'jeonsang' || active.dataset.tab === 'gold' || active.dataset.tab === 'chase')) refreshPlaybook(false);
+    }
+  });
+  acctTimer = setInterval(() => {
+    if (document.visibilityState !== 'visible') return;
+    const active = document.querySelector('.tab-btn.active');
+    const tab = active ? active.dataset.tab : 'acct';
+    if (tab === 'acct' || tab === 'theme' || tab === 'supply' || tab === 'zone' || tab === 'cake') refreshAccount(true);
+    if (tab === 'supply') refreshSupply(true);
+    if (tab === 'zone') { maybeRefreshChart(); refreshZoneScan(true); }
+    if (tab === 'jeonsang' || tab === 'gold' || tab === 'chase') refreshPlaybook(false);
+  }, Math.max(10, ACCT.pollSeconds) * 1000);
+})();
+</script>
+</body>
+</html>
