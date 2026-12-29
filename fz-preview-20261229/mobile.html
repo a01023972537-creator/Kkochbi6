@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>FZ mobile preview</title>
+<style>html,body{margin:0;background:#e5e7eb;font-family:sans-serif}.wrap{display:flex;gap:16px;padding:14px;flex-wrap:wrap}.phone{background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.18);flex:0 0 auto}.phone iframe{display:block;width:390px;height:844px;border:0}.lbl{font:700 12px sans-serif;color:#374151;padding:6px 4px}</style></head>
+<body><div class="wrap"><div><div class="lbl">390px 화면 — 전상·약상</div><div class="phone"><iframe src="./index.html#jeonsang" name="f1"></iframe></div></div>
+<div><div class="lbl">390px 화면 — 골드존·38스윙</div><div class="phone"><iframe src="./index.html#gold" name="f2"></iframe></div></div>
+<div><div class="lbl">390px 화면 — 상따·돌파·종베</div><div class="phone"><iframe src="./index.html#chase" name="f3"></iframe></div></div>
+<div><div class="lbl">390px 화면 — 핵심 원칙</div><div class="phone"><iframe src="./index.html#rules" name="f4"></iframe></div></div></div>
+<script>
+window.addEventListener('load', function(){
+  setTimeout(function(){
+    var tabs = ['jeonsang','gold','chase','rules'];
+    document.querySelectorAll('.phone iframe').forEach(function(fr, idx){
+      try { var b = fr.contentDocument.querySelector('.tab-btn[data-tab="' + tabs[idx] + '"]'); if (b) b.click(); } catch(e) {}
+    });
+  }, 700);
+});
+</script></body></html>
