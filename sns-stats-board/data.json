@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-29",
-  "updatedAt": "2026-12-29T09:55:00+09:00",
-  "updatedLabel": "12월 29일 오전 9시 55분 확인",
+  "updated": "2026-12-30",
+  "updatedAt": "2026-12-30T09:55:00+09:00",
+  "updatedLabel": "12월 30일 오전 9시 55분 확인",
   "scheduleNote": "매일 아침 9시 10분쯤 자동으로 확인해요",
   "kpis": {
-    "views": 27659,
-    "likes": 251,
-    "comments": 44,
-    "posts": 156
+    "views": 28341,
+    "likes": 278,
+    "comments": 46,
+    "posts": 162
   },
   "daily": [
     {
@@ -84,6 +84,11 @@
       "date": "2026-12-29",
       "label": "12/29",
       "views": 27659
+    },
+    {
+      "date": "2026-12-30",
+      "label": "12/30",
+      "views": 28341
     }
   ],
   "channels": [
@@ -94,10 +99,10 @@
       "handle": "1조 황금꽃비",
       "url": "https://www.youtube.com/channel/UCeshRS0jBAqrdARH-brKjqQ",
       "color": "#D9382B",
-      "views": 21898,
+      "views": 22190,
       "subMetric": [
-        "영상 82개 · 좋아요 184",
-        "구독자 39명"
+        "영상 84개 · 좋아요 196",
+        "구독자 41명"
       ]
     },
     {
@@ -107,10 +112,10 @@
       "handle": "@user6921617383630",
       "url": "https://www.tiktok.com/@user6921617383630",
       "color": "#1B1B1F",
-      "views": 2233,
+      "views": 2407,
       "subMetric": [
-        "영상 40개 · 좋아요 22",
-        "팔로워 9명"
+        "영상 42개 · 좋아요 23",
+        "팔로워 10명"
       ]
     },
     {
@@ -122,10 +127,10 @@
       "url2": "https://www.threads.com/@kkochbi6_",
       "url2Label": "스레드",
       "color": "#C13584",
-      "views": 3528,
+      "views": 3744,
       "subMetric": [
-        "릴스 32개 · 좋아요 45",
-        "스레드 최근 30일 205회"
+        "릴스 34개 · 좋아요 59",
+        "스레드 최근 30일 213회"
       ]
     },
     {
@@ -154,7 +159,7 @@
       "likes": 18,
       "comments": 1,
       "url": "https://www.youtube.com/shorts/ZR2ePWGIDng",
-      "note": "12/29 오전 9:25 유튜브 스튜디오 확인",
+      "note": "12/30 오전 9:33 유튜브 공개 영상 페이지 확인",
       "source": "screenshot"
     },
     {
@@ -167,7 +172,7 @@
       "likes": 7,
       "comments": 0,
       "url": "https://www.youtube.com/shorts/s0DWnX9D3xU",
-      "note": "12/29 오전 9:25 유튜브 스튜디오 확인",
+      "note": "12/30 오전 9:33 유튜브 공개 영상 페이지 확인",
       "source": "screenshot"
     },
     {
@@ -180,7 +185,7 @@
       "likes": 22,
       "comments": 1,
       "url": "https://www.youtube.com/shorts/fu0ZYH_AIco",
-      "note": "12/29 오전 9:25 유튜브 스튜디오 확인",
+      "note": "12/30 오전 9:33 유튜브 공개 영상 페이지 확인",
       "source": "screenshot"
     },
     {
@@ -189,11 +194,11 @@
       "format": "쇼츠",
       "title": "접목한 키위, 실생보다 열매가 훨씬 빠릅니다",
       "date": "2026-12-12",
-      "views": 1141,
+      "views": 1142,
       "likes": 3,
       "comments": 1,
       "url": "https://www.youtube.com/shorts/gtC6Nfcj7xI",
-      "note": "12/29 오전 9:25 유튜브 스튜디오 확인",
+      "note": "12/30 오전 9:33 유튜브 공개 영상 페이지 확인",
       "source": "screenshot"
     },
     {
@@ -202,11 +207,11 @@
       "format": "쇼츠",
       "title": "청바지의 놀라운 변신!",
       "date": "2026-12-16",
-      "views": 211,
+      "views": 212,
       "likes": 2,
       "comments": 2,
       "url": "https://www.youtube.com/shorts/frGfbHq78Tg",
-      "note": "12/29 오전 9:25 유튜브 스튜디오 확인 · 수제 데님 가방·키링 쇼츠",
+      "note": "12/30 오전 9:33 유튜브 공개 영상 페이지 확인 · 수제 데님 가방·키링 쇼츠",
       "source": "record"
     },
     {
@@ -216,10 +221,10 @@
       "title": "호주 마트 계산대 영어",
       "date": "2026-12-17",
       "views": 42,
-      "likes": 1,
+      "likes": 2,
       "comments": 1,
       "url": "https://youtube.com/shorts/lwRYkVoJyc0",
-      "note": "12/29 오전 9:25 유튜브 스튜디오 확인",
+      "note": "12/30 오전 9:33 유튜브 공개 영상 페이지 확인",
       "source": "record"
     },
     {
@@ -232,7 +237,7 @@
       "likes": 1,
       "comments": 1,
       "url": "https://youtube.com/shorts/HHfAwLKFvWg",
-      "note": "12/29 오전 9:25 유튜브 스튜디오 확인",
+      "note": "12/30 오전 9:33 유튜브 공개 영상 페이지 확인",
       "source": "record"
     },
     {
@@ -241,11 +246,11 @@
       "format": "쇼츠",
       "title": "호주 은행 가서 미국 영어 썼다간 3분 만에 멘붕 옵니다 #shorts",
       "date": "2026-12-25",
-      "views": 33,
+      "views": 35,
       "likes": 0,
       "comments": 1,
       "url": "https://www.youtube.com/shorts/KBnx30fwjKI",
-      "note": "호주 은행·계좌 개설 영어 쇼츠 · 12/29 오전 9:25 유튜브 스튜디오 확인",
+      "note": "호주 은행·계좌 개설 영어 쇼츠 · 12/30 오전 9:33 유튜브 공개 영상 페이지 확인",
       "source": "studio"
     },
     {
@@ -254,11 +259,11 @@
       "format": "쇼츠",
       "title": "러그 먼지 청소, 빗이랑 테이프면 끝! 🧹 #shorts",
       "date": "2026-12-25",
-      "views": 1258,
+      "views": 1263,
       "likes": 2,
       "comments": 0,
       "url": "https://www.youtube.com/shorts/d8GxwqcJfdY",
-      "note": "12/29 오전 9:25 유튜브 스튜디오 확인",
+      "note": "12/30 오전 9:33 유튜브 공개 영상 페이지 확인",
       "source": "studio"
     },
     {
@@ -267,11 +272,11 @@
       "format": "쇼츠",
       "title": "막힌 배수구, 전동 스프링 청소기로 한 번에 뚫기 🚿 #shorts",
       "date": "2026-12-25",
-      "views": 1525,
+      "views": 1529,
       "likes": 6,
       "comments": 0,
       "url": "https://www.youtube.com/shorts/H6hBje1EveU",
-      "note": "12/29 오전 9:25 유튜브 스튜디오 확인",
+      "note": "12/30 오전 9:33 유튜브 공개 영상 페이지 확인",
       "source": "studio"
     },
     {
@@ -280,11 +285,11 @@
       "format": "쇼츠",
       "title": "둥근 방문 손잡이 셀프 교체, 순서만 알면 끝! 🚪 #shorts",
       "date": "2026-12-25",
-      "views": 390,
+      "views": 391,
       "likes": 2,
       "comments": 0,
       "url": "https://www.youtube.com/shorts/cvJto78c-rM",
-      "note": "12/29 오전 9:25 유튜브 스튜디오 확인",
+      "note": "12/30 오전 9:33 유튜브 공개 영상 페이지 확인",
       "source": "studio"
     },
     {
@@ -293,11 +298,11 @@
       "format": "쇼츠",
       "title": "화장실 문 손잡이 교체, 규격부터 확인하세요! 🚿 #shorts",
       "date": "2026-12-25",
-      "views": 108,
+      "views": 111,
       "likes": 0,
       "comments": 0,
       "url": "https://www.youtube.com/shorts/mg3SPK6_uDg",
-      "note": "12/29 오전 9:25 유튜브 스튜디오 확인",
+      "note": "12/30 오전 9:33 유튜브 공개 영상 페이지 확인",
       "source": "studio"
     },
     {
@@ -306,11 +311,11 @@
       "format": "쇼츠",
       "title": "방화문 처졌다면 피벗힌지 교체, 기사 부르기 전에 셀프 수리 🚪 #shorts",
       "date": "2026-12-25",
-      "views": 54,
+      "views": 70,
       "likes": 0,
       "comments": 0,
       "url": "https://www.youtube.com/shorts/ZzcXcpbxgu4",
-      "note": "12/29 오전 9:25 유튜브 스튜디오 확인",
+      "note": "12/30 오전 9:33 유튜브 공개 영상 페이지 확인",
       "source": "studio"
     },
     {
@@ -319,11 +324,11 @@
       "format": "쇼츠",
       "title": "소방 감지기 3종, 어디에 달아야 할까? 🔥 #shorts",
       "date": "2026-12-25",
-      "views": 23,
+      "views": 24,
       "likes": 0,
       "comments": 0,
       "url": "https://www.youtube.com/shorts/QfJzrpXthZc",
-      "note": "12/29 오전 9:25 유튜브 스튜디오 확인",
+      "note": "12/30 오전 9:33 유튜브 공개 영상 페이지 확인",
       "source": "studio"
     },
     {
@@ -332,11 +337,11 @@
       "format": "쇼츠",
       "title": "천연 재료로 기미 제거? 주의하세요! 기미 관리 핵심 2가지 #shorts",
       "date": "2026-12-25",
-      "views": 12,
+      "views": 16,
       "likes": 1,
       "comments": 0,
       "url": "https://www.youtube.com/shorts/dPXGxU90-5g",
-      "note": "12/29 오전 9:25 유튜브 스튜디오 확인",
+      "note": "12/30 오전 9:33 유튜브 공개 영상 페이지 확인",
       "source": "studio"
     },
     {
@@ -345,11 +350,11 @@
       "format": "쇼츠",
       "title": "변기 물 계속 샐 때, 기사 부르기 전 딱 1곳! 🚽 #shorts",
       "date": "2026-12-25",
-      "views": 26,
+      "views": 27,
       "likes": 1,
       "comments": 1,
       "url": "https://www.youtube.com/shorts/9tvIpoorqe0",
-      "note": "12/29 오전 9:25 유튜브 스튜디오 확인",
+      "note": "12/30 오전 9:33 유튜브 공개 영상 페이지 확인",
       "source": "studio"
     },
     {
@@ -358,11 +363,11 @@
       "format": "쇼츠",
       "title": "방 하나만 차갑다면 보일러 에어빼기, 분배기 순서대로! 🔥 #shorts",
       "date": "2026-12-25",
-      "views": 574,
+      "views": 583,
       "likes": 2,
       "comments": 0,
       "url": "https://www.youtube.com/shorts/nci2aPOe0M0",
-      "note": "12/29 오전 9:25 유튜브 스튜디오 확인",
+      "note": "12/30 오전 9:33 유튜브 공개 영상 페이지 확인",
       "source": "studio"
     },
     {
@@ -371,11 +376,11 @@
       "format": "쇼츠",
       "title": "방화문 처졌다면 피벗힌지 교체, 기사 부르기 전에 셀프 수리 🚪 #shorts",
       "date": "2026-12-25",
-      "views": 696,
+      "views": 728,
       "likes": 1,
       "comments": 0,
       "url": "https://www.youtube.com/shorts/1oWH-QnXyEI",
-      "note": "방화문 피벗힌지 쇼츠 재업로드(12/25 저녁) · 12/29 오전 9:25 유튜브 스튜디오 확인",
+      "note": "방화문 피벗힌지 쇼츠 재업로드(12/25 저녁) · 12/30 오전 9:33 유튜브 공개 영상 페이지 확인",
       "source": "studio"
     },
     {
@@ -388,7 +393,7 @@
       "likes": 1,
       "comments": 0,
       "url": "https://www.youtube.com/shorts/GconEIlBllw",
-      "note": "12/29 오전 9:25 유튜브 스튜디오 확인",
+      "note": "12/30 오전 9:33 유튜브 공개 영상 페이지 확인",
       "source": "studio"
     },
     {
@@ -397,11 +402,11 @@
       "format": "쇼츠",
       "title": "돌돌이 없을 때! 휴지심+테이프로 만드는 DIY 돌돌이",
       "date": "2026-12-26",
-      "views": 476,
+      "views": 481,
       "likes": 2,
       "comments": 0,
       "url": "https://www.youtube.com/shorts/AHHNZb01omc",
-      "note": "12/29 오전 9:25 유튜브 스튜디오 확인",
+      "note": "12/30 오전 9:33 유튜브 공개 영상 페이지 확인",
       "source": "studio"
     },
     {
@@ -410,11 +415,11 @@
       "format": "쇼츠",
       "title": "겨울철 베란다 곰팡이 셀프 보수 4단계 정리 #Shorts",
       "date": "2026-12-27",
-      "views": 300,
+      "views": 314,
       "likes": 0,
       "comments": 0,
       "url": "https://www.youtube.com/shorts/eI7o0s-XPqQ",
-      "note": "12/29 오전 9:25 유튜브 스튜디오 확인",
+      "note": "12/30 오전 9:33 유튜브 공개 영상 페이지 확인",
       "source": "studio"
     },
     {
@@ -423,11 +428,11 @@
       "format": "쇼츠",
       "title": "초보자 누수 확인법, 앵글밸브부터 잠그세요 #shorts",
       "date": "2026-12-28",
-      "views": 1019,
-      "likes": 3,
+      "views": 1059,
+      "likes": 4,
       "comments": 1,
       "url": "https://www.youtube.com/shorts/YqDuMm6FiS4",
-      "note": "12/29 오전 9:25 유튜브 스튜디오 확인",
+      "note": "12/30 오전 9:33 유튜브 공개 영상 페이지 확인",
       "source": "studio"
     },
     {
@@ -436,11 +441,11 @@
       "format": "쇼츠",
       "title": "양변기 시트 교체, 혼자서 쉽게 하는 법 #shorts",
       "date": "2026-12-28",
-      "views": 10,
-      "likes": 0,
+      "views": 18,
+      "likes": 1,
       "comments": 1,
       "url": "https://www.youtube.com/shorts/9NxJ5sWvETk",
-      "note": "12/29 오전 9:25 유튜브 스튜디오 확인",
+      "note": "12/30 오전 9:33 유튜브 공개 영상 페이지 확인",
       "source": "studio"
     },
     {
@@ -449,12 +454,38 @@
       "format": "쇼츠",
       "title": "긁으면 말씀이 나타나요 ✨ 스크래치 말씀카드 50장 #shorts",
       "date": "2026-12-28",
-      "views": 12,
+      "views": 19,
       "likes": 0,
       "comments": 1,
       "url": "https://www.youtube.com/shorts/Vn7qtu3ADwI",
-      "note": "12/29 오전 9:25 유튜브 스튜디오 확인",
+      "note": "12/30 오전 9:33 유튜브 공개 영상 페이지 확인",
       "source": "studio"
+    },
+    {
+      "id": "yt-20261229-window-silicone",
+      "channel": "youtube",
+      "format": "쇼츠",
+      "title": "창틀 실리콘, 셀프로 다시 쏘기 #shorts",
+      "date": "2026-12-29",
+      "views": 17,
+      "likes": 2,
+      "comments": 1,
+      "url": "https://www.youtube.com/shorts/ejqPBwr84_E",
+      "note": "12/30 오전 9:33 유튜브 공개 영상 페이지 확인",
+      "source": "record"
+    },
+    {
+      "id": "yt-20261229-breaker",
+      "channel": "youtube",
+      "format": "쇼츠",
+      "title": "차단기 자꾸 떨어지면 이렇게 해보세요 #shorts",
+      "date": "2026-12-29",
+      "views": 33,
+      "likes": 2,
+      "comments": 1,
+      "url": "https://www.youtube.com/shorts/Z7YMIrQ8vhM",
+      "note": "12/30 오전 9:33 유튜브 공개 영상 페이지 확인",
+      "source": "record"
     },
     {
       "id": "ig-20261225-DhWZ0e0va3I",
@@ -466,7 +497,7 @@
       "likes": 0,
       "comments": 0,
       "url": "https://www.instagram.com/reel/DhWZ0e0va3I/",
-      "note": "12/29 오전 9:36 공개 릴스 탭에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:46 공개 릴스 탭에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -479,7 +510,7 @@
       "likes": 1,
       "comments": 0,
       "url": "https://www.instagram.com/reel/DhJxUB2TrCS/",
-      "note": "12/29 오전 9:36 공개 릴스 탭에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:46 공개 릴스 탭에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -492,7 +523,7 @@
       "likes": 2,
       "comments": 0,
       "url": "https://www.instagram.com/reel/DhJuG9zzwPE/",
-      "note": "12/29 오전 9:36 공개 릴스 탭에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:46 공개 릴스 탭에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -505,7 +536,7 @@
       "likes": 0,
       "comments": 0,
       "url": "https://www.instagram.com/reel/DhRvlH4sSGL/",
-      "note": "12/29 오전 9:36 공개 릴스 탭에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:46 공개 릴스 탭에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -518,7 +549,7 @@
       "likes": 1,
       "comments": 0,
       "url": "https://www.instagram.com/reel/DhRv8pwsCsm/",
-      "note": "12/29 오전 9:36 공개 릴스 탭에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:46 공개 릴스 탭에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -531,7 +562,7 @@
       "likes": 2,
       "comments": 0,
       "url": "https://www.instagram.com/reel/DhWmSc2MeIq/",
-      "note": "12/29 오전 9:36 공개 릴스 탭에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:46 공개 릴스 탭에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -544,7 +575,7 @@
       "likes": 0,
       "comments": 0,
       "url": "https://www.instagram.com/reel/DhRt9ZzMNum/",
-      "note": "12/29 오전 9:36 공개 릴스 탭에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:46 공개 릴스 탭에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -553,11 +584,11 @@
       "format": "릴스",
       "title": "키위 씨앗으로 쪼꼬미 모종 만들기! 🥝",
       "date": "2026-12-20",
-      "views": 106,
+      "views": 107,
       "likes": 1,
       "comments": 0,
       "url": "https://www.instagram.com/reel/DhJvZ7_z7PF/",
-      "note": "12/29 오전 9:36 공개 릴스 탭에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:46 공개 릴스 탭에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -570,7 +601,7 @@
       "likes": 2,
       "comments": 0,
       "url": "https://www.instagram.com/reel/DhWqTuCP555/",
-      "note": "12/29 오전 9:36 공개 릴스 탭에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:46 공개 릴스 탭에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -583,7 +614,7 @@
       "likes": 0,
       "comments": 0,
       "url": "https://www.instagram.com/reel/DhWdTYazJek/",
-      "note": "12/29 오전 9:36 공개 릴스 탭에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:46 공개 릴스 탭에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -596,7 +627,7 @@
       "likes": 2,
       "comments": 0,
       "url": "https://www.instagram.com/reel/DhJund2zqra/",
-      "note": "12/29 오전 9:36 공개 릴스 탭에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:46 공개 릴스 탭에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -609,7 +640,7 @@
       "likes": 1,
       "comments": 0,
       "url": "https://www.instagram.com/reel/DhWiVtms1Zs/",
-      "note": "12/29 오전 9:36 공개 릴스 탭에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:46 공개 릴스 탭에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -618,11 +649,11 @@
       "format": "릴스",
       "title": "호주 버스 탈 때, 이 3마디면 끝 🚌",
       "date": "2026-12-23",
-      "views": 77,
+      "views": 78,
       "likes": 2,
       "comments": 1,
       "url": "https://www.instagram.com/reel/DhRvht8s0kV/",
-      "note": "12/29 오전 9:36 공개 릴스 탭에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:46 공개 릴스 탭에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -635,7 +666,7 @@
       "likes": 1,
       "comments": 0,
       "url": "https://www.instagram.com/reel/DhJw8cozN7-/",
-      "note": "12/29 오전 9:36 공개 릴스 탭에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:46 공개 릴스 탭에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -648,7 +679,7 @@
       "likes": 2,
       "comments": 0,
       "url": "https://www.instagram.com/reel/DhWqfL9vUCd/",
-      "note": "12/29 오전 9:36 공개 릴스 탭에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:46 공개 릴스 탭에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -661,7 +692,7 @@
       "likes": 1,
       "comments": 0,
       "url": "https://www.instagram.com/reel/DhWlaqDskhR/",
-      "note": "12/29 오전 9:36 공개 릴스 탭에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:46 공개 릴스 탭에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -674,7 +705,7 @@
       "likes": 1,
       "comments": 0,
       "url": "https://www.instagram.com/reel/DhRwCj7snOV/",
-      "note": "12/29 오전 9:36 공개 릴스 탭에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:46 공개 릴스 탭에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -687,7 +718,7 @@
       "likes": 1,
       "comments": 0,
       "url": "https://www.instagram.com/reel/DhKyTlbzx2g/",
-      "note": "12/29 오전 9:36 공개 릴스 탭에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:46 공개 릴스 탭에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -700,7 +731,7 @@
       "likes": 0,
       "comments": 0,
       "url": "https://www.instagram.com/reel/DhWdknJTGrv/",
-      "note": "12/29 오전 9:36 공개 릴스 탭에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:46 공개 릴스 탭에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -713,7 +744,7 @@
       "likes": 1,
       "comments": 0,
       "url": "https://www.instagram.com/reel/DhWizeLMYfQ/",
-      "note": "12/29 오전 9:36 공개 릴스 탭에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:46 공개 릴스 탭에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -726,7 +757,7 @@
       "likes": 0,
       "comments": 0,
       "url": "https://www.instagram.com/reel/DhRLin1Os0L/",
-      "note": "12/29 오전 9:36 공개 릴스 탭에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:46 공개 릴스 탭에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -739,7 +770,7 @@
       "likes": 3,
       "comments": 0,
       "url": "https://www.instagram.com/reel/DhE30TIOMXt/",
-      "note": "12/29 오전 9:36 공개 릴스 탭에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:46 공개 릴스 탭에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -748,11 +779,11 @@
       "format": "릴스",
       "title": "소방 감지기 3종, 어디에 달아야 할까? 🔥",
       "date": "2026-12-25",
-      "views": 5,
+      "views": 7,
       "likes": 1,
       "comments": 0,
       "url": "https://www.instagram.com/reel/DhWi4iHsgiP/",
-      "note": "12/29 오전 9:36 공개 릴스 탭에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:46 공개 릴스 탭에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -765,7 +796,7 @@
       "likes": 1,
       "comments": 0,
       "url": "https://www.instagram.com/reel/DhMxRWDzOcR/",
-      "note": "12/29 오전 9:36 공개 릴스 탭에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:46 공개 릴스 탭에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -778,7 +809,7 @@
       "likes": 0,
       "comments": 0,
       "url": "https://www.instagram.com/reel/DhWdqU9z2TK/",
-      "note": "12/29 오전 9:36 공개 릴스 탭에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:46 공개 릴스 탭에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -791,7 +822,7 @@
       "likes": 0,
       "comments": 0,
       "url": "https://www.instagram.com/reel/DhWacJPB8L6/",
-      "note": "12/29 오전 9:36 공개 릴스 탭에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:46 공개 릴스 탭에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -804,7 +835,7 @@
       "likes": 0,
       "comments": 0,
       "url": "https://www.instagram.com/reel/DhWZ8VbPZP-/",
-      "note": "12/29 오전 9:36 공개 릴스 탭에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:46 공개 릴스 탭에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -883,11 +914,11 @@
       "format": "릴스",
       "title": "방 하나만 차갑다면 보일러 에어빼기, 분배기 순서대로! 🔥",
       "date": "2026-12-25",
-      "views": 75,
+      "views": 76,
       "likes": 1,
       "comments": 0,
       "url": "https://www.instagram.com/reel/DhW0TWGvmvD/",
-      "note": "12/29 오전 9:36 공개 릴스 탭에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:46 공개 릴스 탭에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -900,7 +931,7 @@
       "likes": 3,
       "comments": 1,
       "url": "https://www.instagram.com/reel/DhW8o3CuxrY/",
-      "note": "12/29 오전 9:36 공개 릴스 탭에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:46 공개 릴스 탭에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -909,11 +940,11 @@
       "format": "릴스",
       "title": "돌돌이 없을 때, 휴지심이랑 테이프만 있으면 돼요 ✨",
       "date": "2026-12-26",
-      "views": 1273,
-      "likes": 4,
+      "views": 1276,
+      "likes": 6,
       "comments": 1,
       "url": "https://www.instagram.com/reel/DhZGzKNJVLm/",
-      "note": "12/29 오전 9:36 공개 릴스 탭에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:46 공개 릴스 탭에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -922,11 +953,11 @@
       "format": "릴스",
       "title": "양변기 시트 교체, 혼자서 쉽게 하는 법 🛒",
       "date": "2026-12-28",
-      "views": 81,
-      "likes": 1,
+      "views": 102,
+      "likes": 3,
       "comments": 0,
       "url": "https://www.instagram.com/reel/Dhe3B0ssu6D/",
-      "note": "12/29 오전 9:36 공개 릴스 탭에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:46 공개 릴스 탭에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -935,11 +966,37 @@
       "format": "릴스",
       "title": "긁으면 말씀이 나타나요 ✨ 스크래치 말씀카드 50장",
       "date": "2026-12-28",
-      "views": 6,
-      "likes": 4,
+      "views": 12,
+      "likes": 6,
       "comments": 0,
       "url": "https://www.instagram.com/reel/Dhe0_lGMZg6/",
-      "note": "12/29 오전 9:36 공개 릴스 탭에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:46 공개 릴스 탭에서 확인한 조회수·좋아요",
+      "source": "record"
+    },
+    {
+      "id": "ig-20261229-Dhh4839MOXw",
+      "channel": "instagram",
+      "format": "릴스",
+      "title": "창틀 실리콘, 셀프로 다시 쏘기",
+      "date": "2026-12-29",
+      "views": 137,
+      "likes": 3,
+      "comments": 0,
+      "url": "https://www.instagram.com/reel/Dhh4839MOXw/",
+      "note": "12/30 오전 9:46 공개 릴스 탭에서 확인한 조회수·좋아요",
+      "source": "record"
+    },
+    {
+      "id": "ig-20261229-Dhg7UxWvjm5",
+      "channel": "instagram",
+      "format": "릴스",
+      "title": "호주 호텔 체크인·짐 보관 실전 영어 딱 3문장! 🇦🇺",
+      "date": "2026-12-29",
+      "views": 44,
+      "likes": 5,
+      "comments": 0,
+      "url": "https://www.instagram.com/reel/Dhg7UxWvjm5/",
+      "note": "12/30 오전 9:46 공개 릴스 탭에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -948,11 +1005,11 @@
       "format": "영상",
       "title": "천장에서 물이 새면? 윗집 보상·보험 처리 순서 💧",
       "date": "2026-12-25",
-      "views": 3,
+      "views": 5,
       "likes": 0,
       "comments": 0,
       "url": "https://www.tiktok.com/@user6921617383630/video/7723056864799345940",
-      "note": "12/29 오전 9:31 공개 영상 페이지에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:35 공개 영상 페이지에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -961,11 +1018,11 @@
       "format": "영상",
       "title": "방화문 피벗힌지 🚪",
       "date": "2026-12-25",
-      "views": 2,
+      "views": 4,
       "likes": 0,
       "comments": 0,
       "url": "https://www.tiktok.com/@user6921617383630/video/7723056522573450517",
-      "note": "12/29 오전 9:31 공개 영상 페이지에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:35 공개 영상 페이지에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -978,7 +1035,7 @@
       "likes": 0,
       "comments": 0,
       "url": "https://www.tiktok.com/@user6921617383630/video/7723047414713650433",
-      "note": "12/29 오전 9:31 공개 영상 페이지에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:35 공개 영상 페이지에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -987,11 +1044,11 @@
       "format": "영상",
       "title": "호주 은행 가서 미국 영어 썼다간 멘붕 옵니다 🇦🇺",
       "date": "2026-12-25",
-      "views": 2,
+      "views": 3,
       "likes": 1,
       "comments": 0,
       "url": "https://www.tiktok.com/@user6921617383630/video/7723045589671283974",
-      "note": "12/29 오전 9:31 공개 영상 페이지에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:35 공개 영상 페이지에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -1000,11 +1057,11 @@
       "format": "영상",
       "title": "소방 감지기 3종 🔥",
       "date": "2026-12-25",
-      "views": 3,
+      "views": 4,
       "likes": 0,
       "comments": 0,
       "url": "https://www.tiktok.com/@user6921617383630/video/7723039113837923591",
-      "note": "12/29 오전 9:31 공개 영상 페이지에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:35 공개 영상 페이지에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -1017,7 +1074,7 @@
       "likes": 0,
       "comments": 0,
       "url": "https://www.tiktok.com/@user6921617383630/video/7723038813567733000",
-      "note": "12/29 오전 9:31 공개 영상 페이지에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:35 공개 영상 페이지에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -1026,11 +1083,11 @@
       "format": "영상",
       "title": "둥근 방문 손잡이 셀프 교체 🚪",
       "date": "2026-12-25",
-      "views": 1,
-      "likes": 0,
+      "views": 2,
+      "likes": 1,
       "comments": 0,
       "url": "https://www.tiktok.com/@user6921617383630/video/7723038594344029458",
-      "note": "12/29 오전 9:31 공개 영상 페이지에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:35 공개 영상 페이지에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -1043,7 +1100,7 @@
       "likes": 1,
       "comments": 0,
       "url": "https://www.tiktok.com/@user6921617383630/video/7723027556940795142",
-      "note": "12/29 오전 9:31 공개 영상 페이지에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:35 공개 영상 페이지에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -1052,11 +1109,11 @@
       "format": "영상",
       "title": "냉동실 반찬통 정리, 용기 3개로 1분 만에! 🧊",
       "date": "2026-12-25",
-      "views": 76,
+      "views": 78,
       "likes": 0,
       "comments": 0,
       "url": "https://www.tiktok.com/@user6921617383630/video/7723027308269341972",
-      "note": "12/29 오전 9:31 공개 영상 페이지에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:35 공개 영상 페이지에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -1065,11 +1122,11 @@
       "format": "영상",
       "title": "변기 물 계속 새면? 기사 부르기 전에 셀프 수리 🚽",
       "date": "2026-12-25",
-      "views": 84,
+      "views": 85,
       "likes": 0,
       "comments": 0,
       "url": "https://www.tiktok.com/@user6921617383630/video/7723026962326850837",
-      "note": "12/29 오전 9:31 공개 영상 페이지에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:35 공개 영상 페이지에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -1082,7 +1139,7 @@
       "likes": 2,
       "comments": 0,
       "url": "https://www.tiktok.com/@user6921617383630/video/7723023559043370241",
-      "note": "12/29 오전 9:31 공개 영상 페이지에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:35 공개 영상 페이지에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -1095,7 +1152,7 @@
       "likes": 0,
       "comments": 0,
       "url": "https://www.tiktok.com/@user6921617383630/video/7723023333331045633",
-      "note": "12/29 오전 9:31 공개 영상 페이지에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:35 공개 영상 페이지에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -1108,7 +1165,7 @@
       "likes": 1,
       "comments": 0,
       "url": "https://www.tiktok.com/@user6921617383630/video/7723021021887892754",
-      "note": "12/29 오전 9:31 공개 영상 페이지에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:35 공개 영상 페이지에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -1121,7 +1178,7 @@
       "likes": 0,
       "comments": 0,
       "url": "https://www.tiktok.com/@user6921617383630/video/7722378955117923602",
-      "note": "12/29 오전 9:31 공개 영상 페이지에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:35 공개 영상 페이지에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -1134,7 +1191,7 @@
       "likes": 0,
       "comments": 0,
       "url": "https://www.tiktok.com/@user6921617383630/video/7722378572488330514",
-      "note": "12/29 오전 9:31 공개 영상 페이지에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:35 공개 영상 페이지에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -1147,7 +1204,7 @@
       "likes": 0,
       "comments": 0,
       "url": "https://www.tiktok.com/@user6921617383630/video/7722377648751561991",
-      "note": "12/29 오전 9:31 공개 영상 페이지에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:35 공개 영상 페이지에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -1160,7 +1217,7 @@
       "likes": 0,
       "comments": 0,
       "url": "https://www.tiktok.com/@user6921617383630/video/7722350116245474578",
-      "note": "12/29 오전 9:31 공개 영상 페이지에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:35 공개 영상 페이지에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -1173,7 +1230,7 @@
       "likes": 3,
       "comments": 0,
       "url": "https://www.tiktok.com/@user6921617383630/video/7722349594918636807",
-      "note": "12/29 오전 9:31 공개 영상 페이지에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:35 공개 영상 페이지에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -1186,7 +1243,7 @@
       "likes": 0,
       "comments": 0,
       "url": "https://www.tiktok.com/@user6921617383630/video/7722267175595134228",
-      "note": "12/29 오전 9:31 공개 영상 페이지에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:35 공개 영상 페이지에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -1199,7 +1256,7 @@
       "likes": 1,
       "comments": 0,
       "url": "https://www.tiktok.com/@user6921617383630/video/7721199341674761479",
-      "note": "12/29 오전 9:31 공개 영상 페이지에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:35 공개 영상 페이지에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -1212,7 +1269,7 @@
       "likes": 0,
       "comments": 0,
       "url": "https://www.tiktok.com/@user6921617383630/video/7721199032256777490",
-      "note": "12/29 오전 9:31 공개 영상 페이지에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:35 공개 영상 페이지에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -1225,7 +1282,7 @@
       "likes": 1,
       "comments": 0,
       "url": "https://www.tiktok.com/@user6921617383630/video/7721198214396873992",
-      "note": "12/29 오전 9:31 공개 영상 페이지에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:35 공개 영상 페이지에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -1238,7 +1295,7 @@
       "likes": 1,
       "comments": 0,
       "url": "https://www.tiktok.com/@user6921617383630/video/7721197518104628488",
-      "note": "12/29 오전 9:31 공개 영상 페이지에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:35 공개 영상 페이지에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -1247,11 +1304,11 @@
       "format": "영상",
       "title": "키위나무 키우기 핵심만! 🥝",
       "date": "2026-12-20",
-      "views": 109,
+      "views": 110,
       "likes": 1,
       "comments": 0,
       "url": "https://www.tiktok.com/@user6921617383630/video/7721197104097463570",
-      "note": "12/29 오전 9:31 공개 영상 페이지에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:35 공개 영상 페이지에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -1264,7 +1321,7 @@
       "likes": 0,
       "comments": 0,
       "url": "https://www.tiktok.com/@user6921617383630/video/7720500903337331986",
-      "note": "12/29 오전 9:31 공개 영상 페이지에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:35 공개 영상 페이지에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -1277,7 +1334,7 @@
       "likes": 1,
       "comments": 0,
       "url": "https://www.tiktok.com/@user6921617383630/video/7720208751516470529",
-      "note": "12/29 오전 9:31 공개 영상 페이지에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:35 공개 영상 페이지에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -1290,7 +1347,7 @@
       "likes": 0,
       "comments": 0,
       "url": "https://www.tiktok.com/@user6921617383630/video/7720208569265573172",
-      "note": "12/29 오전 9:31 공개 영상 페이지에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:35 공개 영상 페이지에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -1303,7 +1360,7 @@
       "likes": 0,
       "comments": 0,
       "url": "https://www.tiktok.com/@user6921617383630/video/7720208372292898056",
-      "note": "12/29 오전 9:31 공개 영상 페이지에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:35 공개 영상 페이지에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -1316,7 +1373,7 @@
       "likes": 1,
       "comments": 0,
       "url": "https://www.tiktok.com/@user6921617383630/video/7720208177924492596",
-      "note": "12/29 오전 9:31 공개 영상 페이지에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:35 공개 영상 페이지에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -1329,7 +1386,7 @@
       "likes": 2,
       "comments": 0,
       "url": "https://www.tiktok.com/@user6921617383630/video/7720207894955756801",
-      "note": "12/29 오전 9:31 공개 영상 페이지에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:35 공개 영상 페이지에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -1338,11 +1395,11 @@
       "format": "영상",
       "title": "호주 공항 입국심사, 이 3마디면 끝 ✈️",
       "date": "2026-12-17",
-      "views": 147,
+      "views": 148,
       "likes": 0,
       "comments": 0,
       "url": "https://www.tiktok.com/@user6921617383630/video/7720207688344423681",
-      "note": "12/29 오전 9:31 공개 영상 페이지에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:35 공개 영상 페이지에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -1355,7 +1412,7 @@
       "likes": 1,
       "comments": 0,
       "url": "https://www.tiktok.com/@user6921617383630/video/7720164320117525780",
-      "note": "12/29 오전 9:31 공개 영상 페이지에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:35 공개 영상 페이지에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -1368,7 +1425,7 @@
       "likes": 0,
       "comments": 0,
       "url": "https://www.tiktok.com/@user6921617383630/video/7720094277732142388",
-      "note": "12/29 오전 9:31 공개 영상 페이지에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:35 공개 영상 페이지에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -1381,7 +1438,7 @@
       "likes": 1,
       "comments": 0,
       "url": "https://www.tiktok.com/@user6921617383630/video/7720044374599486721",
-      "note": "설명 글이 없는 영상 · 사운드 Mellow “Blossoming in My Heart” · 12/29 오전 9:31 공개 영상 페이지에서 확인한 조회수·좋아요",
+      "note": "설명 글이 없는 영상 · 사운드 Mellow “Blossoming in My Heart” · 12/30 오전 9:35 공개 영상 페이지에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -1394,7 +1451,7 @@
       "likes": 1,
       "comments": 0,
       "url": "https://www.tiktok.com/@user6921617383630/video/7719098050077134098",
-      "note": "12/29 오전 9:31 공개 영상 페이지에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:35 공개 영상 페이지에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -1403,11 +1460,11 @@
       "format": "영상",
       "title": "방 하나만 차갑다면 보일러 에어빼기 🔥",
       "date": "2026-12-25",
-      "views": 36,
+      "views": 40,
       "likes": 0,
       "comments": 0,
       "url": "https://www.tiktok.com/@user6921617383630/video/7723081053526871314",
-      "note": "12/29 오전 9:31 공개 영상 페이지에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:35 공개 영상 페이지에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -1420,7 +1477,7 @@
       "likes": 0,
       "comments": 0,
       "url": "https://www.tiktok.com/@user6921617383630/video/7723099027398577416",
-      "note": "12/29 오전 9:31 공개 영상 페이지에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:35 공개 영상 페이지에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -1429,11 +1486,11 @@
       "format": "영상",
       "title": "돌돌이 없을 때 휴지심+테이프로 뚝딱! 먼지·머리카락 착착 붙여요 🧹",
       "date": "2026-12-26",
-      "views": 2,
+      "views": 4,
       "likes": 1,
       "comments": 0,
       "url": "https://www.tiktok.com/@user6921617383630/video/7723411114985393416",
-      "note": "12/29 오전 9:31 공개 영상 페이지에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:35 공개 영상 페이지에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -1442,11 +1499,11 @@
       "format": "영상",
       "title": "양변기 시트 교체, 혼자서 쉽게 하는 법 🛒",
       "date": "2026-12-28",
-      "views": 67,
+      "views": 83,
       "likes": 2,
       "comments": 0,
       "url": "https://www.tiktok.com/@user6921617383630/video/7724239438942833921",
-      "note": "12/29 오전 9:31 공개 영상 페이지에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:35 공개 영상 페이지에서 확인한 조회수·좋아요",
       "source": "record"
     },
     {
@@ -1455,13 +1512,39 @@
       "format": "영상",
       "title": "긁으면 말씀이 나타나요 ✨ 스크래치 말씀카드 50장",
       "date": "2026-12-28",
-      "views": 58,
+      "views": 72,
       "likes": 0,
       "comments": 0,
       "url": "https://www.tiktok.com/@user6921617383630/video/7724234938354027782",
-      "note": "12/29 오전 9:31 공개 영상 페이지에서 확인한 조회수·좋아요",
+      "note": "12/30 오전 9:35 공개 영상 페이지에서 확인한 조회수·좋아요",
+      "source": "record"
+    },
+    {
+      "id": "tt-20261229-736647",
+      "channel": "tiktok",
+      "format": "영상",
+      "title": "창틀 실리콘, 셀프로 다시 쏘기 🪟",
+      "date": "2026-12-29",
+      "views": 63,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://www.tiktok.com/@user6921617383630/video/7724675925966736647",
+      "note": "12/30 오전 9:35 공개 영상 페이지에서 확인한 조회수·좋아요",
+      "source": "record"
+    },
+    {
+      "id": "tt-20261229-344404",
+      "channel": "tiktok",
+      "format": "영상",
+      "title": "호주 호텔 체크인·짐 보관 실전 영어 딱 3문장! 🇦🇺",
+      "date": "2026-12-29",
+      "views": 63,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://www.tiktok.com/@user6921617383630/video/7724538379127344404",
+      "note": "12/30 오전 9:35 공개 영상 페이지에서 확인한 조회수·좋아요",
       "source": "record"
     }
   ],
-  "channelsNote": "12/29 오전 9:25~9:45 공개 페이지 기준 · 유튜브 21,898(영상 82개)은 유튜브 스튜디오 9:25 기준 · 인스타 릴스 3,528(32개) · 틱톡 2,233(영상 40개) · 스레드 최근 30일 205회(별도) · 당근 미확인(이전 기준 유지)"
+  "channelsNote": "12/30 오전 9:24~10:00 공개 페이지 기준 · 유튜브 22,190(영상 84개)은 공개 채널·영상 페이지 기준 · 인스타 릴스 3,744(34개) · 틱톡 2,407(영상 42개) · 스레드 최근 30일 213회(별도) · 당근 미확인(이전 기준 유지)"
 }
