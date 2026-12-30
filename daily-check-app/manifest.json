@@ -1,7 +1,7 @@
 {
   "name": "일일체크앱",
   "short_name": "일일체크앱",
-  "description": "오늘의 고수·장타고수들·테마 상한가·인테리어 체크리스트 4개 보드 통합",
+  "description": "오늘의 고수·장타고수들·테마 상한가·인테리어·유튜브 3채널·스톡·스티커 6개 보드 통합",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -9,7 +9,17 @@
   "theme_color": "#1d4ed8",
   "lang": "ko",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
   ]
 }
