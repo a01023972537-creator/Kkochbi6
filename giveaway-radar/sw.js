@@ -1,5 +1,5 @@
 /* 경품 레이더 · 오프라인 캐시 (앱 파일을 고치면 CACHE 버전을 올리세요) */
-var CACHE = 'giveaway-radar-v6';
+var CACHE = 'giveaway-radar-v7';
 var ASSETS = [
   './',
   './index.html',
