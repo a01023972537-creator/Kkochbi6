@@ -1,5 +1,5 @@
 /* 내 4채널 반응 보드 · 오프라인 캐시 (앱 파일을 고치면 CACHE 버전을 올리세요) */
-var CACHE = 'sns-stats-board-v12';
+var CACHE = 'sns-stats-board-v13';
 var ASSETS = [
   './',
   './index.html',
