@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-30",
-  "updatedLabel": "2026-12-30 기준",
-  "generatedAt": "2026-12-30T11:10:00+09:00",
+  "updated": "2026-12-31",
+  "updatedLabel": "2026-12-31 기준",
+  "generatedAt": "2026-12-31T11:13:00+09:00",
   "counts": {
     "applied": 20,
-    "direct": 38,
+    "direct": 43,
     "hold": 3,
-    "calendar": 53,
+    "calendar": 60,
     "duplicatesRemoved": 1
   },
   "items": [
@@ -985,6 +985,86 @@
       "mins": "3~5분",
       "url": "https://hanpun.xyz/e/cff24c8607.html",
       "source": "한푼줍줍"
+    },
+    {
+      "id": "hp_20261231_1",
+      "kind": "direct",
+      "agency": "빙그레",
+      "title": "빙그레 새해 다짐 댓글 이벤트",
+      "prize": "편의점 모바일 상품권 1만 원권 (20명)",
+      "deadline": "2027-01-06",
+      "announce": null,
+      "announceText": "개별 DM",
+      "method": "인스타그램 팔로우 + 댓글에 새해 다짐 남기기",
+      "note": "1분 · 인스타그램 팔로우 후 댓글로 새해 다짐 한 줄 (발표 개별 DM)",
+      "need": "인스타그램",
+      "mins": "1분",
+      "url": "https://hanpun.xyz/e/c901fc78fa.html",
+      "source": "한푼줍줍"
+    },
+    {
+      "id": "hp_20261231_2",
+      "kind": "direct",
+      "agency": "LS ELECTRIC",
+      "title": "LS ELECTRIC 12월 뉴스 응원 댓글 이벤트",
+      "prize": "네이버페이 포인트 3,000원 (20명)",
+      "deadline": "2027-01-06",
+      "announce": "2027-01-08",
+      "announceText": "발표 1/8",
+      "method": "인스타그램(@lselectric_official) 팔로우·좋아요 + 12월 뉴스 응원 댓글",
+      "note": "1분 · 인스타 팔로우·좋아요 후 12월 뉴스에 응원 댓글 (발표 1/8)",
+      "need": "인스타그램",
+      "mins": "1분",
+      "url": "https://hanpun.xyz/e/fe84b5706e.html",
+      "source": "한푼줍줍"
+    },
+    {
+      "id": "hp_20261231_3",
+      "kind": "direct",
+      "agency": "신한카드",
+      "title": "신한카드 2027년 PLAN 댓글 이벤트",
+      "prize": "신세계이마트 상품권 5만 원권 (20명) · 전광판 광고 노출+5만 원권 (10명)",
+      "deadline": "2027-01-12",
+      "announce": "2027-01-19",
+      "announceText": "발표 1/19",
+      "method": "인스타그램 게시물 댓글에 '2027년 나의 PLAN' 남기기",
+      "note": "1분 · 댓글만 달면 응모 · 총 30명 · 5만 원권 (발표 1/19)",
+      "need": "인스타그램",
+      "mins": "1분",
+      "url": "https://hanpun.xyz/e/04aefc84e1.html",
+      "source": "한푼줍줍"
+    },
+    {
+      "id": "hp_20261231_4",
+      "kind": "direct",
+      "agency": "동고동락 (국방부)",
+      "title": "국군장병 응원 댓글 이벤트",
+      "prize": "네이버페이 포인트 2만 원권 (100명)",
+      "deadline": "2027-01-15",
+      "announce": "2027-01-20",
+      "announceText": "발표 1/20",
+      "method": "국방부 인스타그램 팔로우·좋아요 + 국군장병 응원 댓글",
+      "note": "1~2분 · 카드뉴스 넘겨본 뒤 응원 댓글 한 줄 · 100명 추첨 (발표 1/20)",
+      "need": "인스타그램",
+      "mins": "1~2분",
+      "url": "https://hanpun.xyz/e/8afcffc634.html",
+      "source": "한푼줍줍"
+    },
+    {
+      "id": "hp_20261231_5",
+      "kind": "direct",
+      "agency": "인천광역치매센터",
+      "title": "치매예방 GO!GO! 캠페인 겨울시즌 실천 인증 이벤트",
+      "prize": "실천 응원 선물 7,000원 상당 기프티콘 (30명) · 우수후기 1만 원 상당 (1명)",
+      "deadline": "2027-01-31",
+      "announce": null,
+      "announceText": "개별 안내",
+      "method": "생활 속 실천 인증 → 성함·연락처·인증사진을 카카오톡 채널로 전송",
+      "note": "1~2분 · 치매 위험인자(우울증·사회적고립·난청) 관리 실천 인증 (공공기관 · ~1/31)",
+      "need": "카카오톡",
+      "mins": "1~2분",
+      "url": "https://hanpun.xyz/e/125bb6a71e.html",
+      "source": "한푼줍줍"
     }
   ],
   "calendar": [
@@ -1305,6 +1385,48 @@
       "date": "2027-01-07",
       "kind": "발표 확인",
       "title": "한국전력공사 전력퀴즈 2차 투썸 아메리카노 당첨 발표"
+    },
+    {
+      "id": "r_20261231_c1",
+      "date": "2027-01-06",
+      "kind": "마감",
+      "title": "빙그레 새해 다짐 댓글 · LS ELECTRIC 12월 뉴스 응원 댓글 마감"
+    },
+    {
+      "id": "r_20261231_c2",
+      "date": "2027-01-08",
+      "kind": "발표 확인",
+      "title": "LS ELECTRIC 12월 뉴스 응원 댓글 당첨 발표"
+    },
+    {
+      "id": "r_20261231_c3",
+      "date": "2027-01-12",
+      "kind": "마감",
+      "title": "신한카드 2027년 PLAN 댓글 이벤트 마감"
+    },
+    {
+      "id": "r_20261231_c4",
+      "date": "2027-01-15",
+      "kind": "마감",
+      "title": "국방부(동고동락) 국군장병 응원 댓글 이벤트 마감"
+    },
+    {
+      "id": "r_20261231_c5",
+      "date": "2027-01-19",
+      "kind": "발표 확인",
+      "title": "신한카드 2027년 PLAN 댓글 이벤트 당첨 발표"
+    },
+    {
+      "id": "r_20261231_c6",
+      "date": "2027-01-20",
+      "kind": "발표 확인",
+      "title": "국방부(동고동락) 국군장병 응원 댓글 당첨 발표"
+    },
+    {
+      "id": "r_20261231_c7",
+      "date": "2027-01-31",
+      "kind": "마감",
+      "title": "인천광역치매센터 치매예방 GO!GO! 겨울시즌 실천 인증 마감"
     }
   ]
 }
