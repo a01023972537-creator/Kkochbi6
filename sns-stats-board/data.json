@@ -1,13 +1,13 @@
 {
   "updated": "2027-01-01",
-  "updatedAt": "2027-01-01T09:50:00+09:00",
-  "updatedLabel": "1월 1일 오전 9시 50분 확인",
+  "updatedAt": "2027-01-01T19:55:00+09:00",
+  "updatedLabel": "1월 1일 오후 7시 55분 확인",
   "scheduleNote": "매일 아침 9시 10분쯤 자동으로 확인해요",
   "kpis": {
-    "views": 32027,
-    "likes": 365,
-    "comments": 50,
-    "posts": 173
+    "views": 32461,
+    "likes": 369,
+    "comments": 54,
+    "posts": 191
   },
   "daily": [
     {
@@ -98,7 +98,7 @@
     {
       "date": "2027-01-01",
       "label": "1/1",
-      "views": 32027
+      "views": 32461
     }
   ],
   "channels": [
@@ -113,6 +113,32 @@
       "subMetric": [
         "영상 87개 · 좋아요 232",
         "구독자 49명"
+      ]
+    },
+    {
+      "id": "bible",
+      "name": "성경 유튜브",
+      "fullName": "하루 한 줄 평안 영어 성경",
+      "handle": "@peaceverse_daily",
+      "url": "https://www.youtube.com/@peaceverse_daily",
+      "color": "#7A5AA6",
+      "views": 275,
+      "subMetric": [
+        "영상 12개 · 좋아요 3",
+        "구독자 수 미표시"
+      ]
+    },
+    {
+      "id": "english",
+      "name": "영어 유튜브",
+      "fullName": "꽃비의 호주영어",
+      "handle": "@kkochbi_eng",
+      "url": "https://www.youtube.com/@kkochbi_eng",
+      "color": "#1F7A8C",
+      "views": 159,
+      "subMetric": [
+        "쇼츠 6개 · 좋아요 1",
+        "구독자 수 미표시"
       ]
     },
     {
@@ -144,7 +170,7 @@
       ]
     }
   ],
-  "channelsNote": "1/1 오전 9:26~09:44 공개 페이지 기준 · 유튜브 24,993(영상 87개)은 공개 채널·영상 페이지 기준 · 인스타 릴스 4,303(38개) · 틱톡 2,731(영상 46개) · 스레드 최근 30일 370회(별도) · 유튜브 다른 채널 평안 성경 10편 · 여행영어 6편",
+  "channelsNote": "1/1 오후 7:55 기준 · 성경 유튜브 275(영상 12개·쇼츠 3) · 영어 유튜브 159(쇼츠 6개)는 1/1 오후 7:55 공개 채널·영상 페이지 실측 · 유튜브 1조 황금꽃비 24,993(영상 87개) · 틱톡 2,731(영상 46개) · 인스타 릴스 4,303(38개) · 스레드 최근 30일 370회는 1/1 오전 9:50 기준 유지 · 스레드는 합계 별도 · 성경·영어 구독자 수는 공개 페이지에 표시 없음",
   "iconUpdated": "2027-01-01",
   "iconUpdatedLabel": "2027-01-01 기준",
   "iconPlatforms": [
@@ -750,6 +776,240 @@
       "comments": 1,
       "url": "https://www.youtube.com/shorts/1mp1BtA_nB4",
       "note": "1/1 오전 9:30 유튜브 공개 영상 페이지 확인",
+      "source": "record"
+    },
+    {
+      "id": "bible-2027-01-01-nrdPQ_Vct6c",
+      "channel": "bible",
+      "format": "쇼츠",
+      "title": "오늘의 작은 걸음 | 평안한 찬양 · 위로의 묵상 음악 #Shorts",
+      "date": "2027-01-01",
+      "views": 23,
+      "likes": 1,
+      "comments": 0,
+      "url": "https://www.youtube.com/shorts/nrdPQ_Vct6c",
+      "note": "1/1 오후 7:55 유튜브 공개 영상 페이지 확인",
+      "source": "record"
+    },
+    {
+      "id": "bible-2027-01-01-qctOJoJNtPE",
+      "channel": "bible",
+      "format": "영상",
+      "title": "오늘 하루도 수고 많으셨어요 | 잠잘 때 듣는 서신서 위로 60구절 1시간 수면 낭독 (잔잔한 피아노 · 조용한 낭독)",
+      "date": "2027-01-01",
+      "views": 4,
+      "likes": 1,
+      "comments": 0,
+      "url": "https://www.youtube.com/watch?v=qctOJoJNtPE",
+      "note": "1/1 오후 7:55 유튜브 공개 영상 페이지 확인",
+      "source": "record"
+    },
+    {
+      "id": "bible-2027-01-01-e0DThvJPAp4",
+      "channel": "bible",
+      "format": "영상",
+      "title": "You Worked So Hard Today | 60 Epistles for Sleep · 1 Hour Gentle Piano & Quiet Bible Reading (WEB)",
+      "date": "2027-01-01",
+      "views": 0,
+      "likes": 1,
+      "comments": 0,
+      "url": "https://www.youtube.com/watch?v=e0DThvJPAp4",
+      "note": "1/1 오후 7:55 유튜브 공개 영상 페이지 확인 (조회수 없음 = 0회)",
+      "source": "record"
+    },
+    {
+      "id": "bible-2026-12-31-9iChbSOhmOM",
+      "channel": "bible",
+      "format": "영상",
+      "title": "나의 목자 곁에서 | 평안한 찬양 · 묵상 음악",
+      "date": "2026-12-31",
+      "views": 6,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://www.youtube.com/watch?v=9iChbSOhmOM",
+      "note": "1/1 오후 7:55 유튜브 공개 영상 페이지 확인",
+      "source": "record"
+    },
+    {
+      "id": "bible-2026-12-30-B1Xbt2Zzsig",
+      "channel": "bible",
+      "format": "영상",
+      "title": "잠자며 듣는 영어 요한복음 1~7장 1시간 낭독 | 1 Hour Peaceful English Gospel of John (Ch 1-7) for Sleep & Peace",
+      "date": "2026-12-30",
+      "views": 5,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://www.youtube.com/watch?v=B1Xbt2Zzsig",
+      "note": "1/1 오후 7:55 유튜브 공개 영상 페이지 확인",
+      "source": "record"
+    },
+    {
+      "id": "bible-2026-12-30--iGnJu_pNWY",
+      "channel": "bible",
+      "format": "영상",
+      "title": "잠자며 듣는 요한복음 1~7장 1시간 낭독 | 치유와 평안의 수면 성경 (개역한글)",
+      "date": "2026-12-30",
+      "views": 3,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://www.youtube.com/watch?v=-iGnJu_pNWY",
+      "note": "1/1 오후 7:55 유튜브 공개 영상 페이지 확인",
+      "source": "record"
+    },
+    {
+      "id": "bible-2026-12-27-r_ZadBskBTI",
+      "channel": "bible",
+      "format": "영상",
+      "title": "오늘 하루도 수고 많으셨어요 | 잠잘때·운전할때 듣는 잠언 핵심 60구절 1시간 수면 낭독 (잔잔한 피아노 · 조용한 낭독)",
+      "date": "2026-12-27",
+      "views": 93,
+      "likes": 0,
+      "comments": 1,
+      "url": "https://www.youtube.com/watch?v=r_ZadBskBTI",
+      "note": "1/1 오후 7:55 유튜브 공개 영상 페이지 확인",
+      "source": "record"
+    },
+    {
+      "id": "bible-2026-12-27-DlKY3fh_Uug",
+      "channel": "bible",
+      "format": "영상",
+      "title": "You Worked So Hard Today 🌙 60 Proverbs for Sleep · 1 Hour Gentle Piano & Quiet Bible Reading (WEB)",
+      "date": "2026-12-27",
+      "views": 39,
+      "likes": 0,
+      "comments": 1,
+      "url": "https://www.youtube.com/watch?v=DlKY3fh_Uug",
+      "note": "1/1 오후 7:55 유튜브 공개 영상 페이지 확인",
+      "source": "record"
+    },
+    {
+      "id": "bible-2026-12-25-OLBJSxX_qBo",
+      "channel": "bible",
+      "format": "영상",
+      "title": "잠자며 듣는 시편 1시간 모음 (시편 23·91·121·46·4편 등) | 치유와 평안의 수면 성경 낭독",
+      "date": "2026-12-25",
+      "views": 47,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://www.youtube.com/watch?v=OLBJSxX_qBo",
+      "note": "1/1 오후 7:55 유튜브 공개 영상 페이지 확인",
+      "source": "record"
+    },
+    {
+      "id": "bible-2026-12-25-TVDSAUDVlpQ",
+      "channel": "bible",
+      "format": "쇼츠",
+      "title": "혼자 걷는 것 같을 때 꺼내 보는 영어 성경 한 줄 | 시편 23:1 (shepherd 발음·묵상) #shorts",
+      "date": "2026-12-25",
+      "views": 33,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://www.youtube.com/shorts/TVDSAUDVlpQ",
+      "note": "1/1 오후 7:55 유튜브 공개 영상 페이지 확인",
+      "source": "record"
+    },
+    {
+      "id": "bible-2026-12-25-1fwSzLuBAIk",
+      "channel": "bible",
+      "format": "영상",
+      "title": "잠자며 듣는 영어 시편 1시간 모음 (시편 23·91·121·46·4편 등) | 1 Hour Peaceful English Psalms for Sleep & Peace",
+      "date": "2026-12-25",
+      "views": 13,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://www.youtube.com/watch?v=1fwSzLuBAIk",
+      "note": "1/1 오후 7:55 유튜브 공개 영상 페이지 확인",
+      "source": "record"
+    },
+    {
+      "id": "bible-2026-12-25-NOTt0n9VyHM",
+      "channel": "bible",
+      "format": "쇼츠",
+      "title": "마음이 불안할 때 꺼내 보는 영어 성경 한 줄 | 빌립보서 4:6 (anxious 발음·묵상) #shorts",
+      "date": "2026-12-25",
+      "views": 9,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://www.youtube.com/shorts/NOTt0n9VyHM",
+      "note": "1/1 오후 7:55 유튜브 공개 영상 페이지 확인",
+      "source": "record"
+    },
+    {
+      "id": "eng-2026-12-30-HpZKv6s5FR4",
+      "channel": "english",
+      "format": "쇼츠",
+      "title": "호주 카페 주문 영어, 이 3문장이면 끝! 플랫화이트부터 포장까지 #shorts",
+      "date": "2026-12-30",
+      "views": 23,
+      "likes": 0,
+      "comments": 1,
+      "url": "https://www.youtube.com/shorts/HpZKv6s5FR4",
+      "note": "1/1 오후 7:55 유튜브 공개 영상 페이지 확인",
+      "source": "record"
+    },
+    {
+      "id": "eng-2026-12-29-pe8Uh_qhvZQ",
+      "channel": "english",
+      "format": "쇼츠",
+      "title": "호주 호텔 체크인 영어, 이거 모르면 돈 낭비합니다 (딱 3문장 끝!) #shorts",
+      "date": "2026-12-29",
+      "views": 75,
+      "likes": 0,
+      "comments": 1,
+      "url": "https://www.youtube.com/shorts/pe8Uh_qhvZQ",
+      "note": "1/1 오후 7:55 유튜브 공개 영상 페이지 확인",
+      "source": "record"
+    },
+    {
+      "id": "eng-2026-12-26-f5F3bIyJ9Gg",
+      "channel": "english",
+      "format": "쇼츠",
+      "title": "호주 마트 계산대에서 바로 쓰는 실전 영어 4가지 #Shorts",
+      "date": "2026-12-26",
+      "views": 26,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://www.youtube.com/shorts/f5F3bIyJ9Gg",
+      "note": "1/1 오후 7:55 유튜브 공개 영상 페이지 확인",
+      "source": "record"
+    },
+    {
+      "id": "eng-2026-12-26-eZF0js99K4s",
+      "channel": "english",
+      "format": "쇼츠",
+      "title": "호주 쇼핑·환불 계산대에서 바로 쓰는 실전 영어 3가지 #Shorts",
+      "date": "2026-12-26",
+      "views": 15,
+      "likes": 1,
+      "comments": 0,
+      "url": "https://www.youtube.com/shorts/eZF0js99K4s",
+      "note": "1/1 오후 7:55 유튜브 공개 영상 페이지 확인",
+      "source": "record"
+    },
+    {
+      "id": "eng-2026-12-26-eYaP4derZgg",
+      "channel": "english",
+      "format": "쇼츠",
+      "title": "호주 식당·마트에서 바로 쓰는 실전 영어 3가지 #Shorts",
+      "date": "2026-12-26",
+      "views": 13,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://www.youtube.com/shorts/eYaP4derZgg",
+      "note": "1/1 오후 7:55 유튜브 공개 영상 페이지 확인",
+      "source": "record"
+    },
+    {
+      "id": "eng-2026-12-26-gHg7ticSNcw",
+      "channel": "english",
+      "format": "쇼츠",
+      "title": "호주 공항·입국 심사에서 바로 쓰는 실전 영어 3가지 #Shorts",
+      "date": "2026-12-26",
+      "views": 7,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://www.youtube.com/shorts/gHg7ticSNcw",
+      "note": "1/1 오후 7:55 유튜브 공개 영상 페이지 확인",
       "source": "record"
     },
     {
